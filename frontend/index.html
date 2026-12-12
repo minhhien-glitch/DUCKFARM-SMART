@@ -1457,6 +1457,17 @@
           min-width: 130px;
         }
       }
+
+      /* DUCKFARM SMART 2.1 demo access */
+      .df-demo-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#176b54; color:#fff; border:1px solid #176b54; border-radius:12px; padding:10px 14px; font:inherit; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
+      .df-demo-link:hover { background:#104e3d; color:#fff; }
+      .df-demo-link:focus-visible { outline:3px solid #d8a936; outline-offset:3px; }
+      .df-demo-promo { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 26px; margin:0 0 22px; border:1px solid #cfe4d4; border-radius:18px; background:linear-gradient(115deg,#e5f2e6,#f6f9ed); color:var(--ink); }
+      .df-demo-promo h3 { margin:6px 0 8px; font-size:21px; }
+      .df-demo-promo p { margin:0 0 8px; line-height:1.6; font-size:13px; }
+      .df-demo-promo small { color:#456759; font-size:12px; }
+      @media(max-width:700px) { .df-demo-promo { flex-direction:column; align-items:stretch; padding:18px; gap:12px; } .top-actions .df-demo-link { padding:7px 9px; font-size:11px; } }
+      @media print { .df-demo-promo,.df-demo-link { display:none!important; } }
     </style>
   </head>
   <body>
@@ -1523,6 +1534,7 @@
           </div>
           <div class="top-actions">
             <span class="today" id="today"></span>
+            <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm 2.1 ↗</a>
             <button
               class="btn btn-soft"
               id="authStatusButton"
@@ -1573,6 +1585,15 @@
                   ＋ Thêm đàn vịt
                 </button>
               </div>
+            </div>
+            <div class="df-demo-promo">
+              <div>
+                <div class="eyebrow">KHÁM PHÁ PHIÊN BẢN MỚI</div>
+                <h3>DUCKFARM SMART 2.1</h3>
+                <p>Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh sửa và trải nghiệm các vai trò người dùng.</p>
+                <small>Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ liệu của website chính thức.</small>
+              </div>
+              <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm ngay ↗</a>
             </div>
             <div class="grid stats">
               <div class="card">
@@ -5543,7 +5564,7 @@
         retryDelay = 30000;
       document.documentElement.classList.add("df-await-data");
       const stabilityStyle = document.createElement("style");
-      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
+      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
       document.head.append(stabilityStyle);
       document
         .querySelectorAll(".page:not([id=page-minutes])")
@@ -5554,14 +5575,14 @@
           msg.innerHTML = `
     Đang kết nối dữ liệu trang trại. Vui lòng nhấn Tải lại ở đầu trang và chờ khoảng 1 phút để hệ thống cập nhật.
     <br><br>
-    Nếu hệ thống chưa thể kết nối, quý khách có thể trải nghiệm
+    Trong thời gian chờ, quý khách có thể trải nghiệm
     <a href="https://duckfarmsmart-demo.vercel.app"
        target="_blank"
        rel="noopener noreferrer"
        style="color:#176b54; font-weight:600; text-decoration:underline;">
-       phiên bản dự phòng DUCKFARM SMART 2.0
+       DUCKFARM SMART 2.1
     </a>
-    với đầy đủ các chức năng và dữ liệu mẫu.
+    với các chức năng mới và dữ liệu mẫu lưu cục bộ, không cần kết nối máy chủ.
 `;
           page.append(msg);
         });
