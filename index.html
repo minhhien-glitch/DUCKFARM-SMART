@@ -1214,9 +1214,9 @@
       .sidebar .brand-mark {
         background: #ffffff !important;
         border-radius: 16px !important;
-        width: 80px !important;
-        height: 80px !important;
-        padding: 1px;
+        width: 66px !important;
+        height: 66px !important;
+        padding: 6px;
         box-shadow: 0 5px 18px rgba(0, 0, 0, 0.13);
         display: grid;
         place-items: center;
@@ -1226,6 +1226,248 @@
         height: 100%;
         object-fit: contain;
       }
+
+      .df-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 18px;
+      }
+      .df-tab {
+        border: 1px solid #c9e1d5;
+        background: #fff;
+        color: #1b634b;
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .df-tab.active {
+        background: #176b4f;
+        color: #fff;
+      }
+      .df-tab-panel.hide {
+        display: none !important;
+      }
+      .df-form-card {
+        padding: 22px;
+      }
+      .df-form-card h3 {
+        margin: 0 0 8px;
+      }
+      .df-form-card p {
+        color: #667b70;
+      }
+      .df-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .df-form-grid label {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 650;
+        color: #244a39;
+      }
+      .df-form-grid input,
+      .df-form-grid select {
+        border: 1px solid #d8e4dc;
+        border-radius: 10px;
+        padding: 10px;
+        width: 100%;
+        background: #fff;
+        color: #234537;
+        min-width: 0;
+      }
+      .df-wide {
+        grid-column: 1/-1;
+      }
+      .df-note {
+        font-size: 12px;
+        color: #708477;
+        margin-top: 12px;
+      }
+      .df-pie-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .df-pie-layout canvas {
+        max-width: 280px;
+      }
+      .df-pie-layout #expensePieLegend {
+        font-size: 13px;
+        line-height: 2;
+      }
+      .df-legend-dot {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        margin-right: 8px;
+      }
+      @media (max-width: 600px) {
+        .df-form-grid {
+          grid-template-columns: 1fr;
+        }
+        .df-wide {
+          grid-column: auto;
+        }
+      }
+
+      .smart-alert {
+        margin: 14px 0 0;
+        padding: 12px 14px;
+        border: 1px solid #dce8e1;
+        border-radius: 12px;
+        background: #f5faf7;
+        color: #25483a;
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      .work-schedule-title {
+        font-size: 14px;
+        margin: 18px 0 10px;
+        color: inherit;
+        font-family: inherit;
+      }
+      .smart-alert h4 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+      .smart-alert p {
+        margin: 5px 0;
+      }
+      .smart-alert .warn {
+        color: #945600;
+      }
+      .smart-alert .danger {
+        color: #a52323;
+      }
+      .smart-alert .neutral {
+        color: #61736a;
+      }
+      .smart-alert .ok {
+        color: #176b54;
+      }
+
+      .connection-inline {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #176b54;
+        white-space: nowrap;
+      }
+      .connection-inline[data-state="error"] {
+        color: #b42318;
+      }
+      .connection-inline[data-state="loading"] {
+        color: #946000;
+      }
+      .connection-inline .btn {
+        font-size: 11px;
+        padding: 5px 8px;
+        min-height: 0;
+      }
+      .top-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .topbar {
+        height: auto;
+        min-height: 65px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .v2panel {
+        font-family: inherit;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .v2panel h3 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      .v2panel label,
+      .page label:has(input[id^="filter"]),
+      .page label:has(select[id^="filter"]) {
+        font-size: 12px;
+        font-weight: 650;
+        color: #244a39;
+      }
+      .v2panel input,
+      .v2panel select,
+      input[id^="filter"],
+      select[id^="filter"] {
+        font: inherit;
+        font-size: 13px;
+        border: 1px solid #d8e4dc;
+        border-radius: 10px;
+        padding: 9px;
+        background: #fff;
+        color: #234537;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .v2panel .v2form input,
+      .v2panel .v2form select {
+        font-weight: 400;
+      }
+      .v2panel .v2result {
+        font-size: 13px;
+      }
+      .v2panel .v2result h3 {
+        margin-top: 14px;
+      }
+      .v2panel .btn {
+        font-size: 12px;
+      }
+      .v2panel .growth-actions {
+        display: flex;
+        gap: 6px;
+      }
+      .v2panel .growth-actions button {
+        padding: 5px 9px;
+      }
+      .v2panel .growth-edit-note {
+        font-size: 12px;
+        color: #176b54;
+        margin: 8px 0;
+      }
+      .v2panel .growth-edit-note[hidden] {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        .connection-inline {
+          white-space: normal;
+          flex-wrap: wrap;
+        }
+        .top-actions {
+          gap: 6px;
+        }
+        .v2panel .v2form label {
+          min-width: 130px;
+        }
+      }
+
+      /* DUCKFARM SMART 2.1 demo access */
+      .df-demo-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#176b54; color:#fff; border:1px solid #176b54; border-radius:12px; padding:10px 14px; font:inherit; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
+      .df-demo-link:hover { background:#104e3d; color:#fff; }
+      .df-demo-link:focus-visible { outline:3px solid #d8a936; outline-offset:3px; }
+      .df-demo-promo { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 26px; margin:0 0 22px; border:1px solid #cfe4d4; border-radius:18px; background:linear-gradient(115deg,#e5f2e6,#f6f9ed); color:var(--ink); }
+      .df-demo-promo h3 { margin:6px 0 8px; font-size:21px; }
+      .df-demo-promo p { margin:0 0 8px; line-height:1.6; font-size:13px; }
+      .df-demo-promo small { color:#456759; font-size:12px; }
+      @media(max-width:700px) { .df-demo-promo { flex-direction:column; align-items:stretch; padding:18px; gap:12px; } .top-actions .df-demo-link { padding:7px 9px; font-size:11px; } }
+      @media print { .df-demo-promo,.df-demo-link { display:none!important; } }
     </style>
   </head>
   <body>
@@ -1249,17 +1491,17 @@
             <button class="active" data-page="dashboard">
               <span class="ico">▦</span>Tổng quan
             </button>
-            <button data-page="flocks">
-              <span class="ico">🦆</span>Quản lý đàn vịt
-            </button>
             <button data-page="barns">
               <span class="ico">🏠</span>Quản lý chuồng trại
+            </button>
+            <button data-page="flocks">
+              <span class="ico">🦆</span>Quản lý đàn vịt
             </button>
             <button data-page="feed">
               <span class="ico">🌾</span>Thức ăn & vật tư
             </button>
             <button data-page="health">
-              <span class="ico">♡</span>Sức khỏe & tiêm phòng
+              <span class="ico">♡</span>Theo dõi sức khỏe
             </button>
             <button data-page="finance">
               <span class="ico">↗</span>Tài chính
@@ -1276,7 +1518,7 @@
             ><span>● Đang hoạt động</span>
           </div>
           <div style="font-size: 10px; color: #8fb3a5; padding: 17px 10px 0">
-            DUCKFARM SMART · Bản demo 1.0
+            DUCKFARM SMART · Bản demo 2.0
           </div>
         </div>
       </aside>
@@ -1292,6 +1534,7 @@
           </div>
           <div class="top-actions">
             <span class="today" id="today"></span>
+            <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm 2.1 ↗</a>
             <button
               class="btn btn-soft"
               id="authStatusButton"
@@ -1343,6 +1586,15 @@
                 </button>
               </div>
             </div>
+            <div class="df-demo-promo">
+              <div>
+                <div class="eyebrow">KHÁM PHÁ PHIÊN BẢN MỚI</div>
+                <h3>DUCKFARM SMART 2.1</h3>
+                <p>Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh sửa và trải nghiệm các vai trò người dùng.</p>
+                <small>Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ liệu của website chính thức.</small>
+              </div>
+              <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm ngay ↗</a>
+            </div>
             <div class="grid stats">
               <div class="card">
                 <div class="stat-top">
@@ -1379,7 +1631,7 @@
                 </div>
                 <div class="stat-value" id="statProfit">12,4 tr</div>
                 <div class="stat-foot">
-                  <span class="up">● Theo dữ liệu demo</span>
+                  <span class="up">● Tính từ giao dịch đã ghi nhận</span>
                 </div>
               </div>
             </div>
@@ -1388,13 +1640,17 @@
                 <div class="card-head">
                   <div>
                     <h3>Thu chi trang trại</h3>
-                    <p>Theo dõi doanh thu và chi phí theo tháng</p>
+                    <p>
+                      Theo dõi thu, chi và lợi nhuận theo tháng (đơn vị: triệu
+                      đồng)
+                    </p>
                   </div>
                   <select
                     class="select-mini"
                     id="chartPeriod"
                     onchange="drawFinanceChart()"
                   >
+                    <option value="12" selected>12 tháng gần đây</option>
                     <option value="6">6 tháng gần đây</option>
                     <option value="4">4 tháng gần đây</option>
                   </select>
@@ -1402,55 +1658,59 @@
                 <div class="chart-wrap">
                   <canvas id="financeChart"></canvas>
                 </div>
+                <div
+                  class="smart-alert"
+                  id="smartFinance"
+                  aria-live="polite"
+                ></div>
                 <div class="legend">
-                  <span>Doanh thu</span><span class="orange">Chi phí</span>
+                  <span>Doanh thu</span><span class="orange">Chi phí</span
+                  ><span style="color: #3260a8">Lợi nhuận</span>
                 </div>
               </div>
               <div class="card">
                 <div class="card-head">
                   <div>
-                    <h3>Tình trạng đàn vịt</h3>
-                    <p>Tổng hợp tình hình sức khỏe</p>
+                    <h3>Biến động số lượng vịt</h3>
+                    <p>Biểu đồ miền theo giống vịt, lấy từ lịch sử ghi nhận</p>
                   </div>
-                  <span class="pill pill-green">Ổn định</span>
+                  <select
+                    id="duckTrendPeriod"
+                    class="select-mini"
+                    onchange="drawDuckAreaChart()"
+                  >
+                    <option value="day">Theo ngày (30 ngày)</option>
+                    <option value="month">Theo tháng (12 tháng)</option>
+                  </select>
                 </div>
-                <div class="health-score">
-                  <div class="ring">
-                    <strong>96,8%<small>khỏe mạnh</small></strong>
-                  </div>
-                  <div class="score-copy">
-                    <h4>Đàn vịt phát triển tốt</h4>
-                    <p>
-                      Duy trì lịch chăm sóc và kiểm tra định kỳ để phát hiện sớm
-                      dấu hiệu bất thường.
-                    </p>
-                  </div>
+                <div class="chart-wrap">
+                  <canvas id="duckAreaChart"></canvas>
                 </div>
-                <div class="progress-row">
-                  <div class="progress-label">
-                    <span>Khỏe mạnh</span><span>96,8%</span>
-                  </div>
-                  <div class="progress"><i style="width: 96.8%"></i></div>
-                </div>
-                <div class="progress-row">
-                  <div class="progress-label">
-                    <span>Cần theo dõi</span><span>2,4%</span>
-                  </div>
-                  <div class="progress">
-                    <i style="width: 2.4%; background: var(--orange)"></i>
-                  </div>
-                </div>
-                <div class="progress-row">
-                  <div class="progress-label">
-                    <span>Đang điều trị</span><span>0,8%</span>
-                  </div>
-                  <div class="progress">
-                    <i style="width: 0.8%; background: var(--red)"></i>
-                  </div>
-                </div>
+                <div
+                  class="smart-alert"
+                  id="smartDucks"
+                  aria-live="polite"
+                ></div>
+                <p class="df-note">
+                  Số liệu lịch sử chỉ có từ khi bắt đầu ghi nhận biến động;
+                  không tự tạo dữ liệu quá khứ.
+                </p>
               </div>
             </div>
-            <div class="grid bottom-grid">
+            <div class="card" style="margin-top: 16px">
+              <div class="card-head">
+                <div>
+                  <h3>Cơ cấu chi phí trang trại</h3>
+                  <p>Phân loại từ các giao dịch chi phí trong mục Tài chính</p>
+                </div>
+              </div>
+              <div class="df-pie-layout">
+                <canvas id="expensePieChart" width="280" height="220"></canvas>
+                <div id="expensePieLegend"></div>
+              </div>
+              <div class="smart-alert" id="smartExpense"></div>
+            </div>
+            <div class="grid bottom-grid" style="margin-top: 20px">
               <div class="card">
                 <div class="card-head">
                   <div>
@@ -1479,12 +1739,14 @@
                 <div class="card-head">
                   <div>
                     <h3>Việc cần chú ý</h3>
-                    <p>Lịch nhắc và hoạt động gần đây</p>
+                    <p>Lịch nhắc và gợi ý công việc cho chủ trang trại</p>
                   </div>
-                  <span class="pill pill-orange" id="reminderCount"
-                    >3 việc</span
-                  >
+                  <span class="pill pill-orange" id="reminderCount">—</span>
                 </div>
+                <div class="smart-alert" id="smartCenter" aria-live="polite">
+                  <p class="neutral">Đang chờ dữ liệu để tạo gợi ý.</p>
+                </div>
+                <h4 class="work-schedule-title">Lịch công việc</h4>
                 <div class="activity" id="activityList"></div>
               </div>
             </div>
@@ -1551,7 +1813,8 @@
                     <tr>
                       <th>LỨA NUÔI</th>
                       <th>GIỐNG VỊT</th>
-                      <th>SỐ LƯỢNG</th>
+                      <th>CÒN LẠI</th>
+                      <th>ĐÃ CHẾT</th>
                       <th>NGÀY NHẬP</th>
                       <th>GIAI ĐOẠN</th>
                       <th>TRẠNG THÁI</th>
@@ -1679,8 +1942,8 @@
               </div>
               <div class="card">
                 <div class="stat-label">Tiêu thụ hôm nay</div>
-                <div class="stat-value">185 kg</div>
-                <div class="stat-foot">Số liệu minh họa</div>
+                <div class="stat-value" id="v2Today">—</div>
+                <div class="stat-foot">Vật tư đơn vị kg đã sử dụng</div>
               </div>
             </div>
             <div class="toolbar">
@@ -1722,7 +1985,7 @@
             <div class="page-head">
               <div>
                 <div class="eyebrow">CHĂM SÓC ĐÀN VỊT</div>
-                <h2>Sức khỏe & tiêm phòng ♡</h2>
+                <h2>Theo dõi sức khỏe ♡</h2>
                 <p>
                   Ghi nhận lịch tiêm phòng, kiểm tra sức khỏe và các công việc
                   chăm sóc.
@@ -1734,67 +1997,382 @@
                 </button>
               </div>
             </div>
-            <div class="grid stats">
-              <div class="card">
-                <div class="stat-label">Tỷ lệ khỏe mạnh</div>
-                <div class="stat-value">96,8%</div>
-                <div class="stat-foot">Tỷ lệ theo dõi mẫu</div>
-              </div>
-              <div class="card">
-                <div class="stat-label">Lịch sắp tới</div>
-                <div class="stat-value" id="healthUpcoming">2</div>
-                <div class="stat-foot">Cần thực hiện đúng lịch</div>
-              </div>
-              <div class="card">
-                <div class="stat-label">Đã hoàn thành</div>
-                <div class="stat-value" id="healthDone">3</div>
-                <div class="stat-foot">Lịch chăm sóc đã ghi nhận</div>
-              </div>
-              <div class="card">
-                <div class="stat-label">Đàn cần theo dõi</div>
-                <div class="stat-value">2,4%</div>
-                <div class="stat-foot">Kiểm tra thường xuyên</div>
-              </div>
-            </div>
-            <div class="toolbar">
-              <div class="search">
-                <input
-                  id="healthSearch"
-                  placeholder="Tìm lịch chăm sóc..."
-                  oninput="renderHealth()"
-                />
-              </div>
-              <select
-                id="healthFilter"
-                class="filter"
-                onchange="renderHealth()"
+            <div
+              class="df-tabs"
+              role="tablist"
+              aria-label="Chức năng theo dõi sức khỏe"
+            >
+              <button
+                class="df-tab active"
+                onclick="switchHealthTab('health-log', this)"
               >
-                <option value="">Tất cả trạng thái</option>
-                <option>Chờ thực hiện</option>
-                <option>Đã hoàn thành</option>
-              </select>
+                Theo dõi sức khỏe
+              </button>
+              <button class="df-tab" onclick="switchHealthTab('vaccine', this)">
+                Theo dõi tiêm phòng
+              </button>
+              <button
+                class="df-tab"
+                onclick="switchHealthTab('environment', this)"
+              >
+                Theo dõi môi trường
+              </button>
+              <button class="df-tab" onclick="switchHealthTab('care', this)">
+                Lịch chăm sóc
+              </button>
             </div>
-            <div class="card table-card">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>CÔNG VIỆC</th>
-                      <th>LỨA NUÔI</th>
-                      <th>NGÀY THỰC HIỆN</th>
-                      <th>NGƯỜI PHỤ TRÁCH</th>
-                      <th>TRẠNG THÁI</th>
-                      <th>THAO TÁC</th>
-                    </tr>
-                  </thead>
-                  <tbody id="healthTable"></tbody>
-                </table>
+            <div id="df-health-log" class="df-tab-panel">
+              <div class="card df-form-card">
+                <h3>Ghi nhận sức khỏe và số con chết</h3>
+                <p>
+                  Chọn đàn và ngày; số vịt chết được ghi nhận sẽ tự động trừ
+                  khỏi tổng số vịt hiện tại của đàn.
+                </p>
+                <form
+                  onsubmit="saveDuckHealthEvent(event)"
+                  class="df-form-grid"
+                >
+                  <label
+                    >Đàn vịt<select id="dfEventFlock" required></select
+                  ></label>
+                  <label
+                    >Ngày ghi nhận<input id="dfEventDate" type="date" required
+                  /></label>
+                  <label
+                    >Số con đang bị bệnh<input
+                      id="dfEventSick"
+                      type="number"
+                      min="0"
+                      step="1"
+                      required
+                      value="0"
+                  /></label>
+                  <label
+                    >Số con chết mới<input
+                      id="dfEventDead"
+                      type="number"
+                      min="0"
+                      step="1"
+                      required
+                      value="0"
+                  /></label>
+                  <label class="df-wide"
+                    >Ghi chú<input
+                      id="dfEventNote"
+                      maxlength="500"
+                      placeholder="Ví dụ: rét đậm, dịch bệnh..."
+                  /></label>
+                  <button type="submit" class="btn btn-primary">
+                    Lưu tình trạng sức khỏe
+                  </button>
+                </form>
+                <p id="dfEventStatus" class="df-note"></p>
+              </div>
+              <div class="card table-card" style="margin-top: 16px">
+                <h3>Lịch sử theo dõi</h3>
+                <div class="table-wrap">
+                  <div
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      flex-wrap: wrap;
+                      margin: 12px 0;
+                      align-items: center;
+                    "
+                  >
+                    <label
+                      >Từ ngày
+                      <input
+                        type="date"
+                        id="filterHealthFrom"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Đến ngày
+                      <input
+                        type="date"
+                        id="filterHealthTo"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Đàn
+                      <select
+                        id="filterHealthId"
+                        onchange="dfRenderRecords()"
+                      ></select></label
+                    ><button
+                      type="button"
+                      class="btn"
+                      onclick="clearHistory('Health')"
+                    >
+                      Xóa bộ lọc
+                    </button>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Ngày</th>
+                        <th>Đàn vịt</th>
+                        <th>Bị bệnh</th>
+                        <th>Chết mới</th>
+                        <th>Ghi chú</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dfHealthHistory"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
-            <div class="notice">
-              ⚕️ Lưu ý: Lịch chăm sóc trong bản demo chỉ phục vụ quản lý. Hãy
-              tham khảo cán bộ thú y để xác định loại vaccine, liều dùng và thời
-              điểm phù hợp với đàn vịt thực tế.
+            <div id="df-vaccine" class="df-tab-panel hide">
+              <div
+                class="smart-alert"
+                id="smartVaccine"
+                style="margin: 0 0 16px"
+              ></div>
+              <div class="card df-form-card">
+                <h3>Ghi nhận tiêm phòng</h3>
+                <form
+                  class="df-form-grid"
+                  onsubmit="saveDuckRecord(event, 'vaccine')"
+                >
+                  <label
+                    >Đàn vịt<select
+                      id="dfVaccineFlock"
+                      required
+                    ></select></label
+                  ><label
+                    >Loại vắc-xin<input
+                      id="dfVaccineName"
+                      required
+                      maxlength="150" /></label
+                  ><label
+                    >Ngày tiêm<input
+                      type="date"
+                      id="dfVaccineDate"
+                      required /></label
+                  ><label
+                    >Ngày nhắc lại (nếu cần)<input
+                      type="date"
+                      id="dfVaccineRepeat" /></label
+                  ><label class="df-wide"
+                    >Ghi chú<input id="dfVaccineNote" maxlength="500" /></label
+                  ><button class="btn btn-primary" type="submit">
+                    Lưu tiêm phòng
+                  </button>
+                </form>
+              </div>
+              <div class="card table-card" style="margin-top: 16px">
+                <div class="table-wrap">
+                  <div
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      flex-wrap: wrap;
+                      margin: 12px 0;
+                      align-items: center;
+                    "
+                  >
+                    <label
+                      >Từ ngày
+                      <input
+                        type="date"
+                        id="filterVaccineFrom"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Đến ngày
+                      <input
+                        type="date"
+                        id="filterVaccineTo"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Đàn
+                      <select
+                        id="filterVaccineId"
+                        onchange="dfRenderRecords()"
+                      ></select></label
+                    ><button
+                      type="button"
+                      class="btn"
+                      onclick="clearHistory('Vaccine')"
+                    >
+                      Xóa bộ lọc
+                    </button>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Đàn vịt</th>
+                        <th>Vắc-xin</th>
+                        <th>Ngày tiêm</th>
+                        <th>Nhắc lại</th>
+                        <th>Ghi chú</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dfVaccineHistory"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div id="df-environment" class="df-tab-panel hide">
+              <div
+                class="smart-alert"
+                id="smartEnvironment"
+                style="margin: 0 0 16px"
+              ></div>
+              <div class="card df-form-card">
+                <h3>Nhập số đo môi trường thủ công</h3>
+                <form
+                  class="df-form-grid"
+                  onsubmit="saveDuckRecord(event, 'environment')"
+                >
+                  <label
+                    >Chuồng trại<select id="dfEnvBarn" required></select></label
+                  ><label
+                    >Ngày đo<input id="dfEnvDate" type="date" required /></label
+                  ><label
+                    >Nhiệt độ (°C)<input
+                      id="dfEnvTemp"
+                      type="number"
+                      min="-30"
+                      max="80"
+                      step="0.1"
+                      required /></label
+                  ><label
+                    >Độ ẩm (%)<input
+                      id="dfEnvHumidity"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      required /></label
+                  ><label
+                    >Độ sạch<select id="dfEnvClean">
+                      <option>Sạch</option>
+                      <option>Bẩn</option>
+                    </select></label
+                  ><label>Ghi chú<input id="dfEnvNote" maxlength="500" /></label
+                  ><button class="btn btn-primary" type="submit">
+                    Lưu môi trường
+                  </button>
+                </form>
+              </div>
+              <div class="card table-card" style="margin-top: 16px">
+                <div class="table-wrap">
+                  <div
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      flex-wrap: wrap;
+                      margin: 12px 0;
+                      align-items: center;
+                    "
+                  >
+                    <label
+                      >Từ ngày
+                      <input
+                        type="date"
+                        id="filterEnvFrom"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Đến ngày
+                      <input
+                        type="date"
+                        id="filterEnvTo"
+                        onchange="dfRenderRecords()" /></label
+                    ><label
+                      >Chuồng
+                      <select
+                        id="filterEnvId"
+                        onchange="dfRenderRecords()"
+                      ></select></label
+                    ><button
+                      type="button"
+                      class="btn"
+                      onclick="clearHistory('Env')"
+                    >
+                      Xóa bộ lọc
+                    </button>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Ngày</th>
+                        <th>Chuồng</th>
+                        <th>Nhiệt độ</th>
+                        <th>Độ ẩm</th>
+                        <th>Độ sạch</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dfEnvHistory"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div id="df-care" class="df-tab-panel hide">
+              <div class="grid stats">
+                <div class="card">
+                  <div class="stat-label">Tỷ lệ khỏe mạnh</div>
+                  <div class="stat-value" id="dfHealthRate">—</div>
+                  <div class="stat-foot">
+                    Theo lần ghi nhận mới nhất của từng đàn
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="stat-label">Lịch sắp tới</div>
+                  <div class="stat-value" id="healthUpcoming">2</div>
+                  <div class="stat-foot">Cần thực hiện đúng lịch</div>
+                </div>
+                <div class="card">
+                  <div class="stat-label">Đã hoàn thành</div>
+                  <div class="stat-value" id="healthDone">3</div>
+                  <div class="stat-foot">Lịch chăm sóc đã ghi nhận</div>
+                </div>
+                <div class="card">
+                  <div class="stat-label">Đàn cần theo dõi</div>
+                  <div class="stat-value" id="dfSickTotal">0</div>
+                  <div class="stat-foot">
+                    Số con đang bị bệnh theo lần ghi nhận gần nhất
+                  </div>
+                </div>
+              </div>
+              <div class="toolbar">
+                <div class="search">
+                  <input
+                    id="healthSearch"
+                    placeholder="Tìm lịch chăm sóc..."
+                    oninput="renderHealth()"
+                  />
+                </div>
+                <select
+                  id="healthFilter"
+                  class="filter"
+                  onchange="renderHealth()"
+                >
+                  <option value="">Tất cả trạng thái</option>
+                  <option>Chờ thực hiện</option>
+                  <option>Đã hoàn thành</option>
+                </select>
+              </div>
+              <div class="card table-card">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>CÔNG VIỆC</th>
+                        <th>LỨA NUÔI</th>
+                        <th>NGÀY THỰC HIỆN</th>
+                        <th>NGƯỜI PHỤ TRÁCH</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                      </tr>
+                    </thead>
+                    <tbody id="healthTable"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="notice">
+                ⚕️ Lưu ý: Lịch chăm sóc trong bản demo chỉ phục vụ quản lý. Hãy
+                tham khảo cán bộ thú y để xác định loại vaccine, liều dùng và
+                thời điểm phù hợp với đàn vịt thực tế.
+              </div>
             </div>
           </section>
           <section id="page-finance" class="page hide">
@@ -1893,7 +2471,8 @@
               </div>
               <div class="chart-wrap"><canvas id="financeChart2"></canvas></div>
               <div class="legend">
-                <span>Doanh thu</span><span class="orange">Chi phí</span>
+                <span>Doanh thu</span><span class="orange">Chi phí</span
+                ><span style="color: #3260a8">Lợi nhuận</span>
               </div>
             </div>
             <div class="toolbar">
@@ -2086,6 +2665,13 @@
                   <h3>3. Biên bản đã lưu</h3>
                   <p id="minutesSavedAt">Chưa có biên bản được lưu.</p>
                 </div>
+                <button
+                  class="btn"
+                  type="button"
+                  onclick="deleteSavedMinutes()"
+                >
+                  🗑 Xóa biên bản đã lưu
+                </button>
               </div>
               <div id="minutesPreview" class="notice">
                 Điền thông tin phía trên rồi nhấn “Lưu biên bản”.
@@ -2246,6 +2832,13 @@
                   <h3>3. Biên bản đã lưu</h3>
                   <p id="minutesSavedAt">Chưa có biên bản được lưu.</p>
                 </div>
+                <button
+                  class="btn"
+                  type="button"
+                  onclick="deleteSavedMinutes()"
+                >
+                  🗑 Xóa biên bản đã lưu
+                </button>
               </div>
               <div id="minutesPreview" class="notice">
                 Điền thông tin phía trên rồi nhấn “Lưu biên bản”.
@@ -2253,8 +2846,7 @@
             </div>
           </section>
           <div class="footer-note">
-            DUCKFARM SMART · Công nghệ đồng hành cùng người chăn nuôi · Bản demo
-            lưu dữ liệu trên thiết bị này
+            DUCKFARM SMART · Công nghệ đồng hành cùng người chăn nuôi
           </div>
         </div>
       </main>
@@ -2432,7 +3024,7 @@
         });
       });
 
-      const API_URL = "http://localhost:3001/api";
+      const API_URL = "https://duckfarm-smart-test.onrender.com/api";
 
       async function kiemTraKetNoiBackend() {
         try {
@@ -2451,9 +3043,7 @@
         }
       }
 
-      kiemTraKetNoiBackend();
-
-      const todayISO = () => new Date().toISOString().slice(0, 10);
+      const todayISO = () => smartDay();
       const dateOffset = (n) => {
         let d = new Date();
         d.setDate(d.getDate() + n);
@@ -2767,7 +3357,7 @@
           flocks: "Quản lý đàn vịt",
           barns: "Quản lý chuồng trại",
           feed: "Thức ăn & vật tư",
-          health: "Sức khỏe & tiêm phòng",
+          health: "Theo dõi sức khỏe",
           finance: "Tài chính",
           minutes: "Biên bản & nhu cầu",
         };
@@ -2778,7 +3368,11 @@
         if (page === "minutes") renderMinutes();
         if (page === "finance") renderFinanceReport();
         if (page === "dashboard" || page === "finance")
-          setTimeout(drawFinanceChart, 60);
+          setTimeout(() => {
+            drawFinanceChart();
+            drawDuckAreaChart();
+            drawExpensePieChart();
+          }, 60);
       }
       $("nav").addEventListener("click", (e) => {
         let b = e.target.closest("button[data-page]");
@@ -2805,6 +3399,23 @@
       function renderDashboard() {
         let ducks = db.flocks.reduce((a, f) => a + Number(f.count || 0), 0);
         $("statDucks").textContent = num(ducks);
+        if (typeof dfEvents !== "undefined" && dfEvents.length) {
+          const latest = new Map();
+          dfEvents.forEach((e) => {
+            const prev = latest.get(e.MaDan);
+            if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
+              latest.set(e.MaDan, e);
+          });
+          const sick = [...latest.values()].reduce(
+            (n, e) => n + Number(e.SoConBenh || 0),
+            0,
+          );
+          $("statHealth").textContent = ducks
+            ? ((Math.max(0, ducks - sick) / ducks) * 100)
+                .toFixed(1)
+                .replace(".", ",") + "%"
+            : "—";
+        } else $("statHealth").textContent = "—";
         $("flockDucks").textContent = num(ducks);
         $("flockCount").textContent = db.flocks.length;
 
@@ -2854,7 +3465,7 @@
           .filter((h) => h.status === "Chờ thực hiện")
           .sort((a, b) => a.date.localeCompare(b.date))
           .slice(0, 3);
-        $("reminderCount").textContent = upcoming.length + " việc";
+        $("reminderCount").textContent = "—";
         $("activityList").innerHTML =
           upcoming
             .map(
@@ -2873,13 +3484,7 @@
 
       async function taiDanVitTuSQL() {
         try {
-          const response = await fetch("http://localhost:3001/api/danvit");
-
-          if (!response.ok) {
-            throw new Error("Khong the lay du lieu dan vit");
-          }
-
-          const danhSach = await response.json();
+          const danhSach = await goiAPI("/danvit");
 
           db.flocks = danhSach.map((dan) => ({
             id: dan.MaDan,
@@ -2893,12 +3498,15 @@
             barnId: dan.MaChuong,
           }));
 
+          smartLoaded.flocks = true;
           renderDashboard();
           renderFlocks();
           renderBarns();
+          dfRenderRecords();
 
           console.log("Da hien thi dan vit tu SQL Server:", db.flocks);
         } catch (error) {
+          smartLoaded.flocks = false;
           console.error("Loi tai dan vit:", error);
         }
       }
@@ -2915,10 +3523,10 @@
           arr
             .map(
               (f) =>
-                `<tr><td><div class="duck-name"><div class="duck-icon">🦆</div><div><b>${safe(f.name)}</b><small>${safe(f.note || "Mã lứa #" + f.id)}</small></div></div></td><td>${safe(f.breed)}</td><td><b>${num(f.count)}</b> con</td><td>${formatDate(f.date)}</td><td>${Number(f.age) || 0} ngày</td><td>${badge(f.status)}</td><td><div class="actions-cell"><button class="icon-btn" onclick="viewFlock(${f.id})" title="Chi tiết">↗</button><button class="icon-btn" onclick="editItem('flock',${f.id})" title="Sửa">✎</button><button class="icon-btn" onclick="deleteItem('flock',${f.id})" title="Xóa">⌫</button></div></td></tr>`,
+                `<tr><td><div class="duck-name"><div class="duck-icon">🦆</div><div><b>${safe(f.name)}</b><small>${safe(f.note || "Mã lứa #" + f.id)}</small></div></div></td><td>${safe(f.breed)}</td><td><b>${num(f.count)}</b> con</td><td>${num(dfDeadForFlock(f.id))} con</td><td>${formatDate(f.date)}</td><td>${Number(f.age) || 0} ngày</td><td>${badge(f.status)}</td><td><div class="actions-cell"><button class="icon-btn" onclick="viewFlock(${f.id})" title="Chi tiết">↗</button><button class="icon-btn" onclick="editItem('flock',${f.id})" title="Sửa">✎</button><button class="icon-btn" onclick="deleteItem('flock',${f.id})" title="Xóa">⌫</button></div></td></tr>`,
             )
             .join("") ||
-          '<tr><td colspan="7" class="empty">Không tìm thấy dữ liệu phù hợp.</td></tr>';
+          '<tr><td colspan="8" class="empty">Không tìm thấy dữ liệu phù hợp.</td></tr>';
       }
 
       let selectedBarnId = null;
@@ -3073,6 +3681,13 @@
       async function goiAPI(path, method = "GET", data) {
         method = method.toUpperCase();
         const isWrite = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
+        if (
+          isWrite &&
+          (!lastSQL || failedReads.size || loadingSQL || !navigator.onLine)
+        )
+          throw new Error(
+            "Dữ liệu chưa đồng bộ. Vui lòng tải lại trước khi lưu, sửa hoặc xóa.",
+          );
         if (isWrite && !yeuCauDangNhap())
           throw new Error("Vui lòng đăng nhập Demo trước khi thay đổi dữ liệu");
         const options = { method, headers: {} };
@@ -3081,26 +3696,58 @@
           options.headers["Content-Type"] = "application/json";
           options.body = JSON.stringify(data);
         }
-        const response = await fetch(API_BASE + path, options);
-        const raw = await response.text();
-        let result;
+        let response;
+        if (isWrite) activeWrites++;
         try {
-          result = raw ? JSON.parse(raw) : null;
-        } catch {
-          result = raw;
-        }
-        if (!response.ok) {
-          if (isWrite && response.status === 401) {
-            demoToken = "";
-            sessionStorage.removeItem("duckfarm_demo_token");
-            capNhatNutDangNhap();
-            moDangNhap();
+          try {
+            response = await fetch(API_BASE + path, {
+              ...options,
+              cache: "no-store",
+              signal: AbortSignal.timeout(120000),
+            });
+          } catch (err) {
+            connectionFailure(path, method);
+            throw new Error(
+              isWrite
+                ? "Chưa xác nhận được kết quả lưu. Hãy tải lại dữ liệu và kiểm tra trước khi gửi lại."
+                : "Kết nối gián đoạn. Vui lòng chờ rồi tải lại dữ liệu.",
+            );
           }
-          throw new Error(
-            result?.message || `API ${path}: HTTP ${response.status}`,
-          );
+          let raw;
+          try {
+            raw = await response.text();
+          } catch (err) {
+            connectionFailure(path, method);
+            throw err;
+          }
+          let result;
+          try {
+            result = raw ? JSON.parse(raw) : null;
+          } catch {
+            result = raw;
+          }
+          if (!response.ok) {
+            if (!isWrite || response.status >= 500 || response.status === 429)
+              connectionFailure(path, method);
+            if (isWrite && response.status === 401) {
+              demoToken = "";
+              sessionStorage.removeItem("duckfarm_demo_token");
+              capNhatNutDangNhap();
+              moDangNhap();
+            }
+            throw new Error(
+              result?.message || `API ${path}: HTTP ${response.status}`,
+            );
+          }
+          if (!isWrite && !Array.isArray(result)) {
+            connectionFailure(path, method);
+            throw new Error("Dữ liệu trả về không hợp lệ");
+          }
+          if (!isWrite) failedReads.delete(path);
+          return result;
+        } finally {
+          if (isWrite) activeWrites--;
         }
-        return result;
       }
 
       // Chuyen ten cot SQL sang cau truc hien tai cua giao dien.
@@ -3169,7 +3816,7 @@
           }),
           to: (x) => ({
             TieuDe: x.title,
-            LoaiGiaoDich: x.type,
+            LoaiGiaoDich: x.type === "income" ? "thu" : "chi",
             NgayGiaoDich: x.date,
             MaDan: db.flocks.find((f) => f.name === x.flock)?.id ?? null,
             TenDanLuuTru: x.flock,
@@ -3185,19 +3832,14 @@
         if (!Array.isArray(rows))
           throw new Error("API không trả về danh sách: " + cfg.path);
         db[cfg.key] = rows.map(cfg.from);
+        if (type === "transaction") smartLoaded.finance = true;
         renderAll();
         console.log("Đã tải SQL " + type + ":", db[cfg.key]);
       }
 
       async function taiChuongTraiTuSQL() {
         try {
-          const response = await fetch("http://localhost:3001/api/chuongtrai");
-
-          if (!response.ok) {
-            throw new Error("Khong the tai chuong trai");
-          }
-
-          const danhSach = await response.json();
+          const danhSach = await goiAPI("/chuongtrai");
 
           db.barns = danhSach.map((chuong) => ({
             id: chuong.MaChuong,
@@ -3283,10 +3925,12 @@
         <h3>${safe(barn.name)}</h3>
         <p>Giống chuyên nuôi: ${safe(barn.breed)}</p>
       </div>
-      <button class="btn btn-primary"
-        onclick="openBarnFlock(${barn.id})">
-        ＋ Thêm lứa nuôi
-      </button>
+      <div class="head-actions">
+        <button class="btn btn-danger" type="button"
+          onclick="xoaChuongTrai(${barn.id})">🗑 Xóa chuồng</button>
+        <button class="btn btn-primary" type="button"
+          onclick="openBarnFlock(${barn.id})">＋ Thêm lứa nuôi</button>
+      </div>
     </div>
 
     <h3>Lứa đang nuôi (${active.length})</h3>
@@ -3341,6 +3985,44 @@
   `;
 
         $("barnDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function xoaChuongTrai(id) {
+        const barn = db.barns.find((b) => Number(b.id) === Number(id));
+        if (!barn) return;
+        if (!yeuCauDangNhap()) return;
+
+        // Khong xoa chuong da co lua nuoi, ke ca lua da hoan thanh.
+        const linked = db.flocks.filter((f) => Number(f.barnId) === Number(id));
+        if (linked.length) {
+          toast(
+            "Không thể xóa: chuồng đã có " +
+              linked.length +
+              " lứa nuôi liên kết.",
+          );
+          return;
+        }
+
+        if (
+          !confirm(
+            'Bạn có chắc muốn xóa chuồng "' +
+              barn.name +
+              '"?\nThao tác này không thể hoàn tác.',
+          )
+        )
+          return;
+        try {
+          await goiAPI("/chuongtrai/" + encodeURIComponent(id), "DELETE");
+          db.barns = db.barns.filter((b) => Number(b.id) !== Number(id));
+          if (Number(selectedBarnId) === Number(id)) selectedBarnId = null;
+          $("barnDetailContent").innerHTML =
+            '<div class="empty">Hãy chọn một chuồng để xem thông tin chi tiết.</div>';
+          renderAll();
+          toast("Đã xóa chuồng trại thành công.");
+        } catch (error) {
+          console.error("Lỗi xóa chuồng:", error);
+          toast("Không thể xóa chuồng: " + error.message);
+        }
       }
 
       function openBarnFlock(id) {
@@ -3405,6 +4087,7 @@
         renderFeed();
         renderHealth();
         renderTransactions();
+        dfRenderRecords();
         if (currentPage === "dashboard" || currentPage === "finance") {
           drawFinanceChart();
         }
@@ -3430,7 +4113,7 @@
         }
         event.preventDefault();
 
-        const form = $("minutesForm");
+        const form = event.currentTarget;
         const data = Object.fromEntries(new FormData(form).entries());
 
         data.savedAt = new Date().toLocaleString("vi-VN");
@@ -3442,7 +4125,9 @@
 
       function renderMinutes() {
         const data = getMinutesData();
-        const form = $("minutesForm");
+        const form =
+          document.querySelector("#page-minutes:not(.hide) #minutesForm") ||
+          $("minutesForm");
 
         if (data && form) {
           Object.entries(data).forEach(([key, value]) => {
@@ -3455,8 +4140,9 @@
           $("minutesDate").value = todayISO();
         }
 
-        const preview = $("minutesPreview");
-        const savedAt = $("minutesSavedAt");
+        const section = form?.closest("section") || document;
+        const preview = section.querySelector("#minutesPreview");
+        const savedAt = section.querySelector("#minutesSavedAt");
 
         if (!preview || !savedAt) return;
 
@@ -3500,6 +4186,37 @@
               "</p>",
           )
           .join("");
+      }
+
+      function deleteSavedMinutes() {
+        if (!yeuCauDangNhap()) return;
+        if (!getMinutesData()) {
+          toast("Hiện chưa có biên bản đã lưu để xóa.");
+          return;
+        }
+        if (
+          !confirm(
+            "Bạn có chắc muốn xóa biên bản đã lưu trên thiết bị này? Thao tác này không thể hoàn tác.",
+          )
+        )
+          return;
+        localStorage.removeItem(MINUTES_KEY);
+        document.querySelectorAll("form#minutesForm").forEach((form) => {
+          form.reset();
+          const dateField = form.querySelector('[name="date"]');
+          if (dateField) dateField.value = todayISO();
+        });
+        document
+          .querySelectorAll('[id="minutesSavedAt"]')
+          .forEach((el) => (el.textContent = "Chưa có biên bản được lưu."));
+        document
+          .querySelectorAll('[id="minutesPreview"]')
+          .forEach(
+            (el) =>
+              (el.textContent =
+                "Điền thông tin phía trên rồi nhấn “Lưu biên bản”."),
+          );
+        toast("Đã xóa biên bản đã lưu trên thiết bị này.");
       }
 
       function printMinutes() {
@@ -3826,23 +4543,35 @@
         }
 
         if (sqlConfig[modalType]) {
-          const cfg = sqlConfig[modalType];
+          // Luu loai bieu mau truoc khi dong modal: closeModal() se xoa modalType.
+          const savedType = modalType;
+          const cfg = sqlConfig[savedType];
+          const wasEditing = editing !== null;
           try {
             await goiAPI(
-              cfg.path + (editing !== null ? "/" + editing : ""),
-              editing !== null ? "PUT" : "POST",
+              cfg.path + (wasEditing ? "/" + editing : ""),
+              wasEditing ? "PUT" : "POST",
               cfg.to(obj),
             );
-            closeModal();
-            await taiDuLieuSQL(modalType);
-            toast(
-              editing !== null
-                ? "Đã cập nhật trên SQL Server!"
-                : "Đã thêm vào SQL Server!",
-            );
           } catch (err) {
-            console.error("Lỗi lưu " + modalType + ":", err);
+            console.error("Lỗi ghi SQL " + savedType + ":", err);
             toast("Lưu thất bại: " + err.message);
+            return;
+          }
+          // Ghi SQL da thanh cong. Loi tai lai danh sach khong phai loi luu.
+          closeModal();
+          toast(
+            wasEditing
+              ? "Đã cập nhật trên SQL Server!"
+              : "Đã thêm vào SQL Server!",
+          );
+          try {
+            await taiDuLieuSQL(savedType);
+          } catch (err) {
+            console.error("Lỗi tải lại " + savedType + ":", err);
+            toast(
+              "Đã lưu thành công, nhưng chưa tải lại danh sách. Hãy làm mới trang.",
+            );
           }
           return;
         }
@@ -3961,23 +4690,40 @@
         $("modalTitle").textContent = f.name;
         $("modalSubtitle").textContent = "Chi tiết hồ sơ lứa nuôi";
         $("formFields").innerHTML =
-          `<div class="detail-grid full"><div class="detail-box"><small>GIỐNG VỊT</small><b>${safe(f.breed)}</b></div><div class="detail-box"><small>SỐ LƯỢNG</small><b>${num(f.count)} con</b></div><div class="detail-box"><small>NGÀY NHẬP ĐÀN</small><b>${formatDate(f.date)}</b></div><div class="detail-box"><small>ĐỘ TUỔI</small><b>${num(f.age)} ngày</b></div><div class="detail-box"><small>TRẠNG THÁI</small><b>${safe(f.status)}</b></div><div class="detail-box"><small>LỢI NHUẬN ĐÃ GHI NHẬN</small><b>${money(inc - out)}</b></div><div class="detail-box" style="grid-column:1/-1"><small>GHI CHÚ</small><b>${safe(f.note || "Chưa có ghi chú")}</b></div></div>`;
+          `<div class="detail-grid full"><div class="detail-box"><small>GIỐNG VỊT</small><b>${safe(f.breed)}</b></div><div class="detail-box"><small>SỐ CON CÒN LẠI</small><b>${num(f.count)} con</b></div><div class="detail-box"><small>SỐ CON ĐÃ CHẾT (ĐÃ GHI NHẬN)</small><b>${num(dfDeadForFlock(f.id))} con</b></div><div class="detail-box"><small>NGÀY NHẬP ĐÀN</small><b>${formatDate(f.date)}</b></div><div class="detail-box"><small>ĐỘ TUỔI</small><b>${num(f.age)} ngày</b></div><div class="detail-box"><small>TRẠNG THÁI</small><b>${safe(f.status)}</b></div><div class="detail-box"><small>LỢI NHUẬN ĐÃ GHI NHẬN</small><b>${money(inc - out)}</b></div><div class="detail-box" style="grid-column:1/-1"><small>GHI CHÚ</small><b>${safe(f.note || "Chưa có ghi chú")}</b></div></div>`;
         $("dataForm").onsubmit = (e) => e.preventDefault();
         $("dataForm").querySelector(".modal-actions").innerHTML =
           `<button type="button" class="btn" onclick="closeModal()">Đóng</button><button type="button" class="btn btn-primary" onclick="closeModal();editItem('flock',${f.id})">✎ Sửa hồ sơ</button>`;
         $("modalBackdrop").classList.add("open");
       }
       function exportData() {
-        let blob = new Blob([JSON.stringify(db, null, 2)], {
-            type: "application/json;charset=utf-8",
-          }),
-          url = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "duckfarm-smart-du-lieu.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        toast("Đã xuất dữ liệu JSON.");
+        const items = [...db.transactions].sort((a, b) =>
+          (a.date || "").localeCompare(b.date || ""),
+        );
+        const income = items
+          .filter((x) => x.type === "income")
+          .reduce((n, x) => n + Number(x.amount || 0), 0);
+        const expense = items
+          .filter((x) => x.type === "expense")
+          .reduce((n, x) => n + Number(x.amount || 0), 0);
+        const rows = items
+          .map(
+            (t) =>
+              `<tr><td>${safe(t.date || "")}</td><td>${safe(t.title || "")}</td><td>${t.type === "income" ? "Thu" : "Chi"}</td><td>${safe(t.flock || "")}</td><td style="text-align:right">${money(Number(t.amount || 0))}</td></tr>`,
+          )
+          .join("");
+        const report = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo tài chính DUCKFARM SMART</title><style>body{font-family:Arial,sans-serif;margin:30px;color:#173c30}h1{font-size:23px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccd7d0;padding:8px;text-align:left}th{background:#e9f4ee}.summary{margin:22px 0;line-height:1.8}@page{size:A4;margin:15mm}@media print{button{display:none}}</style></head><body><h1>DUCKFARM SMART – BÁO CÁO TÀI CHÍNH</h1><p>Ngày xuất: ${new Date().toLocaleDateString("vi-VN")}</p><div class="summary"><b>Tổng doanh thu:</b> ${money(income)}<br><b>Tổng chi phí:</b> ${money(expense)}<br><b>Chênh lệch thu – chi:</b> ${money(income - expense)}</div><table><thead><tr><th>Ngày</th><th>Nội dung</th><th>Loại</th><th>Đàn</th><th>Số tiền</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Chưa có giao dịch</td></tr>'}</tbody></table><p><i>Báo cáo được tổng hợp từ các giao dịch đã tải về từ hệ thống.</i></p><button onclick="window.print()">In / Lưu thành PDF</button></body></html>`;
+        const win = window.open("", "_blank");
+        if (!win) {
+          toast(
+            "Trình duyệt đang chặn cửa sổ. Hãy cho phép pop-up để xuất PDF.",
+          );
+          return;
+        }
+        win.document.write(report);
+        win.document.close();
+        win.focus();
+        toast("Đã mở báo cáo. Chọn In / Lưu thành PDF.");
       }
       function drawFinanceChart() {
         drawChart($("financeChart"));
@@ -4004,7 +4750,8 @@
         for (let i = n - 1; i >= 0; i--) {
           let d = new Date(base.getFullYear(), base.getMonth() - i, 1);
           labels.push("T" + (d.getMonth() + 1));
-          let key = d.toISOString().slice(0, 7);
+          let key =
+            d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
           let inc =
             db.transactions
               .filter((t) => t.type === "income" && t.date.startsWith(key))
@@ -4015,12 +4762,6 @@
               .reduce((a, t) => a + t.amount, 0) / 1e6;
           rev.push(inc);
           cost.push(out);
-        }
-        if (rev.every((v) => v === 0) && cost.every((v) => v === 0)) {
-          rev = labels.map((_, i) => [18, 24, 21, 29, 25, 31][6 - n + i] || 20);
-          cost = labels.map(
-            (_, i) => [12, 15, 14, 18, 16, 19][6 - n + i] || 14,
-          );
         }
         let max = Math.max(5, ...rev, ...cost) * 1.18;
         let pad = { l: 34, r: 8, t: 12, b: 27 },
@@ -4057,6 +4798,18 @@
           ctx.textBaseline = "top";
           ctx.fillText(lab, x, pad.t + ch + 9);
         });
+        // Duong loi nhuan: duong mau xanh duong (co the am)
+        ctx.strokeStyle = "#3260a8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        labels.forEach((_, i) => {
+          const v = rev[i] - cost[i];
+          const x = pad.l + group * i + group / 2;
+          const y = pad.t + ch - (Math.max(0, v) / max) * ch;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
       }
       function roundRect(ctx, x, y, w, h, r) {
         if (h < 0) return;
@@ -4068,7 +4821,736 @@
         ctx.arcTo(x, y, x + w, y, r);
         ctx.closePath();
       }
-      window.addEventListener("resize", () => drawFinanceChart());
+      // DUCKFARM: health monitoring, vaccination, environment and dynamic charts.
+      const smartLoaded = {
+        finance: false,
+        flocks: false,
+        events: false,
+        vaccines: false,
+        environment: false,
+      };
+      let dfEvents = [],
+        dfVaccines = [],
+        dfEnvironments = [];
+      const dfColors = ["#176b4f", "#369a74", "#85c7a0", "#c8e6a8", "#9ab8d2"];
+      function switchHealthTab(id, button) {
+        document
+          .querySelectorAll(".df-tab-panel")
+          .forEach((x) => x.classList.toggle("hide", x.id !== "df-" + id));
+        document
+          .querySelectorAll(".df-tab")
+          .forEach((x) => x.classList.remove("active"));
+        button.classList.add("active");
+      }
+      function dfDeadForFlock(id) {
+        return dfEvents
+          .filter((e) => Number(e.MaDan) === Number(id))
+          .reduce((n, e) => n + Number(e.SoConChet || 0), 0);
+      }
+      function dfDate(x) {
+        return String(x || "").slice(0, 10);
+      }
+      function dfSelect(id, items, placeholder) {
+        const el = $(id);
+        if (!el) return;
+        const v = el.value;
+        el.innerHTML =
+          '<option value="">' +
+          placeholder +
+          "</option>" +
+          items
+            .map(
+              (x) =>
+                '<option value="' +
+                Number(x.id) +
+                '">' +
+                safe(x.name) +
+                "</option>",
+            )
+            .join("");
+        if ([...el.options].some((o) => o.value === v)) el.value = v;
+      }
+      function dfRefreshForms() {
+        dfSelect("dfEventFlock", db.flocks, "Chọn đàn");
+        dfSelect("dfVaccineFlock", db.flocks, "Chọn đàn");
+        dfSelect("dfEnvBarn", db.barns, "Chọn chuồng");
+      }
+      function dfFlockName(id) {
+        return (
+          db.flocks.find((f) => Number(f.id) === Number(id))?.name ||
+          "Đàn #" + id
+        );
+      }
+      function dfBarnName(id) {
+        return (
+          db.barns.find((f) => Number(f.id) === Number(id))?.name ||
+          "Chuồng #" + id
+        );
+      }
+      function dfRenderRecords() {
+        dfRefreshForms();
+        for (const k of ["Health", "Vaccine", "Env"])
+          dfSelect(
+            "filter" + k + "Id",
+            k === "Env" ? db.barns : db.flocks,
+            "Tất cả",
+          );
+        const latest = new Map();
+        dfEvents.forEach((e) => {
+          const prev = latest.get(e.MaDan);
+          if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
+            latest.set(e.MaDan, e);
+        });
+        const sick = [...latest.values()].reduce(
+          (n, e) => n + Number(e.SoConBenh || 0),
+          0,
+        );
+        const alive = db.flocks.reduce((n, f) => n + Number(f.count || 0), 0);
+        if ($("dfSickTotal")) $("dfSickTotal").textContent = num(sick);
+        if ($("dfHealthRate"))
+          $("dfHealthRate").textContent = alive
+            ? ((Math.max(0, alive - sick) / alive) * 100)
+                .toFixed(1)
+                .replace(".", ",") + "%"
+            : "—";
+        $("dfHealthHistory").innerHTML =
+          dfEvents
+            .filter((e) => historyMatch("Health", e, "NgayGhiNhan", "MaDan"))
+            .sort((a, b) =>
+              dfDate(b.NgayGhiNhan).localeCompare(dfDate(a.NgayGhiNhan)),
+            )
+            .map(
+              (e) =>
+                `<tr><td>${safe(dfDate(e.NgayGhiNhan))}</td><td>${safe(dfFlockName(e.MaDan))}</td><td>${num(e.SoConBenh)}</td><td>${num(e.SoConChet)}</td><td>${safe(e.GhiChu || "")}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
+        $("dfVaccineHistory").innerHTML =
+          dfVaccines
+            .filter((e) => historyMatch("Vaccine", e, "NgayTiem", "MaDan"))
+            .sort((a, b) =>
+              dfDate(b.NgayTiem).localeCompare(dfDate(a.NgayTiem)),
+            )
+            .map(
+              (e) =>
+                `<tr><td>${safe(dfFlockName(e.MaDan))}</td><td>${safe(e.TenVacXin)}</td><td>${safe(dfDate(e.NgayTiem))}</td><td>${safe(dfDate(e.NgayNhacLai))}</td><td>${safe(e.GhiChu || "")}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
+        $("dfEnvHistory").innerHTML =
+          dfEnvironments
+            .filter((e) => historyMatch("Env", e, "NgayDo", "MaChuong"))
+            .sort((a, b) => dfDate(b.NgayDo).localeCompare(dfDate(a.NgayDo)))
+            .map(
+              (e) =>
+                `<tr><td>${safe(dfDate(e.NgayDo))}</td><td>${safe(dfBarnName(e.MaChuong))}</td><td>${Number(e.NhietDo)}°C</td><td>${Number(e.DoAm)}%</td><td>${safe(e.DoSach)}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
+        renderFlocks();
+        renderDashboard();
+        drawDuckAreaChart();
+        drawExpensePieChart();
+        smartRender();
+      }
+      async function dfLoadRecords() {
+        const paths = [
+          ["/theodoisuckhoe", "events"],
+          ["/tiemphong", "vaccines"],
+          ["/moitruong", "environment"],
+        ];
+        for (const [path, key] of paths) {
+          try {
+            const result = await goiAPI(path);
+            if (!Array.isArray(result)) throw new Error("Dữ liệu không hợp lệ");
+            smartLoaded[key] = true;
+            if (key === "events") dfEvents = result;
+            else if (key === "vaccines") dfVaccines = result;
+            else dfEnvironments = result;
+          } catch (err) {
+            smartLoaded[key] = false;
+            console.warn("Không tải được " + path, err.message);
+          }
+        }
+        dfRenderRecords();
+      }
+      async function saveDuckHealthEvent(ev) {
+        ev.preventDefault();
+        const btn = ev.submitter;
+        if (btn) btn.disabled = true;
+        try {
+          const data = {
+            MaDan: Number($("dfEventFlock").value),
+            NgayGhiNhan: $("dfEventDate").value,
+            SoConBenh: Number($("dfEventSick").value),
+            SoConChet: Number($("dfEventDead").value),
+            GhiChu: $("dfEventNote").value,
+          };
+          await goiAPI("/theodoisuckhoe", "POST", data);
+          ev.target.reset();
+          $("dfEventDate").value = todayISO();
+          await taiDanVitTuSQL();
+          await dfLoadRecords();
+          toast("Đã lưu và cập nhật số vịt còn lại trong Azure SQL.");
+        } catch (err) {
+          toast("Không lưu được: " + err.message);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+      async function saveDuckRecord(ev, type) {
+        ev.preventDefault();
+        const btn = ev.submitter;
+        if (btn) btn.disabled = true;
+        try {
+          let path, data;
+          if (type === "vaccine") {
+            path = "/tiemphong";
+            data = {
+              MaDan: Number($("dfVaccineFlock").value),
+              TenVacXin: $("dfVaccineName").value,
+              NgayTiem: $("dfVaccineDate").value,
+              NgayNhacLai: $("dfVaccineRepeat").value || null,
+              GhiChu: $("dfVaccineNote").value,
+            };
+          } else {
+            path = "/moitruong";
+            data = {
+              MaChuong: Number($("dfEnvBarn").value),
+              NgayDo: $("dfEnvDate").value,
+              NhietDo: Number($("dfEnvTemp").value),
+              DoAm: Number($("dfEnvHumidity").value),
+              DoSach: $("dfEnvClean").value,
+              GhiChu: $("dfEnvNote").value,
+            };
+          }
+          await goiAPI(path, "POST", data);
+          ev.target.reset();
+          $("dfVaccineDate").value = todayISO();
+          $("dfEnvDate").value = todayISO();
+          await dfLoadRecords();
+          toast("Đã lưu tình trạng sức khỏe.");
+        } catch (err) {
+          toast("Không lưu được: " + err.message);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+      function dfDrawStackedArea(canvas, series, labels) {
+        if (!canvas || canvas.offsetParent === null) return;
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        if (!w || !h) return;
+        const dpr = devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 43, r: 10, t: 15, b: 28 },
+          cw = w - pad.l - pad.r,
+          ch = h - pad.t - pad.b;
+        const totals = labels.map((_, i) =>
+          series.reduce((sum, x) => sum + (x.values[i] || 0), 0),
+        );
+        const max = Math.max(1, ...totals) * 1.1;
+        for (let j = 0; j <= 4; j++) {
+          const y = pad.t + (j * ch) / 4;
+          ctx.strokeStyle = "#e4eee8";
+          ctx.beginPath();
+          ctx.moveTo(pad.l, y);
+          ctx.lineTo(w - pad.r, y);
+          ctx.stroke();
+          ctx.fillStyle = "#7b8b81";
+          ctx.font = "10px sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(
+            Math.round(max * (1 - j / 4)).toLocaleString("vi-VN"),
+            pad.l - 5,
+            y + 3,
+          );
+        }
+        let previous = Array(labels.length).fill(0);
+        series.forEach((part, index) => {
+          const next = previous.map((v, i) => v + (part.values[i] || 0));
+          ctx.beginPath();
+          next.forEach((v, i) => {
+            const x = pad.l + (i * cw) / Math.max(1, labels.length - 1),
+              y = pad.t + ch - (v / max) * ch;
+            if (!i) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          for (let i = labels.length - 1; i >= 0; i--) {
+            const x = pad.l + (i * cw) / Math.max(1, labels.length - 1),
+              y = pad.t + ch - (previous[i] / max) * ch;
+            ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = dfColors[index % dfColors.length];
+          ctx.fill();
+          previous = next;
+        });
+        ctx.fillStyle = "#7b8b81";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "center";
+        const step = Math.max(1, Math.ceil(labels.length / 6));
+        labels.forEach((lab, i) => {
+          if (i % step === 0 || i === labels.length - 1)
+            ctx.fillText(
+              lab,
+              pad.l + (i * cw) / Math.max(1, labels.length - 1),
+              h - 7,
+            );
+        });
+      }
+      function drawDuckAreaChart() {
+        const canvas = $("duckAreaChart");
+        if (!canvas || canvas.offsetParent === null) return;
+        const monthly = $("duckTrendPeriod")?.value === "month";
+        const now = new Date();
+        now.setHours(12, 0, 0, 0);
+        const days = monthly ? 12 : 30;
+        const dates = Array.from({ length: days }, (_, i) => {
+          const d = new Date(now);
+          if (monthly) {
+            d.setDate(1);
+            d.setMonth(d.getMonth() - (days - 1 - i));
+          } else d.setDate(d.getDate() - (days - 1 - i));
+          return d.toISOString().slice(0, 10);
+        });
+        const labels = dates.map((d) =>
+          monthly
+            ? "T" + Number(d.slice(5, 7))
+            : d.slice(8, 10) + "/" + d.slice(5, 7),
+        );
+        const breeds = [...new Set(db.flocks.map((f) => f.breed || "Khác"))];
+        const series = breeds.map((breed) => ({
+          name: breed,
+          values: dates.map((d) =>
+            db.flocks
+              .filter((f) => (f.breed || "Khác") === breed)
+              .reduce((sum, f) => {
+                let count = Number(f.count || 0);
+                for (const e of dfEvents) {
+                  if (
+                    Number(e.MaDan) === Number(f.id) &&
+                    dfDate(e.NgayGhiNhan) > d
+                  )
+                    count += Number(e.SoConChet || 0);
+                }
+                if (f.date && f.date > d) return sum;
+                return sum + Math.max(0, count);
+              }, 0),
+          ),
+        }));
+        dfDrawStackedArea(canvas, series, labels);
+        canvas.title =
+          "Số lượng theo giống: " + series.map((s) => s.name).join(", ");
+      }
+      function drawExpensePieChart() {
+        const canvas = $("expensePieChart");
+        if (!canvas || canvas.offsetParent === null) return;
+        const cats = smartCategories();
+        const sums = smartExpenseSums(cats);
+        const total = sums.reduce((a, b) => a + b, 0),
+          ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let angle = -Math.PI / 2;
+        const cx = canvas.width / 2,
+          cy = canvas.height / 2,
+          r = 85;
+        cats.forEach((c, i) => {
+          const delta = total ? (2 * Math.PI * sums[i]) / total : 0;
+          if (delta > 0) {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, angle, angle + delta);
+            ctx.closePath();
+            ctx.fillStyle = dfColors[i];
+            ctx.fill();
+          }
+          angle += delta;
+        });
+        if (!total) {
+          ctx.fillStyle = "#7b8b81";
+          ctx.font = "13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Chưa có chi phí", cx, cy);
+        }
+        const legend = $("expensePieLegend");
+        legend.innerHTML =
+          cats
+            .map(
+              (c, i) =>
+                `<div><span class="df-legend-dot" style="background:${dfColors[i]}"></span>${c[0]}: <b>${total ? ((100 * sums[i]) / total).toFixed(1) : "0"}%</b></div>`,
+            )
+            .join("") + "<small>Phân loại theo tên/nội dung giao dịch.</small>";
+      }
+
+      // SMART ALERTS: ngưỡng demo, không thay thế tư vấn thú y.
+      const SMART_LIMITS = {
+        costShare: 65,
+        duckDrop: 5,
+        vaccineDays: 3,
+        tempMin: 20,
+        tempMax: 30,
+        humidityMin: 50,
+        humidityMax: 75,
+        staleDays: 2,
+      };
+      function smartCategories() {
+        return [
+          ["Thức ăn", /thức ăn|thuc an|cám|cam\b|ngô|ngo\b|feed/i],
+          [
+            "Con giống",
+            /con giống|con giong|giống vịt|giong vit|mua vịt|mua vit/i,
+          ],
+          ["Thuốc và vắc-xin", /thuốc|thuoc|vắc|vac|tiêm|tiem/i],
+          ["Điện nước", /điện|dien|nước|nuoc/i],
+          ["Khác", /.*/],
+        ];
+      }
+      function smartExpenseSums(cats) {
+        const sums = cats.map(() => 0);
+        db.transactions
+          .filter((t) => t.type === "expense")
+          .forEach((t) => {
+            const i = cats.findIndex((c) =>
+              c[1].test((t.title || "") + " " + (t.note || "")),
+            );
+            sums[i < 0 ? 4 : i] += Number(t.amount || 0);
+          });
+        return sums;
+      }
+      function smartDay(d = new Date()) {
+        return new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Asia/Ho_Chi_Minh",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(d);
+      }
+      function smartDays(a, b) {
+        return (Date.parse(a) - Date.parse(b)) / 86400000;
+      }
+      function smartLatest(rows, key, date, id, today) {
+        const m = new Map();
+        for (const r of rows) {
+          const d = dfDate(r[date]);
+          if (!d || d > today) continue;
+          const k = key(r),
+            p = m.get(k);
+          if (
+            !p ||
+            d > dfDate(p[date]) ||
+            (d === dfDate(p[date]) && Number(r[id] || 0) > Number(p[id] || 0))
+          )
+            m.set(k, r);
+        }
+        return [...m.values()];
+      }
+      function smartShow(id, title, items) {
+        const el = $(id);
+        if (!el) return;
+        el.innerHTML =
+          "<h4>🔔 " +
+          safe(title) +
+          "</h4>" +
+          items
+            .map(
+              ([level, msg]) =>
+                '<p class="' +
+                level +
+                '">' +
+                safe(
+                  {
+                    danger: "● Cần xử lý: ",
+                    warn: "● Lưu ý: ",
+                    ok: "✓ ",
+                    neutral: "",
+                  }[level] + msg,
+                ) +
+                "</p>",
+            )
+            .join("");
+      }
+      function smartRender() {
+        const today = smartDay(),
+          L = SMART_LIMITS,
+          wait = [["neutral", "Chưa có dữ liệu đã tải để đánh giá."]];
+        let f = [],
+          c = [],
+          d = [],
+          v = [],
+          e = [];
+        if (smartLoaded.finance) {
+          const month = today.slice(0, 7),
+            prev = new Date(
+              Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 2, 1),
+            )
+              .toISOString()
+              .slice(0, 7),
+            day = +today.slice(8);
+          const totals = (key) => {
+            const rows = db.transactions.filter(
+              (t) =>
+                String(t.date).startsWith(key) &&
+                +String(t.date).slice(8, 10) <= day,
+            );
+            return {
+              n: rows.length,
+              income: rows
+                .filter((t) => t.type === "income")
+                .reduce((a, t) => a + Number(t.amount || 0), 0),
+              expense: rows
+                .filter((t) => t.type === "expense")
+                .reduce((a, t) => a + Number(t.amount || 0), 0),
+            };
+          };
+          const a = totals(month),
+            b = totals(prev),
+            net = a.income - a.expense,
+            old = b.income - b.expense;
+          if (!a.n) f.push(["neutral", "Chưa có giao dịch tháng này."]);
+          else {
+            if (net < 0)
+              f.push([
+                "danger",
+                "Chi vượt thu tháng này " +
+                  money(-net) +
+                  ". Kiểm tra các khoản chi và dòng tiền.",
+              ]);
+            if (b.n && net < old)
+              f.push([
+                "warn",
+                "Chênh lệch thu chi giảm " +
+                  money(old - net) +
+                  " so với cùng kỳ tháng trước (đến ngày " +
+                  day +
+                  ").",
+              ]);
+            if (!f.length)
+              f.push([
+                "ok",
+                "Chưa phát hiện chi vượt thu hoặc chênh lệch giảm trong kỳ có dữ liệu.",
+              ]);
+            if (!b.n)
+              f.push([
+                "neutral",
+                "Thiếu giao dịch cùng kỳ tháng trước để so sánh.",
+              ]);
+          }
+          const cats = smartCategories(),
+            sums = smartExpenseSums(cats),
+            total = sums.reduce((a, b) => a + b, 0);
+          if (total > 0) {
+            const i = sums.indexOf(Math.max(...sums)),
+              share = (100 * sums[i]) / total;
+            c.push([
+              share >= L.costShare ? "warn" : "ok",
+              cats[i][0] +
+                " chiếm " +
+                share.toFixed(1) +
+                "% tổng chi phí đã ghi nhận. " +
+                (share >= L.costShare
+                  ? "Kiểm tra định mức và giá mua; tỷ trọng cao chưa chắc là bất thường."
+                  : "Chưa vượt ngưỡng tập trung " + L.costShare + "%."),
+            ]);
+          } else c.push(["neutral", "Chưa có chi phí để phân tích."]);
+        }
+        if (smartLoaded.flocks && smartLoaded.events) {
+          const active = db.flocks.filter(
+            (x) => !/đã xuất|đã bán|kết thúc/i.test(x.status || ""),
+          );
+          const ids = new Set(active.map((x) => String(x.id)));
+          const deaths = dfEvents
+            .filter(
+              (x) =>
+                ids.has(String(x.MaDan)) &&
+                smartDays(today, dfDate(x.NgayGhiNhan)) >= 0 &&
+                smartDays(today, dfDate(x.NgayGhiNhan)) < 7,
+            )
+            .reduce((a, x) => a + Number(x.SoConChet || 0), 0);
+          const alive = active.reduce((a, x) => a + Number(x.count || 0), 0);
+          if (!active.length) d.push(["neutral", "Chưa có đàn đang theo dõi."]);
+          else if (!dfEvents.some((x) => ids.has(String(x.MaDan))))
+            d.push(["neutral", "Chưa có lịch sử hao hụt của đàn đang nuôi."]);
+          else {
+            const pct = alive + deaths ? (100 * deaths) / (alive + deaths) : 0;
+            d.push([
+              pct >= L.duckDrop ? "danger" : deaths ? "warn" : "ok",
+              "7 ngày gần đây ghi nhận " +
+                num(deaths) +
+                " con chết ở các đàn đang theo dõi" +
+                (deaths
+                  ? " (tỷ lệ ước tính " +
+                    pct.toFixed(1) +
+                    "%). Kiểm tra nguyên nhân hao hụt."
+                  : "."),
+            ]);
+          }
+          d.push([
+            "neutral",
+            "Chỉ đánh giá hao hụt đã ghi nhận; không coi xuất bán là vịt chết.",
+          ]);
+        }
+        if (smartLoaded.vaccines && smartLoaded.flocks) {
+          const rows = smartLatest(
+            dfVaccines,
+            (x) =>
+              String(x.MaDan) +
+              "|" +
+              String(x.TenVacXin || "")
+                .trim()
+                .toLowerCase(),
+            "NgayTiem",
+            "MaTiem",
+            today,
+          ).filter((x) =>
+            db.flocks.some(
+              (y) =>
+                String(y.id) === String(x.MaDan) &&
+                !/đã xuất|đã bán|kết thúc/i.test(y.status || ""),
+            ),
+          );
+          for (const x of rows) {
+            const date = dfDate(x.NgayNhacLai),
+              n = smartDays(date, today),
+              name = dfFlockName(x.MaDan) + " – " + x.TenVacXin;
+            if (!date || !Number.isFinite(n))
+              v.push(["neutral", name + ": chưa có ngày nhắc lại."]);
+            else if (n <= L.vaccineDays)
+              v.push([
+                n <= 0 ? "danger" : "warn",
+                name +
+                  ": " +
+                  (n < 0
+                    ? "quá hạn " + -n + " ngày"
+                    : n === 0
+                      ? "đến hạn hôm nay"
+                      : "còn " + n + " ngày") +
+                  " (" +
+                  date +
+                  "). Kiểm tra lịch với thú y.",
+              ]);
+          }
+          if (!v.length)
+            v.push([
+              rows.length ? "ok" : "neutral",
+              rows.length
+                ? "Không có lịch nhắc lại đến hạn trong 3 ngày tới."
+                : "Chưa có lịch tiêm của đàn đang nuôi.",
+            ]);
+        }
+        if (smartLoaded.environment) {
+          const rows = smartLatest(
+            dfEnvironments,
+            (x) => String(x.MaChuong),
+            "NgayDo",
+            "MaDo",
+            today,
+          );
+          for (const x of rows) {
+            const issues = [],
+              t = Number(x.NhietDo),
+              h = Number(x.DoAm),
+              date = dfDate(x.NgayDo);
+            if (x.NhietDo != null && (t < L.tempMin || t > L.tempMax))
+              issues.push(
+                "nhiệt độ " + t + "°C " + (t < L.tempMin ? "thấp" : "cao"),
+              );
+            if (x.DoAm != null && (h < L.humidityMin || h > L.humidityMax))
+              issues.push(
+                "độ ẩm " + h + "% " + (h < L.humidityMin ? "thấp" : "cao"),
+              );
+            if (String(x.DoSach).trim().toLowerCase() === "bẩn")
+              issues.push("chuồng bẩn, cần vệ sinh");
+            const stale = smartDays(today, date) > L.staleDays;
+            if (issues.length || stale)
+              e.push([
+                issues.length && !stale ? "warn" : "neutral",
+                dfBarnName(x.MaChuong) +
+                  " (" +
+                  date +
+                  "): " +
+                  [
+                    ...issues,
+                    ...(stale ? ["số đo đã cũ, cần đo lại"] : []),
+                  ].join("; ") +
+                  ".",
+              ]);
+          }
+          if (!e.length)
+            e.push([
+              rows.length ? "ok" : "neutral",
+              rows.length
+                ? "Các số đo gần nhất chưa vượt ngưỡng demo."
+                : "Chưa có số đo môi trường.",
+            ]);
+          e.push([
+            "neutral",
+            "Ngưỡng demo: 20–30°C, 50–75% độ ẩm; điều chỉnh theo tuổi vịt và hướng dẫn thú y.",
+          ]);
+        }
+        const all = [...f, ...c, ...d, ...v, ...e, ...v2Alerts()].filter(
+          (x) => x[0] === "danger" || x[0] === "warn",
+        );
+        const incomplete = !lastSQL || failedReads.size > 0 || loadingSQL;
+        const suggestions = [...all].sort(
+          (a, b) => Number(b[0] === "danger") - Number(a[0] === "danger"),
+        );
+        smartShow(
+          "smartCenter",
+          "Gợi ý công việc hôm nay",
+          incomplete
+            ? [
+                [
+                  "neutral",
+                  "Dữ liệu đang cập nhật hoặc chưa đầy đủ; vui lòng chờ hoặc tải lại để nhận gợi ý.",
+                ],
+              ]
+            : suggestions.length
+              ? suggestions
+              : [
+                  [
+                    "neutral",
+                    "Chưa phát hiện vấn đề cần xử lý từ dữ liệu đã ghi nhận.",
+                  ],
+                ],
+        );
+        const count = $("reminderCount");
+        if (count)
+          count.textContent = incomplete
+            ? "—"
+            : suggestions.length +
+              Math.min(
+                3,
+                db.health.filter((h) => h.status === "Chờ thực hiện").length,
+              ) +
+              " việc";
+        smartShow("smartFinance", "Nhận định thu chi", f.length ? f : wait);
+        smartShow(
+          "smartExpense",
+          "Nhận định cơ cấu chi phí",
+          c.length ? c : wait,
+        );
+        smartShow("smartDucks", "Cảnh báo hao hụt đàn", d.length ? d : wait);
+        smartShow("smartVaccine", "Nhắc lịch tiêm phòng", v.length ? v : wait);
+        smartShow(
+          "smartEnvironment",
+          "Cảnh báo môi trường",
+          e.length ? e : wait,
+        );
+      }
+
+      ["dfEventDate", "dfVaccineDate", "dfEnvDate"].forEach((id) => {
+        if ($(id)) $(id).value = todayISO();
+      });
+      window.addEventListener("resize", () => {
+        drawFinanceChart();
+        drawDuckAreaChart();
+        drawExpensePieChart();
+      });
       $("dataForm").addEventListener("reset", () => {});
 
       db.flocks = [];
@@ -4076,24 +5558,597 @@
       db.feed = [];
       db.health = [];
       db.transactions = [];
-      renderAll();
-
+      const failedReads = new Set();
+      let activeWrites = 0,
+        lastEdit = 0,
+        retryDelay = 30000;
+      document.documentElement.classList.add("df-await-data");
+      const stabilityStyle = document.createElement("style");
+      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
+      document.head.append(stabilityStyle);
+      document
+        .querySelectorAll(".page:not([id=page-minutes])")
+        .forEach((page) => {
+          const msg = document.createElement("div");
+          msg.className = "df-wait";
+          msg.setAttribute("role", "status");
+          msg.innerHTML = `
+    Đang kết nối dữ liệu trang trại. Vui lòng nhấn Tải lại ở đầu trang và chờ khoảng 1 phút để hệ thống cập nhật.
+    <br><br>
+    Trong thời gian chờ, quý khách có thể trải nghiệm
+    <a href="https://duckfarmsmart-demo.vercel.app"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#176b54; font-weight:600; text-decoration:underline;">
+       DUCKFARM SMART 2.1
+    </a>
+    với các chức năng mới và dữ liệu mẫu lưu cục bộ, không cần kết nối máy chủ.
+`;
+          page.append(msg);
+        });
+      let loadingSQL = false,
+        lastSQL = null,
+        retryTimer;
+      const banner = document.createElement("div");
+      banner.className = "connection-inline";
+      banner.innerHTML =
+        '<span id="connectionMessage" role="status"></span> <button type="button" id="retrySQL" class="btn">↻ Tải lại</button>';
+      document.querySelector(".top-actions").prepend(banner);
+      $("retrySQL").onclick = () => khoiTaoDuLieuSQL();
+      function setConnection(short, detail, state) {
+        const el = $("connectionMessage");
+        el.textContent = short;
+        el.title = detail;
+        banner.dataset.state = state;
+      }
+      function connectionFailure(path, method) {
+        if (method === "GET") failedReads.add(path);
+        else failedReads.add("/write-uncertain");
+        setConnection(
+          method === "GET" ? "Lỗi kết nối" : "Chưa xác nhận lưu",
+          method === "GET"
+            ? "Vui lòng chờ rồi tải lại. Dữ liệu có thể cũ hoặc thiếu."
+            : "Kiểm tra dữ liệu trước khi gửi lại.",
+          "error",
+        );
+        banner.hidden = false;
+      }
+      function historyMatch(k, e, date, id) {
+        const a = $("filter" + k + "From").value,
+          b = $("filter" + k + "To").value,
+          v = $("filter" + k + "Id").value,
+          d = dfDate(e[date]);
+        return (!a || d >= a) && (!b || d <= b) && (!v || String(e[id]) === v);
+      }
+      function clearHistory(k) {
+        for (const x of ["From", "To", "Id"]) $("filter" + k + x).value = "";
+        dfRenderRecords();
+      }
       async function khoiTaoDuLieuSQL() {
-        await taiDanVitTuSQL();
-        await taiChuongTraiTuSQL();
-        for (const type of ["feed", "health", "transaction"]) {
-          try {
-            await taiDuLieuSQL(type);
-          } catch (err) {
-            console.error("Không tải được SQL " + type + ":", err);
-            // Khong hien thi du lieu demo nhu du lieu that khi API loi.
-            db[sqlConfig[type].key] = [];
-            renderAll();
+        if (loadingSQL || activeWrites) return;
+        failedReads.delete("/write-uncertain");
+        loadingSQL = true;
+        clearTimeout(retryTimer);
+        $("retrySQL").disabled = true;
+        setConnection(
+          "Đang kết nối…",
+          "Vui lòng chờ cập nhật dữ liệu.",
+          "loading",
+        );
+        banner.hidden = false;
+        try {
+          await taiDanVitTuSQL();
+          await Promise.all([taiChuongTraiTuSQL(), dfLoadRecords()]);
+          for (const type of ["feed", "health", "transaction"]) {
+            try {
+              await taiDuLieuSQL(type);
+            } catch (err) {
+              console.error("Không tải được SQL " + type + ":", err);
+              // Khong hien thi du lieu demo nhu du lieu that khi API loi.
+              if (type === "transaction") smartLoaded.finance = false;
+              failedReads.add(sqlConfig[type].path);
+              renderAll();
+            }
           }
+          await v2Load();
+        } finally {
+          loadingSQL = false;
+          $("retrySQL").disabled = false;
+          if (failedReads.size) {
+            setConnection(
+              lastSQL
+                ? "Mất kết nối · dữ liệu có thể cũ"
+                : "Chưa kết nối · đang thử lại",
+              "Vui lòng chờ hoặc nhấn tải lại.",
+              "error",
+            );
+            retryDelay = Math.min(retryDelay * 2, 120000);
+            retryTimer = setTimeout(autoSync, retryDelay);
+          } else {
+            lastSQL = new Date();
+            retryDelay = 30000;
+            document.documentElement.classList.remove("df-await-data");
+            setConnection(
+              "Đã cập nhật " +
+                lastSQL.toLocaleTimeString("vi-VN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                }),
+              "Dữ liệu đã được cập nhật.",
+              "ok",
+            );
+          }
+          smartRender();
         }
       }
 
+      let v2Data = null,
+        v2Busy = false,
+        v2Request = null,
+        growthEditId = null;
+      function v2Init() {
+        const field = (name, label, type = "number", extra = "") =>
+          `<label>${label}<input name="${name}" type="${type}" required ${extra}></label>`;
+        const select = (name, label) =>
+          `<label>${label}<select name="${name}" required></select></label>`;
+        const panel = (id, title, body) => {
+          const el = document.createElement("div");
+          el.className = "card v2panel";
+          el.style.marginTop = "18px";
+          el.innerHTML = `<h3>${title}</h3>${body}`;
+          $(id).append(el);
+        };
+        const form = (id, body) =>
+          `<form id="${id}" class="v2form">${body}<button class="btn" type="submit">Lưu thông tin</button></form>`;
+        const style = document.createElement("style");
+        style.textContent =
+          ".v2form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:15px 0}.v2form label{display:grid;gap:5px;flex:1;min-width:145px}.v2form input,.v2form select{padding:10px;border:1px solid #cdded4;border-radius:8px;width:100%;background:white;color:#174d39}.v2result{overflow:auto;line-height:1.8}.v2result table{width:100%}";
+        document.head.append(style);
+        panel(
+          "page-feed",
+          "Ghi nhận sử dụng thức ăn & vật tư",
+          form(
+            "v2Use",
+            select("MaDan", "Đàn vịt") +
+              select("MaThucAn", "Vật tư (theo đơn vị kho)") +
+              field("Ngay", "Ngày sử dụng", "date") +
+              field("SoLuong", "Số lượng", "number", 'min="0.01" step="0.01"') +
+              '<label>Ghi chú<input name="GhiChu" maxlength="500"></label>',
+          ) +
+            '<div id="v2Stock" class="v2result"></div><h3>Lịch sử sử dụng</h3><label>Từ ngày <input type="date" id="v2From"></label> <label>Đến ngày <input type="date" id="v2To"></label><div id="v2History" class="v2result"></div>',
+        );
+        panel(
+          "page-flocks",
+          "Theo dõi tăng trưởng",
+          form(
+            "v2Growth",
+            select("MaDan", "Đàn vịt") +
+              field("Ngay", "Ngày cân", "date") +
+              field(
+                "CanNang",
+                "Cân nặng TB (kg)",
+                "number",
+                'min="0.001" step="0.001"',
+              ) +
+              '<label>Mục tiêu (kg)<input name="MucTieu" type="number" min="0.001" step="0.001"></label>' +
+              field(
+                "SoCon",
+                "Số con trong đàn tại ngày cân",
+                "number",
+                'min="1" step="1"',
+              ),
+          ) +
+            '<div id="growthEditNote" class="growth-edit-note" hidden>Đang chỉnh sửa bản ghi. <button type="button" class="btn" id="growthCancel">Hủy chỉnh sửa</button></div><label>Chọn đàn <select id="v2GrowthFilter"></select></label><div id="v2GrowthResult" class="v2result"></div>',
+        );
+        panel(
+          "page-finance",
+          "Hiệu quả kinh tế theo đàn & dự kiến xuất bán",
+          form(
+            "v2Plan",
+            select("MaDan", "Đàn vịt") +
+              field("Ngay", "Ngày dự kiến bán", "date") +
+              field(
+                "SoCon",
+                "Số con dự kiến bán",
+                "number",
+                'min="1" step="1"',
+              ) +
+              field(
+                "CanNang",
+                "Cân nặng dự kiến (kg)",
+                "number",
+                'min="0.001" step="0.001"',
+              ) +
+              field("Gia", "Giá bán/kg (đ)", "number", 'min="0" step="1"') +
+              field(
+                "ChiPhiThem",
+                "Chi phí còn dự kiến (đ)",
+                "number",
+                'min="0" step="1"',
+              ),
+          ) + '<div id="v2Finance" class="v2result"></div>',
+        );
+        for (const [id, path] of [
+          ["v2Use", "sudungvattu"],
+          ["v2Growth", "tangtruong"],
+          ["v2Plan", "kehoachxuatban"],
+        ]) {
+          const f = $(id);
+          f.elements.Ngay.value = smartDay();
+          f.onsubmit = async (ev) => {
+            ev.preventDefault();
+            if (v2Busy || loadingSQL || !v2Data) return;
+            const data = Object.fromEntries(new FormData(f));
+            for (const k of [
+              "MaDan",
+              "MaThucAn",
+              "SoLuong",
+              "CanNang",
+              "MucTieu",
+              "SoCon",
+              "Gia",
+              "ChiPhiThem",
+            ])
+              if (k in data) data[k] = data[k] === "" ? null : Number(data[k]);
+            if (id === "v2Use") {
+              const signature = JSON.stringify(data);
+              if (!v2Request || v2Request.signature !== signature)
+                v2Request = { signature, id: crypto.randomUUID() };
+              data.RequestId = v2Request.id;
+            }
+            v2Busy = true;
+            const btn = f.querySelector("button");
+            btn.disabled = true;
+            try {
+              await goiAPI(
+                "/" +
+                  path +
+                  (id === "v2Growth" && growthEditId !== null
+                    ? "/" + growthEditId
+                    : ""),
+                id === "v2Growth" && growthEditId !== null ? "PUT" : "POST",
+                data,
+              );
+              if (id === "v2Growth") {
+                $("v2GrowthFilter").value = String(data.MaDan);
+                growthReset();
+              }
+              if (id === "v2Use") v2Request = null;
+              toast("Đã lưu thông tin");
+              await khoiTaoDuLieuSQL();
+            } catch (e) {
+              toast(e.message);
+            } finally {
+              v2Busy = false;
+              btn.disabled = false;
+            }
+          };
+        }
+        $("growthCancel").onclick = growthReset;
+        $("v2GrowthResult").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-growth]");
+          if (!btn) return;
+          const id = Number(btn.dataset.growth);
+          if (btn.dataset.action === "edit") growthEdit(id);
+          else growthDelete(id);
+        });
+        for (const id of ["v2From", "v2To", "v2GrowthFilter"])
+          $(id).onchange = v2Render;
+      }
+      function growthReset() {
+        growthEditId = null;
+        const f = $("v2Growth");
+        f.reset();
+        f.elements.Ngay.value = smartDay();
+        f.elements.MaDan.value = $("v2GrowthFilter").value;
+        f.querySelector("button[type=submit]").textContent = "Thêm bản ghi";
+        $("growthEditNote").hidden = true;
+      }
+      function growthEdit(id) {
+        if (v2Busy || loadingSQL || !v2Data) return;
+        const r = v2Data.growth.find((x) => Number(x.Id) === id);
+        if (!r) return;
+        growthEditId = id;
+        const f = $("v2Growth");
+        for (const k of ["MaDan", "Ngay", "CanNang", "MucTieu", "SoCon"])
+          f.elements[k].value = k === "Ngay" ? dfDate(r[k]) : (r[k] ?? "");
+        f.querySelector("button[type=submit]").textContent = "Lưu chỉnh sửa";
+        $("growthEditNote").hidden = false;
+        f.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      async function growthDelete(id) {
+        if (v2Busy || loadingSQL || !v2Data) return;
+        if (!confirm("Bạn có chắc muốn xóa bản ghi tăng trưởng này?")) return;
+        v2Busy = true;
+        try {
+          await goiAPI("/tangtruong/" + id, "DELETE");
+          if (growthEditId === id) growthReset();
+          toast("Đã xóa bản ghi");
+          await khoiTaoDuLieuSQL();
+        } catch (e) {
+          toast(e.message);
+        } finally {
+          v2Busy = false;
+        }
+      }
+      function v2DisplayDate(d) {
+        return dfDate(d).split("-").reverse().join("/");
+      }
+      function growthTable(g) {
+        return (
+          "<table><thead><tr>" +
+          ["Ngày cân", "Thực tế (kg)", "Mục tiêu (kg)", "Số con", "Thao tác"]
+            .map((x) => "<th>" + x + "</th>")
+            .join("") +
+          "</tr></thead><tbody>" +
+          g
+            .map(
+              (r) =>
+                "<tr>" +
+                [
+                  v2DisplayDate(r.Ngay),
+                  num(r.CanNang),
+                  r.MucTieu == null ? "—" : num(r.MucTieu),
+                  num(r.SoCon),
+                ]
+                  .map((x) => "<td>" + safe(String(x)) + "</td>")
+                  .join("") +
+                '<td><div class="growth-actions"><button type="button" class="btn" data-growth="' +
+                Number(r.Id) +
+                '" data-action="edit">Sửa</button><button type="button" class="btn" data-growth="' +
+                Number(r.Id) +
+                '" data-action="delete">Xóa</button></div></td></tr>',
+            )
+            .join("") +
+          (g.length
+            ? ""
+            : '<tr><td colspan="5">Chưa có bản ghi tăng trưởng.</td></tr>') +
+          "</tbody></table>"
+        );
+      }
+      async function v2Load() {
+        try {
+          const [use, growth, plans] = await Promise.all(
+            ["sudungvattu", "tangtruong", "kehoachxuatban"].map((x) =>
+              goiAPI("/" + x),
+            ),
+          );
+          v2Data = { use, growth, plans };
+          failedReads.delete("/v2-batch");
+        } catch (e) {
+          failedReads.add("/v2-batch");
+        }
+        v2Render();
+      }
+      function v2Options(el, rows, label) {
+        const old = el.value;
+        el.innerHTML = rows
+          .map((x) => `<option value="${x.id}">${safe(label(x))}</option>`)
+          .join("");
+        if (rows.some((x) => String(x.id) === old)) el.value = old;
+      }
+      function v2Forecast() {
+        if (!v2Data) return [];
+        const today = smartDay();
+        return db.feed.map((f) => {
+          const rows = v2Data.use.filter(
+            (r) =>
+              r.MaThucAn === f.id &&
+              r.DonVi === f.unit &&
+              smartDays(today, dfDate(r.Ngay)) >= 1 &&
+              smartDays(today, dfDate(r.Ngay)) <= 7,
+          );
+          const days = new Set(rows.map((r) => dfDate(r.Ngay))).size;
+          const avg = rows.reduce((s, r) => s + Number(r.SoLuong), 0) / 7;
+          return {
+            f,
+            days,
+            left: days === 7 && avg > 0 ? f.stock / avg : null,
+          };
+        });
+      }
+      function v2Alerts() {
+        return v2Forecast()
+          .filter((x) => x.left !== null && x.left <= 3)
+          .map((x) => [
+            "warn",
+            x.f.name + " còn khoảng " + x.left.toFixed(1) + " ngày sử dụng.",
+          ]);
+      }
+      function v2Table(headers, rows) {
+        return (
+          "<table><thead><tr>" +
+          headers.map((x) => "<th>" + safe(x) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" +
+                r.map((x) => "<td>" + safe(String(x)) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table>"
+        );
+      }
+      function v2Render() {
+        if (!$("v2Use")) return;
+        for (const id of ["v2Use", "v2Growth", "v2Plan"])
+          v2Options($(id).elements.MaDan, db.flocks, (x) => x.name);
+        v2Options(
+          $("v2Use").elements.MaThucAn,
+          db.feed,
+          (x) => x.name + " (" + x.unit + ", tồn " + num(x.stock) + ")",
+        );
+        v2Options($("v2GrowthFilter"), db.flocks, (x) => x.name);
+        if (!v2Data) {
+          $("v2Today").textContent = "—";
+          for (const id of [
+            "v2Stock",
+            "v2History",
+            "v2GrowthResult",
+            "v2Finance",
+          ])
+            $(id).textContent = "Chưa tải được dữ liệu mới. Vui lòng tải lại.";
+          return;
+        }
+        const today = smartDay(),
+          kg = (r) => String(r.DonVi).trim().toLowerCase() === "kg",
+          sum = (rs) => rs.reduce((s, r) => s + Number(r.SoLuong), 0);
+        $("v2Today").textContent =
+          num(
+            sum(v2Data.use.filter((r) => kg(r) && dfDate(r.Ngay) === today)),
+          ) + " kg";
+        $("v2Stock").innerHTML =
+          "<h3>Tiêu thụ theo kỳ (kg)</h3>" +
+          [1, 7, 30]
+            .map(
+              (n) =>
+                `${n} ngày: ${num(sum(v2Data.use.filter((r) => kg(r) && smartDays(today, dfDate(r.Ngay)) >= 0 && smartDays(today, dfDate(r.Ngay)) < n)))} kg`,
+            )
+            .join(" · ") +
+          "<h3>Dự báo tồn kho</h3>" +
+          v2Table(
+            ["Vật tư", "Số ngày còn lại"],
+            v2Forecast().map((x) => [
+              x.f.name,
+              x.left === null
+                ? "Chưa đủ 7 ngày ghi nhận"
+                : x.left.toFixed(1) + " ngày",
+            ]),
+          );
+        $("v2History").innerHTML = v2Table(
+          ["Ngày", "Đàn", "Vật tư", "Số lượng", "Ghi chú"],
+          v2Data.use
+            .filter(
+              (r) =>
+                (!$("v2From").value || dfDate(r.Ngay) >= $("v2From").value) &&
+                (!$("v2To").value || dfDate(r.Ngay) <= $("v2To").value),
+            )
+            .sort((a, b) => dfDate(b.Ngay).localeCompare(dfDate(a.Ngay)))
+            .map((r) => [
+              dfDate(r.Ngay),
+              dfFlockName(r.MaDan),
+              db.feed.find((f) => f.id === r.MaThucAn)?.name || r.MaThucAn,
+              num(r.SoLuong) + " " + r.DonVi,
+              r.GhiChu || "",
+            ]),
+        );
+        const id = Number($("v2GrowthFilter").value),
+          g = v2Data.growth
+            .filter((r) => r.MaDan === id)
+            .sort((a, b) => dfDate(a.Ngay).localeCompare(dfDate(b.Ngay)));
+        let fcr = "Chưa đủ dữ liệu";
+        if (g.length >= 2) {
+          const a = g[0],
+            b = g.at(-1),
+            gain = (Number(b.CanNang) - Number(a.CanNang)) * a.SoCon;
+          const feed = v2Data.use.filter(
+            (r) =>
+              r.MaDan === id &&
+              kg(r) &&
+              dfDate(r.Ngay) > dfDate(a.Ngay) &&
+              dfDate(r.Ngay) <= dfDate(b.Ngay),
+          );
+          if (
+            g.every((r) => r.SoCon === a.SoCon) &&
+            gain > 0 &&
+            feed.length &&
+            new Set(feed.map((r) => dfDate(r.Ngay))).size ===
+              smartDays(dfDate(b.Ngay), dfDate(a.Ngay))
+          )
+            fcr =
+              (sum(feed) / gain).toFixed(2) +
+              " (ước tính, giả định không thay đổi đàn và kg ghi nhận là thức ăn)";
+        }
+        const max = Math.max(
+          1,
+          ...g.flatMap((r) => [Number(r.CanNang), Number(r.MucTieu) || 0]),
+        );
+        $("v2GrowthResult").innerHTML =
+          g
+            .map(
+              (r) =>
+                `<div>${safe(v2DisplayDate(r.Ngay))} · ${num(r.CanNang)} kg / mục tiêu ${r.MucTieu ?? "—"}<div style="background:#238363;height:9px;width:${(100 * r.CanNang) / max}%"></div><div style="background:#d6ae55;height:5px;width:${(100 * (r.MucTieu || 0)) / max}%"></div></div>`,
+            )
+            .join("") + growthTable(g);
+        $("v2Finance").innerHTML = failedReads.has("/giaodichtaichinh")
+          ? "Chưa tải được tài chính"
+          : "<p>Chỉ tính giao dịch gắn mã đàn; chưa gồm chi phí chung chưa phân bổ. Chênh lệch thu chi không đồng nghĩa lợi nhuận kế toán.</p>" +
+            v2Table(
+              [
+                "Đàn",
+                "Thu",
+                "Chi",
+                "Chênh lệch",
+                "Ngày bán dự kiến",
+                "Doanh thu dự kiến",
+                "Chênh lệch dự kiến cả lứa",
+                "Giá hòa vốn/kg",
+              ],
+              db.flocks.map((f) => {
+                const tx = db.transactions.filter(
+                    (t) => Number(t.flockId) === f.id,
+                  ),
+                  inc = tx
+                    .filter((t) => t.type === "income")
+                    .reduce((s, t) => s + t.amount, 0),
+                  cost = tx
+                    .filter((t) => t.type === "expense")
+                    .reduce((s, t) => s + t.amount, 0),
+                  p = v2Data.plans.find((r) => r.MaDan === f.id),
+                  kg = p ? p.SoCon * p.CanNang : 0;
+                return [
+                  f.name,
+                  money(inc),
+                  money(cost),
+                  money(inc - cost),
+                  p ? dfDate(p.Ngay) : "—",
+                  p ? money(kg * p.Gia) : "—",
+                  p ? money(inc + kg * p.Gia - cost - p.ChiPhiThem) : "—",
+                  p && kg
+                    ? money(Math.max(0, cost + p.ChiPhiThem - inc) / kg)
+                    : "—",
+                ];
+              }),
+            );
+      }
+
+      v2Init();
+      growthReset();
       khoiTaoDuLieuSQL();
+      function autoSync() {
+        if (
+          document.hidden ||
+          !navigator.onLine ||
+          loadingSQL ||
+          activeWrites ||
+          v2Busy ||
+          growthEditId !== null ||
+          document.querySelector(".modal-backdrop.open") ||
+          document.activeElement?.matches(
+            "input,select,textarea,[contenteditable=true]",
+          ) ||
+          Date.now() - lastEdit < 120000
+        )
+          return;
+        khoiTaoDuLieuSQL();
+      }
+      document.addEventListener("input", () => {
+        lastEdit = Date.now();
+      });
+      document.addEventListener("change", () => {
+        lastEdit = Date.now();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) autoSync();
+      });
+      window.addEventListener("online", autoSync);
+      window.addEventListener("offline", () =>
+        setConnection("Mất kết nối mạng", "Dữ liệu có thể cũ.", "error"),
+      );
+      setInterval(autoSync, 120000);
+      setInterval(smartRender, 60000);
     </script>
   </body>
 </html>
