@@ -1674,7 +1674,7 @@
             </div>
             <div id="sensorBox">
               <div>
-                <strong>Giám sát môi trường · IoT</strong>
+                <strong>Giám sát môi trường</strong>
                 <div id="sensorBarn"></div>
               </div>
               <div><small>Nhiệt độ</small><b id="sensorT">—</b></div>
@@ -1687,8 +1687,8 @@
             <div class="card" id="iotHistory" style="margin-bottom: 18px">
               <div class="card-head">
                 <div>
-                  <h3>Diễn biến môi trường · Cloud</h3>
-                  <p id="iotHistoryNote">Đang truy vấn lịch sử Azure SQL…</p>
+                  <h3>Diễn biến môi trường</h3>
+                  <p id="iotHistoryNote">Đang tải lịch sử đo…</p>
                 </div>
                 <select id="iotHours" aria-label="Khoảng thời gian">
                   <option value="24">24 giờ</option>
@@ -1713,9 +1713,9 @@
                   <span class="stat-label">Tỷ lệ khỏe mạnh</span
                   ><span class="stat-icon">♡</span>
                 </div>
-                <div class="stat-value" id="statHealth">96,8%</div>
+                <div class="stat-value" id="statHealth">—</div>
                 <div class="stat-foot">
-                  <span class="up">↑ Tốt</span> · Theo dõi sức khỏe
+                  <span id="statHealthCoverage">Chờ dữ liệu sức khỏe</span>
                 </div>
               </div>
               <div class="card">
@@ -2322,12 +2322,12 @@
                 style="margin: 0 0 16px"
               ></div>
               <div class="card df-form-card">
-                <h3>Nhật ký môi trường theo khung giờ · IoT</h3>
-                <p>Giờ Việt Nam · 00:00, 07:00, 13:00. Lấy số đo gần nhất không muộn hơn mốc giờ. Số đo cũ được ghi rõ thời điểm thực tế. Nhật ký tự động lưu trên trình duyệt từ 23/12/2026; nguồn Cloud tối đa 7 ngày.</p>
+                <h3>Nhật ký môi trường theo khung giờ</h3>
+                <p>Theo dõi lúc 00:00, 07:00 và 13:00. Hiển thị số đo gần nhất trước hoặc tại mỗi mốc giờ.</p>
                 <div class="df-form-grid"><label>Ngày theo dõi<input type="date" id="iotDailyDate"></label><label>Chuồng / thiết bị<input id="iotDailyBarn" readonly></label></div>
-                <p id="iotDailyNote" role="status">Đang chờ dữ liệu IoT…</p>
+                <p id="iotDailyNote" role="status">Đang tải số đo…</p>
                 <div class="table-wrap"><table><thead><tr><th>Mốc giờ</th><th>Giờ đo thực tế</th><th>Nhiệt độ</th><th>Độ ẩm</th><th>Độ sạch</th><th>Thao tác</th></tr></thead><tbody id="iotDailyRows"></tbody></table></div>
-                <p>Nhật ký tự động xuất hiện trong bảng lịch sử bên dưới và lưu cục bộ trên trình duyệt. Chỉ xác nhận độ sạch một lần qua API hiện tại; nhiệt độ và độ ẩm không chỉnh sửa. Khóa trên giao diện, chưa bảo đảm chống trùng đồng thời từ nhiều thiết bị.</p>
+                <p>Nhiệt độ và độ ẩm được ghi nhận tự động. Vui lòng kiểm tra trước khi xác nhận độ sạch.</p>
               </div><div class="card df-form-card">
                 <h3>Nhập số đo môi trường thủ công</h3>
                 <form
@@ -2424,7 +2424,7 @@
                   <div class="stat-label">Tỷ lệ khỏe mạnh</div>
                   <div class="stat-value" id="dfHealthRate">—</div>
                   <div class="stat-foot">
-                    Theo lần ghi nhận mới nhất của từng đàn
+                    <span id="dfHealthCoverage">Chờ dữ liệu sức khỏe</span>
                   </div>
                 </div>
                 <div class="card">
@@ -2438,8 +2438,8 @@
                   <div class="stat-foot">Lịch chăm sóc đã ghi nhận</div>
                 </div>
                 <div class="card">
-                  <div class="stat-label">Đàn cần theo dõi</div>
-                  <div class="stat-value" id="dfSickTotal">0</div>
+                  <div class="stat-label">Số vịt đang bệnh</div>
+                  <div class="stat-value" id="dfSickTotal">—</div>
                   <div class="stat-foot">
                     Số con đang bị bệnh theo lần ghi nhận gần nhất
                   </div>
@@ -3513,23 +3513,7 @@
       function renderDashboard() {
         let ducks = db.flocks.reduce((a, f) => a + Number(f.count || 0), 0);
         $("statDucks").textContent = num(ducks);
-        if (typeof dfEvents !== "undefined" && dfEvents.length) {
-          const latest = new Map();
-          dfEvents.forEach((e) => {
-            const prev = latest.get(e.MaDan);
-            if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
-              latest.set(e.MaDan, e);
-          });
-          const sick = [...latest.values()].reduce(
-            (n, e) => n + Number(e.SoConBenh || 0),
-            0,
-          );
-          $("statHealth").textContent = ducks
-            ? ((Math.max(0, ducks - sick) / ducks) * 100)
-                .toFixed(1)
-                .replace(".", ",") + "%"
-            : "—";
-        } else $("statHealth").textContent = "—";
+        updateHealthSummary();
         $("flockDucks").textContent = num(ducks);
         $("flockCount").textContent = db.flocks.length;
 
@@ -4204,6 +4188,8 @@
         dfRenderRecords();
         if (currentPage === "dashboard" || currentPage === "finance") {
           drawFinanceChart();
+          drawDuckAreaChart();
+          drawExpensePieChart();
         }
         if (selectedBarnId !== null && currentPage === "barns") {
           openBarn(selectedBarnId);
@@ -4844,7 +4830,7 @@
         drawChart($("financeChart2"));
       }
       function drawChart(canvas) {
-        if (!canvas || canvas.offsetParent === null) return;
+        if (!canvas || canvas.offsetParent === null || !smartLoaded.finance) return;
         let rect = canvas.getBoundingClientRect(),
           dpr = window.devicePixelRatio || 1,
           w = rect.width,
@@ -5009,24 +4995,7 @@
             k === "Env" ? db.barns : db.flocks,
             "Tất cả",
           );
-        const latest = new Map();
-        dfEvents.forEach((e) => {
-          const prev = latest.get(e.MaDan);
-          if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
-            latest.set(e.MaDan, e);
-        });
-        const sick = [...latest.values()].reduce(
-          (n, e) => n + Number(e.SoConBenh || 0),
-          0,
-        );
-        const alive = db.flocks.reduce((n, f) => n + Number(f.count || 0), 0);
-        if ($("dfSickTotal")) $("dfSickTotal").textContent = num(sick);
-        if ($("dfHealthRate"))
-          $("dfHealthRate").textContent = alive
-            ? ((Math.max(0, alive - sick) / alive) * 100)
-                .toFixed(1)
-                .replace(".", ",") + "%"
-            : "—";
+        updateHealthSummary();
         $("dfHealthHistory").innerHTML =
           dfEvents
             .filter((e) => historyMatch("Health", e, "NgayGhiNhan", "MaDan"))
@@ -5104,7 +5073,7 @@
           $("dfEventDate").value = todayISO();
           await taiDanVitTuSQL();
           await dfLoadRecords();
-          toast("Đã lưu và cập nhật số vịt còn lại trong Azure SQL.");
+          toast("Đã lưu và cập nhật số vịt còn lại.");
         } catch (err) {
           toast("Không lưu được: " + err.message);
         } finally {
@@ -5220,7 +5189,7 @@
       }
       function drawDuckAreaChart() {
         const canvas = $("duckAreaChart");
-        if (!canvas || canvas.offsetParent === null) return;
+        if (!canvas || canvas.offsetParent === null || !smartLoaded.flocks || !smartLoaded.events) return;
         const monthly = $("duckTrendPeriod")?.value === "month";
         const now = new Date();
         now.setHours(12, 0, 0, 0);
@@ -5264,7 +5233,7 @@
       }
       function drawExpensePieChart() {
         const canvas = $("expensePieChart");
-        if (!canvas || canvas.offsetParent === null) return;
+        if (!canvas || canvas.offsetParent === null || !smartLoaded.finance) return;
         const cats = smartCategories();
         const sums = smartExpenseSums(cats);
         const total = sums.reduce((a, b) => a + b, 0),
@@ -5681,6 +5650,7 @@
       const stabilityStyle = document.createElement("style");
       stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo):not(#sensorBox):not(#iotHistory){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
       document.head.append(stabilityStyle);
+
       document
         .querySelectorAll(".page:not([id=page-minutes])")
         .forEach((page) => {
@@ -5752,9 +5722,11 @@
         banner.hidden = false;
         try {
           await taiDanVitTuSQL();
+          try { await taiDuLieuSQL("transaction"); }
+          catch (err) { smartLoaded.finance = false; failedReads.add(sqlConfig.transaction.path); console.error(err); }
           await taiChuongTraiTuSQL();
           await dfLoadRecords();
-          for (const type of ["feed", "health", "transaction"]) {
+          for (const type of ["feed", "health"]) {
             try {
               await taiDuLieuSQL(type);
             } catch (err) {
@@ -5783,6 +5755,7 @@
             lastSQL = new Date();
             retryDelay = 5000;
             document.documentElement.classList.remove("df-await-data");
+            scheduleChartPaint();
             setConnection(
               "Đã cập nhật " +
                 lastSQL.toLocaleTimeString("vi-VN", {
@@ -6258,10 +6231,55 @@
         const panel=document.createElement('section');panel.className='card';panel.style.marginTop='16px';panel.innerHTML=`<h3>Thông tin vận hành chuồng</h3><div class="head-actions" style="flex-wrap:wrap;margin:12px 0">${tabs.map(t=>`<button type="button" class="btn ${t===cloudBarnTab?'btn-primary':''}" data-cloud-tab="${safe(t)}">${safe(t)}</button>`).join('')}</div>${body}`;el.append(panel);panel.querySelectorAll('[data-cloud-tab]').forEach(btn=>btn.onclick=()=>{cloudBarnTab=btn.dataset.cloudTab;openBarn(id);});
       };
       const oldDashboard=renderDashboard;
-      renderDashboard=function(){oldDashboard();const active=db.flocks.filter(cloudActive),total=cloudSum(active,'count');$('statDucks').textContent=smartLoaded.flocks?num(total):'—';const latest=active.map(f=>dfEvents.filter(r=>+r.MaDan===+f.id).sort((a,b)=>dfDate(b.NgayGhiNhan).localeCompare(dfDate(a.NgayGhiNhan))||(+b.MaTheoDoi||0)-(+a.MaTheoDoi||0))[0]).filter(Boolean);$('statHealth').textContent=smartLoaded.events&&smartLoaded.flocks&&total&&latest.length===active.length?((Math.max(0,total-cloudSum(latest,'SoConBenh'))/total)*100).toFixed(1)+'%':'—';if(!smartLoaded.finance){for(const id of ['statCost','statProfit','finRevenue','finCosts','finProfit'])$(id).textContent='—';}};
+      function calculateHealthSummary(flocks, events) {
+        const active = flocks.filter(f => cloudActive(f) && Number(f.count)>0);
+        const latest = new Map();
+        for (const e of events) {
+          const key=String(e.MaDan), date=Date.parse(e.NgayGhiNhan);
+          if (!Number.isFinite(date) || date > Date.now()) continue;
+          const prev=latest.get(key);
+          if (!prev || date>Date.parse(prev.NgayGhiNhan) || (date===Date.parse(prev.NgayGhiNhan) && Number(e.MaTheoDoi||0)>=Number(prev.MaTheoDoi||0))) latest.set(key,e);
+        }
+        let covered=0, sick=0, tracked=0;
+        for(const f of active){
+          const e=latest.get(String(f.id)), n=Number(f.count);
+          if(!e || e.SoConBenh==null || e.SoConBenh==='' || !Number.isFinite(Number(e.SoConBenh)) || Number(e.SoConBenh)<0 || Number(e.SoConBenh)>n) continue;
+          covered+=n; sick+=Number(e.SoConBenh); tracked++;
+        }
+        return {covered,sick,tracked,total:active.length,rate:covered?100*(covered-sick)/covered:null};
+      }
+      function updateHealthSummary(){
+        const ready=smartLoaded.flocks && smartLoaded.events;
+        const h=ready?calculateHealthSummary(db.flocks,dfEvents):null;
+        const value=h?.rate!=null?h.rate.toFixed(1).replace('.',',')+'%':'—';
+        const note=!ready?'Chưa tải được dữ liệu sức khỏe':!h.covered?'Chưa có ghi nhận sức khỏe':`Đã theo dõi ${h.tracked}/${h.total} đàn · ${num(h.covered)} con`;
+        for(const id of ['statHealth','dfHealthRate']) if($(id)) $(id).textContent=value;
+        for(const id of ['statHealthCoverage','dfHealthCoverage']) if($(id)) $(id).textContent=note;
+        if($('dfSickTotal')) $('dfSickTotal').textContent=h?.covered?num(h.sick):'—';
+      }
+      renderDashboard=function(){oldDashboard();const active=db.flocks.filter(cloudActive),total=cloudSum(active,'count');$('statDucks').textContent=smartLoaded.flocks?num(total):'—';updateHealthSummary();if(!smartLoaded.finance){for(const id of ['statCost','statProfit','finRevenue','finCosts','finProfit'])$(id).textContent='—';}};
       const oldViewFlock=viewFlock;
       viewFlock=function(id){oldViewFlock(id);const f=db.flocks.find(x=>+x.id===+id);if(!f)return;const growth=(v2Data?.growth||[]).filter(r=>+r.MaDan===+id).sort((a,b)=>dfDate(b.Ngay).localeCompare(dfDate(a.Ngay))),plan=v2Data?.plans.find(r=>+r.MaDan===+id),tx=db.transactions.filter(r=>+r.flockId===+id),inc=cloudSum(tx.filter(r=>r.type==='income'),'amount'),cost=cloudSum(tx.filter(r=>r.type==='expense'),'amount'),kg=plan?Number(plan.SoCon)*Number(plan.CanNang):0;const div=document.createElement('div');div.className='full';div.innerHTML='<h3>Tiến độ và hiệu quả lứa nuôi</h3>'+cloudTable(['Chỉ số','Giá trị'],[['Chuồng',dfBarnName(f.barnId)],['Số ngày từ nhập đàn',f.date?Math.max(0,smartDays(smartDay(),f.date)):'—'],['Cân nặng gần nhất',growth.length?growth[0].CanNang+' kg':'—'],['Ngày xuất dự kiến',plan?dfDate(plan.Ngay):'—'],['Thu đã ghi nhận',smartLoaded.finance?money(inc):'—'],['Chi đã ghi nhận',smartLoaded.finance?money(cost):'—'],['Doanh thu dự kiến',plan&&kg>0?money(kg*plan.Gia):'—'],['Giá hòa vốn/kg',smartLoaded.finance&&plan&&kg>0?money(Math.max(0,cost+Number(plan.ChiPhiThem||0)-inc)/kg):'—']])+ '<p>Chỉ tính giao dịch liên kết mã đàn; không bao gồm chi phí chung chưa phân bổ.</p>'+cloudTable(['Ngày','Cân nặng','Mục tiêu'],growth.map(r=>[dfDate(r.Ngay),r.CanNang,r.MucTieu]));$('formFields').append(div);};
 
+      // Draw only after layout is available; coalesce repeated requests in one frame.
+      let chartPaintFrame = 0;
+      function scheduleChartPaint() {
+        if (chartPaintFrame) return;
+        chartPaintFrame = requestAnimationFrame(() => {
+          chartPaintFrame = 0;
+          drawFinanceChart();
+          drawDuckAreaChart();
+          drawExpensePieChart();
+        });
+      }
+      const chartLayoutObserver = new ResizeObserver(scheduleChartPaint);
+      for (const id of ["financeChart", "financeChart2", "duckAreaChart", "expensePieChart"]) {
+        const canvas = $(id);
+        if (canvas) chartLayoutObserver.observe(canvas.parentElement);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) scheduleChartPaint();
+      });
       v2Init();
       growthReset();
       khoiTaoDuLieuSQL();
@@ -6427,7 +6445,7 @@
                 : "Thiết bị ngoại tuyến";
             color = live ? "#007455" : d ? "#b03738" : "#546862";
           } catch (err) {
-            state = "Không tải được dữ liệu IoT · " + err.message;
+            state = "Không tải được số đo";
             if (!historyChart) el("iotHistoryNote").textContent = "Chưa tải được số đo IoT: " + err.message;
             color = "#955007";
           } finally {
@@ -6461,7 +6479,7 @@
             if (dfEnvironments.some(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag))) continue;
             if(old && (!found || (old.stamp!=null && old.stamp>=Date.parse(found.ThoiGianDo))))continue;
             const stamp=found?Date.parse(found.ThoiGianDo):null;
-            slotStore[key]={NgayDo:date,MaChuong:d.MaChuong,slot,tag,stamp,NhietDo:found?Number(found.NhietDo):null,DoAm:found?Number(found.DoAm):null,DoSach:"Chưa có dữ liệu",source:found? vnDate(stamp)+" "+vnTime(stamp)+(target-stamp>900000?" · Số đo cũ":" · IoT"):"Chưa có số đo"};
+            slotStore[key]={NgayDo:date,MaChuong:d.MaChuong,slot,tag,stamp,NhietDo:found?Number(found.NhietDo):null,DoAm:found?Number(found.DoAm):null,DoSach:"Chưa có dữ liệu",source:found? vnDate(stamp)+" "+vnTime(stamp)+(target-stamp>900000?" · Số đo cũ":" · Tự động"):"Chưa có số đo"};
           }
           try{localStorage.setItem(slotStoreKey,JSON.stringify(slotStore));}catch{el("iotDailyNote").textContent="Không lưu được nhật ký trên trình duyệt.";}
           if(typeof dfRenderRecords==="function")dfRenderRecords();
@@ -6472,7 +6490,7 @@
           const key=found.MaChuong+"/"+found.tag;
           if(pendingClean.has(key)||uncertainClean.has(key))return;
           if(!yeuCauDangNhap())return;
-          if(!lastSQL || loadingSQL || failedReads.size || !smartLoaded.environment){toast("Chưa đồng bộ dữ liệu Cloud. Vui lòng chờ kết nối ổn định.");return;}
+          if(!lastSQL || loadingSQL || failedReads.size || !smartLoaded.environment){toast("Chưa đồng bộ dữ liệu. Vui lòng chờ kết nối ổn định.");return;}
           const choice=window.prompt("Chỉ xác nhận độ sạch của chuồng. Nhập 1 = Sạch, 2 = Bẩn. Nhiệt độ và độ ẩm được giữ nguyên.", "");
           if(choice===null)return;
           const clean=choice.trim()==="1"?"Sạch":choice.trim()==="2"?"Bẩn":null;
@@ -6498,9 +6516,9 @@
             const found=d?slotStore[String(d.MaChuong)+"/"+tag]:null;
             const saved=found&&dfEnvironments.find(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag));
             const tr=body.insertRow();
-            for(const v of [slot,found?.source||(target>Date.now()?"Chưa đến giờ":"Chưa có dữ liệu"),(saved?.NhietDo??found?.NhietDo)!=null?(saved?.NhietDo??found.NhietDo)+" °C":"—",(saved?.DoAm??found?.DoAm)!=null?(saved?.DoAm??found.DoAm)+" %":"—",saved?.DoSach||"Chưa có dữ liệu"])tr.insertCell().textContent=v;
+            for(const v of [slot,found?.source||(target>Date.now()?"Chưa đến giờ":"Chưa có dữ liệu"),(saved?.NhietDo??found?.NhietDo)!=null?(saved?.NhietDo??found.NhietDo)+" °C":"—",(saved?.DoAm??found?.DoAm)!=null?(saved?.DoAm??found.DoAm)+" %":"—",saved?.DoSach||"Chưa có dữ liệu"])tr.insertCell().textContent=typeof v==="string"?v.replace(/ · IoT$/," · Tự động"):v;
             const cell=tr.insertCell();
-            if(found?.stamp!=null&&!saved){const b=document.createElement("button");b.type="button";b.className="btn";const key=found.MaChuong+"/"+found.tag;b.disabled=pendingClean.has(key)||uncertainClean.has(key)||!smartLoaded.environment;b.textContent=uncertainClean.has(key)?"Kiểm tra kết quả lưu":pendingClean.has(key)?"Đang lưu…":"Cập nhật độ sạch";b.onclick=()=>saveSlotClean({...found},b);cell.append(b);}else cell.textContent=saved?"Đã xác nhận · khóa":"—";
+            if(found?.stamp!=null&&!saved){const b=document.createElement("button");b.type="button";b.className="btn";const key=found.MaChuong+"/"+found.tag;b.disabled=pendingClean.has(key)||uncertainClean.has(key)||!smartLoaded.environment;b.textContent=uncertainClean.has(key)?"Kiểm tra kết quả lưu":pendingClean.has(key)?"Đang lưu…":"Cập nhật độ sạch";b.onclick=()=>saveSlotClean({...found},b);cell.append(b);}else cell.textContent=saved?"Đã xác nhận":"—";
           }
         }
         async function loadDaily(){
@@ -6509,7 +6527,7 @@
           if(key!==dailyKey){dailyLoaded=false;dailyRows=[];dailyKey=key;}
           dailyBusy=true;
           el("iotDailyBarn").value=(db.barns.find(b=>Number(b.id)===Number(d.MaChuong))?.name||"Mã chuồng "+d.MaChuong)+" · "+d.MaThietBi;
-          try{const q=new URLSearchParams({hours:"168",maChuong:String(d.MaChuong),maThietBi:String(d.MaThietBi)}); const r=await fetch(API_URL+"/iot/moitruong/lichsu?"+q,{cache:"no-store",signal:AbortSignal.timeout(15000)}); if(!r.ok)throw Error();const j=await r.json();if(!j.success||!Array.isArray(j.data))throw Error();dailyRows=j.data.filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));dailyLoaded=true;el("iotDailyNote").textContent="Dữ liệu Cloud trả về: "+dailyRows.length+" điểm. Ngày ngoài phạm vi 7 ngày không được xác nhận.";}catch{dailyLoaded=false;dailyRows=[];el("iotDailyNote").textContent="Không tải được lịch sử IoT.";}finally{dailyBusy=false;syncSlots();renderDaily();}
+          try{const q=new URLSearchParams({hours:"168",maChuong:String(d.MaChuong),maThietBi:String(d.MaThietBi)}); const r=await fetch(API_URL+"/iot/moitruong/lichsu?"+q,{cache:"no-store",signal:AbortSignal.timeout(15000)}); if(!r.ok)throw Error();const j=await r.json();if(!j.success||!Array.isArray(j.data))throw Error();dailyRows=j.data.filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));dailyLoaded=true;el("iotDailyNote").textContent="Có thể xác nhận số đo trong 7 ngày gần nhất.";}catch{dailyLoaded=false;dailyRows=[];el("iotDailyNote").textContent="Không tải được lịch sử đo.";}finally{dailyBusy=false;syncSlots();renderDaily();}
         }
         el("iotDailyDate").addEventListener("change",()=>{syncSlots();renderDaily();});
         setInterval(loadDaily,60000);
@@ -6552,7 +6570,7 @@
               historyChart = null;
             }
             note.textContent = rows.length
-              ? "Azure SQL · " +
+              ? "" +
                 rows.length +
                 " lần đo · " +
                 hours +
@@ -6600,9 +6618,7 @@
             });
           } catch (e) {
             note.textContent =
-              "Chưa truy xuất được lịch sử cloud (" +
-              e.message +
-              ")." +
+              "Không tải được lịch sử đo." +
               (historyChart
                 ? " Biểu đồ đang hiển thị dữ liệu lần tải trước."
                 : "");
