@@ -1459,16 +1459,75 @@
       }
 
       /* DUCKFARM SMART 2.1 demo access */
-      .df-demo-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#176b54; color:#fff; border:1px solid #176b54; border-radius:12px; padding:10px 14px; font:inherit; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
-      .df-demo-link:hover { background:#104e3d; color:#fff; }
-      .df-demo-link:focus-visible { outline:3px solid #d8a936; outline-offset:3px; }
-      .df-demo-promo { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 26px; margin:0 0 22px; border:1px solid #cfe4d4; border-radius:18px; background:linear-gradient(115deg,#e5f2e6,#f6f9ed); color:var(--ink); }
-      .df-demo-promo h3 { margin:6px 0 8px; font-size:21px; }
-      .df-demo-promo p { margin:0 0 8px; line-height:1.6; font-size:13px; }
-      .df-demo-promo small { color:#456759; font-size:12px; }
-      @media(max-width:700px) { .df-demo-promo { flex-direction:column; align-items:stretch; padding:18px; gap:12px; } .top-actions .df-demo-link { padding:7px 9px; font-size:11px; } }
-      @media print { .df-demo-promo,.df-demo-link { display:none!important; } }
+      .df-demo-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: #176b54;
+        color: #fff;
+        border: 1px solid #176b54;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .df-demo-link:hover {
+        background: #104e3d;
+        color: #fff;
+      }
+      .df-demo-link:focus-visible {
+        outline: 3px solid #d8a936;
+        outline-offset: 3px;
+      }
+      .df-demo-promo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 26px;
+        margin: 0 0 22px;
+        border: 1px solid #cfe4d4;
+        border-radius: 18px;
+        background: linear-gradient(115deg, #e5f2e6, #f6f9ed);
+        color: var(--ink);
+      }
+      .df-demo-promo h3 {
+        margin: 6px 0 8px;
+        font-size: 21px;
+      }
+      .df-demo-promo p {
+        margin: 0 0 8px;
+        line-height: 1.6;
+        font-size: 13px;
+      }
+      .df-demo-promo small {
+        color: #456759;
+        font-size: 12px;
+      }
+      @media (max-width: 700px) {
+        .df-demo-promo {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 18px;
+          gap: 12px;
+        }
+        .top-actions .df-demo-link {
+          padding: 7px 9px;
+          font-size: 11px;
+        }
+      }
+      @media print {
+        .df-demo-promo,
+        .df-demo-link {
+          display: none !important;
+        }
+      }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
   </head>
   <body>
     <div class="app">
@@ -1534,7 +1593,13 @@
           </div>
           <div class="top-actions">
             <span class="today" id="today"></span>
-            <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm 2.1 ↗</a>
+            <a
+              class="df-demo-link"
+              href="https://duckfarmsmart-demo.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Trải nghiệm 2.1 ↗</a
+            >
             <button
               class="btn btn-soft"
               id="authStatusButton"
@@ -1590,10 +1655,47 @@
               <div>
                 <div class="eyebrow">KHÁM PHÁ PHIÊN BẢN MỚI</div>
                 <h3>DUCKFARM SMART 2.1</h3>
-                <p>Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh sửa và trải nghiệm các vai trò người dùng.</p>
-                <small>Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ liệu của website chính thức.</small>
+                <p>
+                  Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh
+                  sửa và trải nghiệm các vai trò người dùng.
+                </p>
+                <small
+                  >Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ
+                  liệu của website chính thức.</small
+                >
               </div>
-              <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm ngay ↗</a>
+              <a
+                class="df-demo-link"
+                href="https://duckfarmsmart-demo.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Trải nghiệm ngay ↗</a
+              >
+            </div>
+            <div id="sensorBox">
+              <div>
+                <strong>Giám sát môi trường · IoT</strong>
+                <div id="sensorBarn"></div>
+              </div>
+              <div><small>Nhiệt độ</small><b id="sensorT">—</b></div>
+              <div><small>Độ ẩm</small><b id="sensorH">—</b></div>
+              <div>
+                <strong id="sensorStatus" role="status">Đang kiểm tra…</strong>
+                <div id="sensorTime"></div>
+              </div>
+            </div>
+            <div class="card" id="iotHistory" style="margin-bottom: 18px">
+              <div class="card-head">
+                <div>
+                  <h3>Diễn biến môi trường · Cloud</h3>
+                  <p id="iotHistoryNote">Đang truy vấn lịch sử Azure SQL…</p>
+                </div>
+                <select id="iotHours" aria-label="Khoảng thời gian">
+                  <option value="24">24 giờ</option>
+                  <option value="168">7 ngày</option>
+                </select>
+              </div>
+              <div style="height: 240px"><canvas id="iotChart"></canvas></div>
             </div>
             <div class="grid stats">
               <div class="card">
@@ -1626,7 +1728,7 @@
               </div>
               <div class="card">
                 <div class="stat-top">
-                  <span class="stat-label">Lợi nhuận dự kiến</span
+                  <span class="stat-label">Chênh lệch thu chi tháng</span
                   ><span class="stat-icon">📈</span>
                 </div>
                 <div class="stat-value" id="statProfit">12,4 tr</div>
@@ -1665,7 +1767,9 @@
                 ></div>
                 <div class="legend">
                   <span>Doanh thu</span><span class="orange">Chi phí</span
-                  ><span style="color: #3260a8">Lợi nhuận</span>
+                  ><span class="profit-legend" style="color: #3260a8"
+                    >Lợi nhuận</span
+                  >
                 </div>
               </div>
               <div class="card">
@@ -2218,6 +2322,13 @@
                 style="margin: 0 0 16px"
               ></div>
               <div class="card df-form-card">
+                <h3>Nhật ký môi trường theo khung giờ · IoT</h3>
+                <p>Giờ Việt Nam · 00:00, 07:00, 13:00. Lấy số đo gần nhất không muộn hơn mốc giờ. Số đo cũ được ghi rõ thời điểm thực tế. Nhật ký tự động lưu trên trình duyệt từ 23/12/2026; nguồn Cloud tối đa 7 ngày.</p>
+                <div class="df-form-grid"><label>Ngày theo dõi<input type="date" id="iotDailyDate"></label><label>Chuồng / thiết bị<input id="iotDailyBarn" readonly></label></div>
+                <p id="iotDailyNote" role="status">Đang chờ dữ liệu IoT…</p>
+                <div class="table-wrap"><table><thead><tr><th>Mốc giờ</th><th>Giờ đo thực tế</th><th>Nhiệt độ</th><th>Độ ẩm</th><th>Độ sạch</th><th>Thao tác</th></tr></thead><tbody id="iotDailyRows"></tbody></table></div>
+                <p>Nhật ký tự động xuất hiện trong bảng lịch sử bên dưới và lưu cục bộ trên trình duyệt. Chỉ xác nhận độ sạch một lần qua API hiện tại; nhiệt độ và độ ẩm không chỉnh sửa. Khóa trên giao diện, chưa bảo đảm chống trùng đồng thời từ nhiều thiết bị.</p>
+              </div><div class="card df-form-card">
                 <h3>Nhập số đo môi trường thủ công</h3>
                 <form
                   class="df-form-grid"
@@ -2226,7 +2337,7 @@
                   <label
                     >Chuồng trại<select id="dfEnvBarn" required></select></label
                   ><label
-                    >Ngày đo<input id="dfEnvDate" type="date" required /></label
+                    >Ngày đo<input id="dfEnvDate" type="date" required /></label><label>Giờ đo<input id="dfEnvTime" type="time" required /></label
                   ><label
                     >Nhiệt độ (°C)<input
                       id="dfEnvTemp"
@@ -2245,6 +2356,7 @@
                       required /></label
                   ><label
                     >Độ sạch<select id="dfEnvClean">
+                      <option value="">Chưa có dữ liệu</option>
                       <option>Sạch</option>
                       <option>Bẩn</option>
                     </select></label
@@ -2294,7 +2406,7 @@
                   <table>
                     <thead>
                       <tr>
-                        <th>Ngày</th>
+                        <th>Ngày</th><th>Giờ ghi nhận</th><th>Giờ đo thực tế / nguồn</th>
                         <th>Chuồng</th>
                         <th>Nhiệt độ</th>
                         <th>Độ ẩm</th>
@@ -2472,7 +2584,9 @@
               <div class="chart-wrap"><canvas id="financeChart2"></canvas></div>
               <div class="legend">
                 <span>Doanh thu</span><span class="orange">Chi phí</span
-                ><span style="color: #3260a8">Lợi nhuận</span>
+                ><span class="profit-legend" style="color: #3260a8"
+                  >Lợi nhuận</span
+                >
               </div>
             </div>
             <div class="toolbar">
@@ -3554,7 +3668,7 @@
       </button>
     </div>
 
-    <h3>Lứa đang nuôi (${active.length})</h3>
+    <div class="sensorMini" data-bid="${Number(barn.id)}"></div><h3>Lứa đang nuôi (${active.length})</h3>
     ${
       active.length
         ? active
@@ -3686,7 +3800,7 @@
           (!lastSQL || failedReads.size || loadingSQL || !navigator.onLine)
         )
           throw new Error(
-            "Dữ liệu chưa đồng bộ. Vui lòng tải lại trước khi lưu, sửa hoặc xóa.",
+            "Dữ liệu chưa đồng bộ. Vui lòng chờ đồng bộ trước khi lưu, sửa hoặc xóa.",
           );
         if (isWrite && !yeuCauDangNhap())
           throw new Error("Vui lòng đăng nhập Demo trước khi thay đổi dữ liệu");
@@ -3897,7 +4011,7 @@
         <p><strong>Giống vịt:</strong> ${safe(b.breed)}</p>
         <p><strong>Đang nuôi:</strong> ${num(total)} con</p>
         <p><strong>Lứa đã hoàn thành:</strong> ${completed.length}</p>
-        <p><strong>Sức chứa:</strong> ${num(b.capacity)} con</p>
+        <div class="sensorMini" data-bid="${Number(b.id)}"></div><p><strong>Sức chứa:</strong> ${num(b.capacity)} con</p>
         <button class="btn btn-primary" style="width:100%"
           onclick="openBarn(${b.id})">
           Xem chuồng →
@@ -3933,7 +4047,7 @@
       </div>
     </div>
 
-    <h3>Lứa đang nuôi (${active.length})</h3>
+    <div class="sensorMini" data-bid="${Number(barn.id)}"></div><h3>Lứa đang nuôi (${active.length})</h3>
     ${
       active.length
         ? active
@@ -4937,16 +5051,15 @@
             )
             .join("") ||
           '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
-        $("dfEnvHistory").innerHTML =
-          dfEnvironments
-            .filter((e) => historyMatch("Env", e, "NgayDo", "MaChuong"))
-            .sort((a, b) => dfDate(b.NgayDo).localeCompare(dfDate(a.NgayDo)))
-            .map(
-              (e) =>
-                `<tr><td>${safe(dfDate(e.NgayDo))}</td><td>${safe(dfBarnName(e.MaChuong))}</td><td>${Number(e.NhietDo)}°C</td><td>${Number(e.DoAm)}%</td><td>${safe(e.DoSach)}</td></tr>`,
-            )
-            .join("") ||
-          '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
+        const autoRows = window.duckSlotRows ? window.duckSlotRows() : [];
+        const manualRows = dfEnvironments.map(e => ({...e, slot:(String(e.GhiChu||"").match(/\[IoTSlot \d{4}-\d{2}-\d{2} (\d{2}:\d{2}) /)||String(e.GhiChu||"").match(/^\[GioDo (\d{2}:\d{2})\]/)||[])[1]||"—", source:String(e.GhiChu||"").includes("[IoTSlot ")?"IoT · đã xác nhận":"Thủ công"}));
+        const merged = autoRows.map(e => {
+          const saved = manualRows.find(m => Number(m.MaChuong)===Number(e.MaChuong) && String(m.GhiChu||"").includes(e.tag));
+          return {...e, NhietDo:saved?saved.NhietDo:e.NhietDo, DoAm:saved?saved.DoAm:e.DoAm, DoSach:saved?.DoSach || "Chưa có dữ liệu"};
+        }).concat(manualRows.filter(m=>!autoRows.some(e=>Number(m.MaChuong)===Number(e.MaChuong)&&String(m.GhiChu||"").includes(e.tag))));
+        $("dfEnvHistory").innerHTML = merged.filter(e=>historyMatch("Env",e,"NgayDo","MaChuong"))
+          .sort((a,b)=>(dfDate(b.NgayDo)+b.slot).localeCompare(dfDate(a.NgayDo)+a.slot))
+          .map(e=>`<tr><td>${safe(dfDate(e.NgayDo))}</td><td>${safe(e.slot)}</td><td>${safe(e.source)}</td><td>${safe(dfBarnName(e.MaChuong))}</td><td>${e.NhietDo==null?"—":safe(e.NhietDo)+"°C"}</td><td>${e.DoAm==null?"—":safe(e.DoAm)+"%"}</td><td>${safe(e.DoSach||"Chưa có dữ liệu")}</td></tr>`).join("") || '<tr><td colspan="7">Không có bản ghi phù hợp</td></tr>';
         renderFlocks();
         renderDashboard();
         drawDuckAreaChart();
@@ -5015,13 +5128,15 @@
             };
           } else {
             path = "/moitruong";
+            if (String($("dfEnvNote").value).includes("[IoTSlot ")) throw Error("Hãy xác nhận độ sạch trực tiếp tại nhật ký IoT.");
+            if (!$ ("dfEnvClean").value) throw Error("Vui lòng chọn độ sạch khi lưu thủ công; số đo IoT chưa đánh giá vẫn có trong bảng phía trên.");
             data = {
               MaChuong: Number($("dfEnvBarn").value),
               NgayDo: $("dfEnvDate").value,
               NhietDo: Number($("dfEnvTemp").value),
               DoAm: Number($("dfEnvHumidity").value),
               DoSach: $("dfEnvClean").value,
-              GhiChu: $("dfEnvNote").value,
+              GhiChu: "[GioDo " + $("dfEnvTime").value + "] " + $("dfEnvNote").value.slice(0, 470),
             };
           }
           await goiAPI(path, "POST", data);
@@ -5561,10 +5676,10 @@
       const failedReads = new Set();
       let activeWrites = 0,
         lastEdit = 0,
-        retryDelay = 30000;
+        retryDelay = 5000;
       document.documentElement.classList.add("df-await-data");
       const stabilityStyle = document.createElement("style");
-      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
+      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo):not(#sensorBox):not(#iotHistory){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
       document.head.append(stabilityStyle);
       document
         .querySelectorAll(".page:not([id=page-minutes])")
@@ -5573,7 +5688,7 @@
           msg.className = "df-wait";
           msg.setAttribute("role", "status");
           msg.innerHTML = `
-    Đang kết nối dữ liệu trang trại. Vui lòng nhấn Tải lại ở đầu trang và chờ khoảng 1 phút để hệ thống cập nhật.
+    Đang kết nối dữ liệu trang trại. Hệ thống tự động kết nối và cập nhật dữ liệu.
     <br><br>
     Trong thời gian chờ, quý khách có thể trải nghiệm
     <a href="https://duckfarmsmart-demo.vercel.app"
@@ -5591,10 +5706,9 @@
         retryTimer;
       const banner = document.createElement("div");
       banner.className = "connection-inline";
-      banner.innerHTML =
-        '<span id="connectionMessage" role="status"></span> <button type="button" id="retrySQL" class="btn">↻ Tải lại</button>';
+      banner.innerHTML = '<span id="connectionMessage" role="status"></span>';
       document.querySelector(".top-actions").prepend(banner);
-      $("retrySQL").onclick = () => khoiTaoDuLieuSQL();
+
       function setConnection(short, detail, state) {
         const el = $("connectionMessage");
         el.textContent = short;
@@ -5629,7 +5743,7 @@
         failedReads.delete("/write-uncertain");
         loadingSQL = true;
         clearTimeout(retryTimer);
-        $("retrySQL").disabled = true;
+
         setConnection(
           "Đang kết nối…",
           "Vui lòng chờ cập nhật dữ liệu.",
@@ -5638,7 +5752,8 @@
         banner.hidden = false;
         try {
           await taiDanVitTuSQL();
-          await Promise.all([taiChuongTraiTuSQL(), dfLoadRecords()]);
+          await taiChuongTraiTuSQL();
+          await dfLoadRecords();
           for (const type of ["feed", "health", "transaction"]) {
             try {
               await taiDuLieuSQL(type);
@@ -5653,20 +5768,20 @@
           await v2Load();
         } finally {
           loadingSQL = false;
-          $("retrySQL").disabled = false;
+
           if (failedReads.size) {
             setConnection(
               lastSQL
                 ? "Mất kết nối · dữ liệu có thể cũ"
                 : "Chưa kết nối · đang thử lại",
-              "Vui lòng chờ hoặc nhấn tải lại.",
+              "Hệ thống sẽ tự động thử lại.",
               "error",
             );
-            retryDelay = Math.min(retryDelay * 2, 120000);
+            retryDelay = Math.min(retryDelay * 2, 60000);
             retryTimer = setTimeout(autoSync, retryDelay);
           } else {
             lastSQL = new Date();
-            retryDelay = 30000;
+            retryDelay = 5000;
             document.documentElement.classList.remove("df-await-data");
             setConnection(
               "Đã cập nhật " +
@@ -5908,11 +6023,9 @@
       }
       async function v2Load() {
         try {
-          const [use, growth, plans] = await Promise.all(
-            ["sudungvattu", "tangtruong", "kehoachxuatban"].map((x) =>
-              goiAPI("/" + x),
-            ),
-          );
+          const use = await goiAPI("/sudungvattu");
+          const growth = await goiAPI("/tangtruong");
+          const plans = await goiAPI("/kehoachxuatban");
           v2Data = { use, growth, plans };
           failedReads.delete("/v2-batch");
         } catch (e) {
@@ -6114,6 +6227,41 @@
             );
       }
 
+
+      // Cloud-only analytical enhancements. No new endpoints or writes.
+      const cloudActive = f => !/hoàn thành|xuất bán xong|đã bán|đã xuất|hoan thanh|da ban|da xuat/i.test(f.status||'');
+      const cloudSum = (rows,key) => rows.reduce((n,r)=>n+(Number(r[key])||0),0);
+      const cloudReady = path => !!lastSQL && !failedReads.has(path);
+      const cloudTable = (heads,rows) => `<div class="table-wrap"><table><thead><tr>${heads.map(h=>`<th>${safe(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${safe(String(v??'—'))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${heads.length}">Chưa có bản ghi</td></tr>`}</tbody></table></div>`;
+      let cloudBarnTab='Tổng quan',cloudBarnLast=null;
+      const originalBarn=openBarn;
+      openBarn=function(id){
+        if(cloudBarnLast!==id){cloudBarnTab='Tổng quan';cloudBarnLast=id;}
+        originalBarn(id);
+        const b=db.barns.find(x=>+x.id===+id), el=$('barnDetailContent');if(!b||!el)return;
+        const fl=db.flocks.filter(f=>+f.barnId===+id), active=fl.filter(cloudActive), belongs=r=>fl.some(f=>+f.id===+r.MaDan), total=cloudSum(active,'count');
+        const health=dfEvents.filter(belongs), latest=active.map(f=>health.filter(r=>+r.MaDan===+f.id).sort((a,b)=>dfDate(b.NgayGhiNhan).localeCompare(dfDate(a.NgayGhiNhan))||(+b.MaTheoDoi||0)-(+a.MaTheoDoi||0))[0]).filter(Boolean);
+        const use=v2Data?.use.filter(belongs)||[], env=dfEnvironments.filter(r=>+r.MaChuong===+id), tx=db.transactions.filter(r=>fl.some(f=>+f.id===+r.flockId));
+        const tabs=['Tổng quan','Lứa nuôi','Thức ăn','Sức khỏe','Môi trường','Chăm sóc','Tài chính','Nhật ký hoạt động'];
+        const metric=(label,value)=>`<div class="detail-box"><small>${safe(label)}</small><b>${safe(String(value))}</b></div>`;
+        let body='';
+        switch(cloudBarnTab){
+        case 'Tổng quan': body=`<div class="detail-grid">${metric('Số con đang nuôi',num(total))}${metric('Sử dụng sức chứa',b.capacity?Math.round(total/b.capacity*100)+'%':'—')}${metric('Lứa đang nuôi',active.length)}${metric('Lứa kết thúc',fl.length-active.length)}${metric('Đang bệnh',smartLoaded.events&&latest.length===active.length?num(cloudSum(latest,'SoConBenh')):'Chưa đủ dữ liệu')}${metric('Đã chết ghi nhận',smartLoaded.events?num(cloudSum(health,'SoConChet')):'—')}${metric('Vật tư kg đã dùng',v2Data&&!failedReads.has('/v2-batch')?num(cloudSum(use.filter(r=>String(r.DonVi).toLowerCase()==='kg'),'SoLuong'))+' kg':'—')}</div>${b.capacity&&total>b.capacity?'<p class="notice">Cảnh báo: vượt sức chứa.</p>':''}`;break;
+        case 'Lứa nuôi':body=cloudTable(['Lứa','Ngày nhập','Số lượng lưu','Đã chết ghi nhận','Trạng thái'],fl.map(f=>[f.name,f.date,num(f.count),smartLoaded.events?num(dfDeadForFlock(f.id)):'—',f.status]));break;
+        case 'Thức ăn':body=v2Data?cloudTable(['Ngày','Lứa','Vật tư','Số lượng'],use.map(r=>[dfDate(r.Ngay),dfFlockName(r.MaDan),db.feed.find(f=>+f.id===+r.MaThucAn)?.name||r.MaThucAn,num(r.SoLuong)+' '+r.DonVi])):'Chưa tải được dữ liệu';break;
+        case 'Sức khỏe':body=smartLoaded.events?cloudTable(['Ngày','Lứa','Đang bệnh','Chết mới','Ghi chú'],health.map(r=>[dfDate(r.NgayGhiNhan),dfFlockName(r.MaDan),r.SoConBenh,r.SoConChet,r.GhiChu])):'Chưa tải được dữ liệu';break;
+        case 'Môi trường':body=smartLoaded.environment?cloudTable(['Ngày','Nhiệt độ','Độ ẩm','Độ sạch'],env.map(r=>[dfDate(r.NgayDo),r.NhietDo,r.DoAm,r.DoSach??'Chưa có dữ liệu'])):'Chưa tải được dữ liệu';break;
+        case 'Chăm sóc':body=cloudTable(['Ngày','Nội dung','Lứa','Trạng thái'],[...db.health.filter(r=>fl.some(f=>+f.id===+r.flockId)).map(r=>[r.date,r.title,r.flock,r.status]),...dfVaccines.filter(belongs).map(r=>[dfDate(r.NgayTiem),r.TenVacXin,dfFlockName(r.MaDan),'Đã ghi nhận'])]);break;
+        case 'Tài chính':body=smartLoaded.finance?`<p>Thu: ${money(cloudSum(tx.filter(r=>r.type==='income'),'amount'))} · Chi: ${money(cloudSum(tx.filter(r=>r.type==='expense'),'amount'))}. Chỉ giao dịch gắn mã đàn.</p>`+cloudTable(['Ngày','Nội dung','Loại','Số tiền'],tx.map(r=>[r.date,r.title,r.type==='income'?'Thu':'Chi',money(r.amount)])):'Chưa tải được dữ liệu';break;
+        default:body='<p>Lịch sử nghiệp vụ, không phải nhật ký chỉnh sửa.</p>'+cloudTable(['Ngày','Hoạt động','Lứa'],[...use.map(r=>[dfDate(r.Ngay),'Xuất vật tư',dfFlockName(r.MaDan)]),...health.map(r=>[dfDate(r.NgayGhiNhan),'Sức khỏe',dfFlockName(r.MaDan)]),...env.map(r=>[dfDate(r.NgayDo),'Môi trường','—'])].sort((a,b)=>b[0].localeCompare(a[0])));
+        }
+        const panel=document.createElement('section');panel.className='card';panel.style.marginTop='16px';panel.innerHTML=`<h3>Thông tin vận hành chuồng</h3><div class="head-actions" style="flex-wrap:wrap;margin:12px 0">${tabs.map(t=>`<button type="button" class="btn ${t===cloudBarnTab?'btn-primary':''}" data-cloud-tab="${safe(t)}">${safe(t)}</button>`).join('')}</div>${body}`;el.append(panel);panel.querySelectorAll('[data-cloud-tab]').forEach(btn=>btn.onclick=()=>{cloudBarnTab=btn.dataset.cloudTab;openBarn(id);});
+      };
+      const oldDashboard=renderDashboard;
+      renderDashboard=function(){oldDashboard();const active=db.flocks.filter(cloudActive),total=cloudSum(active,'count');$('statDucks').textContent=smartLoaded.flocks?num(total):'—';const latest=active.map(f=>dfEvents.filter(r=>+r.MaDan===+f.id).sort((a,b)=>dfDate(b.NgayGhiNhan).localeCompare(dfDate(a.NgayGhiNhan))||(+b.MaTheoDoi||0)-(+a.MaTheoDoi||0))[0]).filter(Boolean);$('statHealth').textContent=smartLoaded.events&&smartLoaded.flocks&&total&&latest.length===active.length?((Math.max(0,total-cloudSum(latest,'SoConBenh'))/total)*100).toFixed(1)+'%':'—';if(!smartLoaded.finance){for(const id of ['statCost','statProfit','finRevenue','finCosts','finProfit'])$(id).textContent='—';}};
+      const oldViewFlock=viewFlock;
+      viewFlock=function(id){oldViewFlock(id);const f=db.flocks.find(x=>+x.id===+id);if(!f)return;const growth=(v2Data?.growth||[]).filter(r=>+r.MaDan===+id).sort((a,b)=>dfDate(b.Ngay).localeCompare(dfDate(a.Ngay))),plan=v2Data?.plans.find(r=>+r.MaDan===+id),tx=db.transactions.filter(r=>+r.flockId===+id),inc=cloudSum(tx.filter(r=>r.type==='income'),'amount'),cost=cloudSum(tx.filter(r=>r.type==='expense'),'amount'),kg=plan?Number(plan.SoCon)*Number(plan.CanNang):0;const div=document.createElement('div');div.className='full';div.innerHTML='<h3>Tiến độ và hiệu quả lứa nuôi</h3>'+cloudTable(['Chỉ số','Giá trị'],[['Chuồng',dfBarnName(f.barnId)],['Số ngày từ nhập đàn',f.date?Math.max(0,smartDays(smartDay(),f.date)):'—'],['Cân nặng gần nhất',growth.length?growth[0].CanNang+' kg':'—'],['Ngày xuất dự kiến',plan?dfDate(plan.Ngay):'—'],['Thu đã ghi nhận',smartLoaded.finance?money(inc):'—'],['Chi đã ghi nhận',smartLoaded.finance?money(cost):'—'],['Doanh thu dự kiến',plan&&kg>0?money(kg*plan.Gia):'—'],['Giá hòa vốn/kg',smartLoaded.finance&&plan&&kg>0?money(Math.max(0,cost+Number(plan.ChiPhiThem||0)-inc)/kg):'—']])+ '<p>Chỉ tính giao dịch liên kết mã đàn; không bao gồm chi phí chung chưa phân bổ.</p>'+cloudTable(['Ngày','Cân nặng','Mục tiêu'],growth.map(r=>[dfDate(r.Ngay),r.CanNang,r.MucTieu]));$('formFields').append(div);};
+
       v2Init();
       growthReset();
       khoiTaoDuLieuSQL();
@@ -6129,7 +6277,7 @@
           document.activeElement?.matches(
             "input,select,textarea,[contenteditable=true]",
           ) ||
-          Date.now() - lastEdit < 120000
+          Date.now() - lastEdit < 30000
         )
           return;
         khoiTaoDuLieuSQL();
@@ -6147,8 +6295,326 @@
       window.addEventListener("offline", () =>
         setConnection("Mất kết nối mạng", "Dữ liệu có thể cũ.", "error"),
       );
-      setInterval(autoSync, 120000);
+      setInterval(autoSync, 60000);
       setInterval(smartRender, 60000);
+    </script>
+    <style>
+      .legend .profit-legend:before {
+        background: #3260a8 !important;
+      }
+      #iotHistory select {
+        font: inherit;
+        padding: 9px 12px;
+        border: 1px solid #dce5df;
+        border-radius: 10px;
+        background: white;
+      }
+      #sensorBox {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 19px 22px;
+        background: linear-gradient(110deg, #effbf6, #fff);
+        border: 1px solid #c4e7da;
+        border-left: 5px solid #078269;
+        border-radius: 18px;
+        margin: 0 0 18px;
+        color: #104739;
+      }
+      #sensorBox b {
+        display: block;
+        font-size: 24px;
+        line-height: 1.4;
+        font-variant-numeric: tabular-nums;
+      }
+      #sensorBox small,
+      #sensorBarn,
+      #sensorTime {
+        font-size: 13px;
+        color: #48675f;
+        margin-top: 5px;
+      }
+      .sensorMini {
+        background: #eff9f5;
+        color: #155741;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      @media (max-width: 600px) {
+        #sensorBox > div:first-child,
+        #sensorBox > div:last-child {
+          width: 100%;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const el = (id) => document.getElementById(id);
+        let d = null,
+          state = "Đang kiểm tra…",
+          color = "#546862",
+          timer,
+          busy = false;
+        function paint() {
+          const barn =
+            d && db.barns.find((b) => Number(b.id) === Number(d.MaChuong));
+          const t = d ? Number(d.NhietDo).toLocaleString("vi-VN") + " °C" : "—";
+          const h = d ? Number(d.DoAm).toLocaleString("vi-VN") + " %" : "—";
+          const time = d
+            ? new Date(d.ThoiGianDo).toLocaleString("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+                hour12: false,
+              })
+            : "";
+          el("sensorT").textContent = t;
+          el("sensorH").textContent = h;
+          el("sensorBarn").textContent = d
+            ? (barn?.name || "Mã chuồng " + d.MaChuong) + " · " + d.MaThietBi
+            : "Cảm biến DHT11";
+          el("sensorStatus").textContent = "● " + state;
+          el("sensorStatus").style.color = color;
+          el("sensorTime").textContent = d
+            ? "Lần đo cuối · " + time
+            : "Tự kiểm tra mỗi 15 giây";
+          document.querySelectorAll(".sensorMini").forEach((x) => {
+            x.textContent = !d
+              ? state
+              : Number(x.dataset.bid) === Number(d.MaChuong)
+                ? "IoT · " + state + " · " + t + " · " + h + " · " + time
+                : "Chưa có cảm biến liên kết";
+          });
+        }
+        const obs = new MutationObserver(paint);
+        for (const id of ["barnList", "barnDetailContent"])
+          if (el(id)) obs.observe(el(id), { childList: true });
+        async function poll() {
+          clearTimeout(timer);
+          if (document.hidden || busy) return;
+          busy = true;
+          const ctrl = new AbortController(),
+            timeout = setTimeout(() => ctrl.abort(), 12000);
+          try {
+            const r = await fetch(API_URL + "/iot/moitruong", {
+              cache: "no-store",
+              signal: ctrl.signal,
+            });
+            if (!r.ok) throw Error("HTTP " + r.status);
+            const j = await r.json(),
+              x = j.data;
+            if (
+              !j.success ||
+              (x !== null &&
+                (!x ||
+                  !Number.isFinite(Date.parse(x.ThoiGianDo)) ||
+                  !Number.isInteger(Number(x.MaChuong)) ||
+                  ![x.NhietDo, x.DoAm].every(
+                    (v) => v != null && Number.isFinite(Number(v)),
+                  )))
+            )
+              throw Error();
+            d = x;
+            if (!historyChart) loadHistory();
+            if (!dailyLoaded) loadDaily();
+            const live = !!x && j.online === true;
+            state = !d
+              ? "Chưa có số đo"
+              : live
+                ? "Đang trực tuyến"
+                : "Thiết bị ngoại tuyến";
+            color = live ? "#007455" : d ? "#b03738" : "#546862";
+          } catch (err) {
+            state = "Không tải được dữ liệu IoT · " + err.message;
+            if (!historyChart) el("iotHistoryNote").textContent = "Chưa tải được số đo IoT: " + err.message;
+            color = "#955007";
+          } finally {
+            clearTimeout(timeout);
+            busy = false;
+            timer = setTimeout(poll, 15000);
+            paint();
+          }
+        }
+        let historyChart, historyBusy = false, dailyBusy = false, dailyRows = [], dailyKey = "", dailyLoaded = false;
+        const vnDate = (ms) => new Date(ms + 7*3600000).toISOString().slice(0,10);
+        const vnTime = (ms) => new Date(ms).toLocaleTimeString("vi-VN", {timeZone:"Asia/Ho_Chi_Minh",hour12:false});
+        el("iotDailyDate").value = vnDate(Date.now());
+        el("iotDailyDate").max = vnDate(Date.now());
+        el("dfEnvTime").value = vnTime(Date.now()).slice(0,5);
+        const slotStoreKey = "duckfarm-iot-slots-v1";
+        let slotStore = {};
+        try { slotStore = JSON.parse(localStorage.getItem(slotStoreKey)||"{}") || {}; } catch {}
+        window.duckSlotRows = () => Object.values(slotStore);
+        function syncSlots(){
+          if(!d || !dailyLoaded) return;
+          const now=Date.now(), today=vnDate(now);
+          const dates=[...new Set([today,el("iotDailyDate").value])].filter(x=>x >= "2026-12-23" && x<=today);
+          const candidates=[...dailyRows,d].filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));
+          for(const date of dates) for(const slot of ["00:00","07:00","13:00"]){
+            const target=Date.parse(date+"T"+slot+":00+07:00"); if(target>now)continue;
+            const tag="[IoTSlot "+date+" "+slot+" "+String(d.MaThietBi)+"]";
+            const key=String(d.MaChuong)+"/"+tag;
+            const found=candidates.filter(x=>Date.parse(x.ThoiGianDo)<=target).sort((a,b)=>Date.parse(b.ThoiGianDo)-Date.parse(a.ThoiGianDo))[0];
+            const old=slotStore[key];
+            if (dfEnvironments.some(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag))) continue;
+            if(old && (!found || (old.stamp!=null && old.stamp>=Date.parse(found.ThoiGianDo))))continue;
+            const stamp=found?Date.parse(found.ThoiGianDo):null;
+            slotStore[key]={NgayDo:date,MaChuong:d.MaChuong,slot,tag,stamp,NhietDo:found?Number(found.NhietDo):null,DoAm:found?Number(found.DoAm):null,DoSach:"Chưa có dữ liệu",source:found? vnDate(stamp)+" "+vnTime(stamp)+(target-stamp>900000?" · Số đo cũ":" · IoT"):"Chưa có số đo"};
+          }
+          try{localStorage.setItem(slotStoreKey,JSON.stringify(slotStore));}catch{el("iotDailyNote").textContent="Không lưu được nhật ký trên trình duyệt.";}
+          if(typeof dfRenderRecords==="function")dfRenderRecords();
+        }
+        const pendingClean = new Set();
+        const uncertainClean = new Set();
+        async function saveSlotClean(found, button){
+          const key=found.MaChuong+"/"+found.tag;
+          if(pendingClean.has(key)||uncertainClean.has(key))return;
+          if(!yeuCauDangNhap())return;
+          if(!lastSQL || loadingSQL || failedReads.size || !smartLoaded.environment){toast("Chưa đồng bộ dữ liệu Cloud. Vui lòng chờ kết nối ổn định.");return;}
+          const choice=window.prompt("Chỉ xác nhận độ sạch của chuồng. Nhập 1 = Sạch, 2 = Bẩn. Nhiệt độ và độ ẩm được giữ nguyên.", "");
+          if(choice===null)return;
+          const clean=choice.trim()==="1"?"Sạch":choice.trim()==="2"?"Bẩn":null;
+          if(!clean){toast("Vui lòng nhập 1 hoặc 2.");return;}
+          if(!window.confirm("Bạn đã chắc chắn về tình trạng môi trường chuồng trại chưa?\n"+found.NgayDo+" · "+found.slot+" · "+clean+"\nChỉ được xác nhận một lần. Sau khi lưu không thể sửa lại trên giao diện."))return;
+          pendingClean.add(key);button.disabled=true;
+          try{
+            const rows=await goiAPI("/moitruong");
+            dfEnvironments=rows;
+            if(rows.some(e=>Number(e.MaChuong)===Number(found.MaChuong)&&String(e.GhiChu||"").includes(found.tag))){toast("Khung giờ này đã được xác nhận.");return;}
+            uncertainClean.add(key);
+            await goiAPI("/moitruong","POST",{MaChuong:Number(found.MaChuong),NgayDo:found.NgayDo,NhietDo:found.NhietDo,DoAm:found.DoAm,DoSach:clean,GhiChu:found.tag+" Do thuc te: "+found.source});
+            dfEnvironments.push({...found,DoSach:clean,GhiChu:found.tag});
+            toast("Đã xác nhận độ sạch. Không thể sửa lại.");
+            await dfLoadRecords();
+          }catch(err){toast("Chưa xác nhận được kết quả: "+err.message+". Kiểm tra lịch sử trước khi thử lại.");}
+          finally{pendingClean.delete(key);renderDaily();dfRenderRecords();}
+        }
+        function renderDaily(){
+          const date=el("iotDailyDate").value,body=el("iotDailyRows"); body.replaceChildren();
+          for(const slot of ["00:00","07:00","13:00"]){
+            const target=Date.parse(date+"T"+slot+":00+07:00"), tag=d?"[IoTSlot "+date+" "+slot+" "+String(d.MaThietBi)+"]":"";
+            const found=d?slotStore[String(d.MaChuong)+"/"+tag]:null;
+            const saved=found&&dfEnvironments.find(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag));
+            const tr=body.insertRow();
+            for(const v of [slot,found?.source||(target>Date.now()?"Chưa đến giờ":"Chưa có dữ liệu"),(saved?.NhietDo??found?.NhietDo)!=null?(saved?.NhietDo??found.NhietDo)+" °C":"—",(saved?.DoAm??found?.DoAm)!=null?(saved?.DoAm??found.DoAm)+" %":"—",saved?.DoSach||"Chưa có dữ liệu"])tr.insertCell().textContent=v;
+            const cell=tr.insertCell();
+            if(found?.stamp!=null&&!saved){const b=document.createElement("button");b.type="button";b.className="btn";const key=found.MaChuong+"/"+found.tag;b.disabled=pendingClean.has(key)||uncertainClean.has(key)||!smartLoaded.environment;b.textContent=uncertainClean.has(key)?"Kiểm tra kết quả lưu":pendingClean.has(key)?"Đang lưu…":"Cập nhật độ sạch";b.onclick=()=>saveSlotClean({...found},b);cell.append(b);}else cell.textContent=saved?"Đã xác nhận · khóa":"—";
+          }
+        }
+        async function loadDaily(){
+          if(!d||dailyBusy||document.hidden)return;
+          const key=String(d.MaChuong)+"/"+String(d.MaThietBi);
+          if(key!==dailyKey){dailyLoaded=false;dailyRows=[];dailyKey=key;}
+          dailyBusy=true;
+          el("iotDailyBarn").value=(db.barns.find(b=>Number(b.id)===Number(d.MaChuong))?.name||"Mã chuồng "+d.MaChuong)+" · "+d.MaThietBi;
+          try{const q=new URLSearchParams({hours:"168",maChuong:String(d.MaChuong),maThietBi:String(d.MaThietBi)}); const r=await fetch(API_URL+"/iot/moitruong/lichsu?"+q,{cache:"no-store",signal:AbortSignal.timeout(15000)}); if(!r.ok)throw Error();const j=await r.json();if(!j.success||!Array.isArray(j.data))throw Error();dailyRows=j.data.filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));dailyLoaded=true;el("iotDailyNote").textContent="Dữ liệu Cloud trả về: "+dailyRows.length+" điểm. Ngày ngoài phạm vi 7 ngày không được xác nhận.";}catch{dailyLoaded=false;dailyRows=[];el("iotDailyNote").textContent="Không tải được lịch sử IoT.";}finally{dailyBusy=false;syncSlots();renderDaily();}
+        }
+        el("iotDailyDate").addEventListener("change",()=>{syncSlots();renderDaily();});
+        setInterval(loadDaily,60000);
+        setInterval(renderDaily,5000);
+        renderDaily();
+        function gapPoints(rows,key){const out=[]; for(const r of rows){const x=Date.parse(r.ThoiGianDo); if(out.length && x-out[out.length-1].x>15*60000)out.push({x:out[out.length-1].x+1,y:null});out.push({x,y:Number(r[key])});}return out;}
+        async function loadHistory() {
+          if (historyBusy || document.hidden || !d) return;
+          historyBusy = true;
+          const hours = el("iotHours").value,
+            note = el("iotHistoryNote");
+          try {
+            const q = new URLSearchParams({
+              hours,
+              maChuong: String(d.MaChuong),
+              maThietBi: String(d.MaThietBi),
+            });
+            const r = await fetch(API_URL + "/iot/moitruong/lichsu?" + q, {
+              cache: "no-store",
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!r.ok) throw Error("HTTP " + r.status);
+            const j = await r.json();
+            if (!j.success || !Array.isArray(j.data))
+              throw Error("Invalid data");
+            const rows = j.data
+              .filter(
+                (x) =>
+                  Number.isFinite(Date.parse(x.ThoiGianDo)) &&
+                  x.NhietDo != null &&
+                  x.DoAm != null &&
+                  Number.isFinite(Number(x.NhietDo)) &&
+                  Number.isFinite(Number(x.DoAm)),
+              )
+              .sort(
+                (a, b) => Date.parse(a.ThoiGianDo) - Date.parse(b.ThoiGianDo),
+              );
+            if (historyChart) {
+              historyChart.destroy();
+              historyChart = null;
+            }
+            note.textContent = rows.length
+              ? "Azure SQL · " +
+                rows.length +
+                " lần đo · " +
+                hours +
+                " giờ gần đây"
+              : "Chưa có số đo trong khoảng đã chọn.";
+            if (!rows.length) return;
+            historyChart = new Chart(el("iotChart"), {
+              type: "line",
+              data: {
+                datasets: [
+                  {
+                    label: "Nhiệt độ (°C)",
+                    data: gapPoints(rows,"NhietDo"),
+                    spanGaps: false,
+                    borderColor: "#e89a39",
+                    yAxisID: "t",
+                    pointRadius: 2,
+                  },
+                  {
+                    label: "Độ ẩm (%)",
+                    data: gapPoints(rows,"DoAm"),
+                    spanGaps: false,
+                    borderColor: "#3260a8",
+                    yAxisID: "h",
+                    pointRadius: 2,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins:{tooltip:{callbacks:{title:items=>items.length?new Date(items[0].parsed.x).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}):""}}},
+                scales: {
+                  t: { position: "left" },
+                  h: {
+                    position: "right",
+                    min: 0,
+                    max: 100,
+                    grid: { drawOnChartArea: false },
+                  },
+                  x: { type:"linear", min:Date.now()-Number(hours)*3600000,max:Date.now(),ticks:{maxTicksLimit:7,callback:v=>new Date(v).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} },
+                },
+              },
+            });
+          } catch (e) {
+            note.textContent =
+              "Chưa truy xuất được lịch sử cloud (" +
+              e.message +
+              ")." +
+              (historyChart
+                ? " Biểu đồ đang hiển thị dữ liệu lần tải trước."
+                : "");
+          } finally {
+            historyBusy = false;
+          }
+        }
+        el("iotHours").addEventListener("change", loadHistory);
+        setInterval(loadHistory, 30000);
+        document.addEventListener("visibilitychange", poll);
+        poll();
+      })();
     </script>
   </body>
 </html>
