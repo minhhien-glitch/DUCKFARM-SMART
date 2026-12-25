@@ -1812,6 +1812,7 @@
                 <div class="chart-wrap">
                   <canvas id="duckAreaChart"></canvas>
                 </div>
+                <div id="duckAreaLegend" aria-label="Chú giải giống vịt" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:12px 0 16px;font-size:12px;color:#53675c"></div>
                 <div
                   class="smart-alert"
                   id="smartDucks"
@@ -5250,6 +5251,19 @@
           ),
         }));
         dfDrawStackedArea(canvas, series, labels);
+        const legend = $("duckAreaLegend");
+        if (legend) {
+          legend.replaceChildren();
+          series.forEach((part, index) => {
+            const item = document.createElement("span");
+            item.style.cssText = "display:inline-flex;align-items:center;gap:6px";
+            const dot = document.createElement("span");
+            dot.style.cssText = "width:11px;height:11px;border-radius:3px;flex-shrink:0;background:" + dfColors[index % dfColors.length];
+            dot.setAttribute("aria-hidden", "true");
+            item.append(dot, document.createTextNode(part.name));
+            legend.append(item);
+          });
+        }
         canvas.title =
           "Số lượng theo giống: " + series.map((s) => s.name).join(", ");
       }
