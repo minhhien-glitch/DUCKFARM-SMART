@@ -1528,7 +1528,11 @@
       }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  </head>
+  <style>
+@media(min-width:701px){.sidebar{position:sticky;top:0;height:100vh;height:100dvh;align-self:flex-start;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}.app{align-items:flex-start}.main{width:0}}
+@media(max-width:700px){.sidebar{overflow-y:auto;overscroll-behavior:contain}.main{width:100%}}
+.barn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}.barn-stats>div{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.barn-stats small,.barn-tile small{display:block;color:var(--muted)}.barn-stats b{display:block;font-size:25px;margin-top:6px}.barn-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.barn-filters input{flex:1;min-width:150px}.barn-filters input,.barn-filters select{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:inherit}.barn-tile{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}.barn-tile .card-head{align-items:flex-start;flex-wrap:wrap;margin:0}.barn-tile progress{width:100%;height:9px;accent-color:#197354}.barn-tile .btn{margin-top:auto;width:100%}.barn-back{margin-bottom:18px}#barnDetailContent{text-align:left}#barnDetailContent .detail-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#barnDetailContent .detail-box{text-align:left;padding:14px}#barnFormDialog{width:min(600px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid var(--line);margin:auto;color:inherit}#barnFormDialog::backdrop{background:#092e2580}#barnFormDialog:not([open]){display:none}#barnDetailContent .barn-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex-wrap:wrap}#barnDetailContent .barn-tabs button{white-space:nowrap}#barnList{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+</style></head>
   <body>
     <div class="app">
       <aside class="sidebar" id="sidebar">
@@ -1932,17 +1936,17 @@
           </section>
 
           <section id="page-barns" class="page hide">
-            <div class="page-head">
+            <div id="barnMaster"><div class="page-head">
               <div>
                 <div class="eyebrow">QUẢN LÝ KHU CHĂN NUÔI</div>
                 <h2>Quản lý chuồng trại 🏠</h2>
                 <p>
                   Mỗi chuồng chuyên một giống vịt, lưu trữ lịch sử các lứa nuôi.
                 </p>
-              </div>
-            </div>
+              </div><button class="btn btn-primary" onclick="showBarnForm()">＋ Thêm chuồng</button>
+            </div><div id="barnStats" class="barn-stats"></div>
 
-            <div class="card" style="margin-bottom: 18px">
+            <dialog id="barnFormDialog" class="card">
               <div class="card-head">
                 <div>
                   <h3>Thêm chuồng mới</h3>
@@ -1984,11 +1988,11 @@
               </div>
 
               <div class="modal-actions">
-                <button class="btn btn-primary" onclick="addBarn()">
-                  ＋ Thêm chuồng trại
-                </button>
+                <button class="btn btn-primary" id="barnSave" onclick="saveBarnForm()">
+                  Lưu chuồng
+                </button><button class="btn" onclick="document.getElementById('barnFormDialog').close()">Hủy</button>
               </div>
-            </div>
+            </dialog>
 
             <div class="card">
               <div class="card-head">
@@ -2000,7 +2004,7 @@
                   </p>
                 </div>
               </div>
-              <div
+              <div class="barn-filters"><input id="barnSearch" placeholder="Tìm tên, giống vịt, vị trí" aria-label="Tìm chuồng"><select id="barnStatus" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang nuôi</option><option value="empty">Chuồng trống</option></select></div><div
                 id="barnList"
                 class="grid"
                 style="
@@ -2009,7 +2013,7 @@
               ></div>
             </div>
 
-            <div class="card" id="barnDetail" style="margin-top: 18px">
+            </div><div id="barnDetail" class="card hide"><button class="btn barn-back" onclick="backBarn()">← Quay lại danh sách chuồng</button>
               <div id="barnDetailContent" class="empty">
                 Hãy chọn một chuồng để xem thông tin chi tiết.
               </div>
@@ -3703,7 +3707,7 @@
     }
   `;
 
-        $("barnDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+        
       }
 
       function openBarnFlock(id) {
@@ -4082,7 +4086,7 @@
     }
   `;
 
-        $("barnDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+        
       }
 
       async function xoaChuongTrai(id) {
@@ -6632,5 +6636,21 @@
         poll();
       })();
     </script>
-  </body>
+  <script>
+(()=>{
+const master=$('barnMaster'), detail=$('barnDetail'), dialog=$('barnFormDialog');
+let listScroll=0, saving=false;
+window.showBarnForm=()=>{if(yeuCauDangNhap())dialog.showModal();};
+window.saveBarnForm=async()=>{if(saving)return;saving=true;const btn=$('barnSave');btn.disabled=true;btn.textContent='Đang lưu…';try{await addBarn();if(!$('newBarnName').value.trim())dialog.close();}finally{saving=false;btn.disabled=false;btn.textContent='Lưu chuồng';}};
+const active=f=>!/hoàn thành|xuất bán xong|đã bán|đã xuất|hoan thanh|da ban|da xuat/i.test(f.status||'');
+const info=b=>{const fl=db.flocks.filter(f=>+f.barnId===+b.id&&active(f));return {n:fl.reduce((n,f)=>n+(Number(f.count)||0),0),used:fl.length>0};};
+renderBarns=function(){const list=$('barnList');if(!list)return;const rows=db.barns.map(b=>({...b,...info(b)}));const ready=smartLoaded.flocks;const cap=rows.reduce((n,b)=>n+(+b.capacity||0),0),total=rows.reduce((n,b)=>n+b.n,0),used=rows.filter(b=>b.used).length;const stats=[['Tổng số chuồng',lastSQL&&!failedReads.has('/chuongtrai')?rows.length:'—'],['Đang sử dụng',ready?used:'—'],['Chuồng trống',ready?rows.length-used:'—'],['Sử dụng sức chứa',ready&&cap?Math.round(total/cap*100)+'%':'—']];$('barnStats').innerHTML=stats.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');const q=$('barnSearch').value.trim().toLocaleLowerCase('vi'),status=$('barnStatus').value;list.innerHTML=rows.filter(b=>[b.name,b.breed,b.location].join(' ').toLocaleLowerCase('vi').includes(q)&&(!status||(ready&&(status==='active'?b.used:!b.used)))).map(b=>`<article class="card barn-tile"><div class="card-head"><div><h3>🏠 ${safe(b.name)}</h3><small>${safe(b.location||'Chưa cập nhật vị trí')}</small></div>${badge(!ready?'Chưa có dữ liệu':b.used?'Đang nuôi':'Chưa có đàn')}</div><div>${safe(b.breed)}</div><div><b>${ready?num(b.n):'—'}</b> / ${b.capacity?num(b.capacity):'—'} con</div>${ready&&b.capacity?`<progress max="100" value="${Math.min(100,b.n/b.capacity*100)}" aria-label="Tỷ lệ sử dụng sức chứa"></progress><small>${Math.round(b.n/b.capacity*100)}% sức chứa</small>`:''}${ready&&b.capacity&&b.n>b.capacity?'<p class="notice">Vượt sức chứa</p>':''}<div class="sensorMini" data-bid="${Number(b.id)}"></div><button class="btn btn-primary" onclick="openBarn(${Number(b.id)})">Xem chi tiết →</button></article>`).join('')||'<div class="empty">Không có chuồng phù hợp hoặc chưa tải được dữ liệu.</div>';if(selectedBarnId!==null&&!db.barns.some(b=>+b.id===+selectedBarnId))backBarn();};
+$('barnSearch').addEventListener('input',renderBarns);$('barnStatus').addEventListener('change',renderBarns);
+window.backBarn=()=>{selectedBarnId=null;master.classList.remove('hide');detail.classList.add('hide');$('crumbTitle').textContent='Quản lý chuồng trại';requestAnimationFrame(()=>window.scrollTo(0,listScroll));};
+const oldOpen=openBarn;
+openBarn=function(id){const b=db.barns.find(b=>+b.id===+id);if(!b)return;const entering=detail.classList.contains('hide')||+selectedBarnId!==+id;if(entering)listScroll=window.scrollY;oldOpen(id);master.classList.add('hide');detail.classList.remove('hide');const el=$('barnDetailContent');el.classList.remove('empty');const header=el.querySelector('.card-head');if(header){const p=header.querySelector('p');if(p)p.textContent=[b.breed,b.location||'Chưa cập nhật vị trí',b.capacity?num(b.capacity)+' con sức chứa':'Chưa cập nhật sức chứa'].join(' · ');}const panel=el.lastElementChild;if(panel&&panel.tagName==='SECTION'){const tabs=panel.querySelector('.head-actions');if(tabs)tabs.classList.add('barn-tabs');const selected=panel.querySelector('[data-cloud-tab].btn-primary')?.dataset.cloudTab;const nodes=[...el.children];const flockBlocks=nodes.filter(n=>n!==header&&n!==panel&&!n.classList.contains('sensorMini'));if(selected==='Lứa nuôi'){for(const n of flockBlocks)panel.append(n);}else{for(const n of flockBlocks)n.remove();}if(selected!=='Tổng quan')el.querySelector(':scope > .sensorMini')?.remove();} $('crumbTitle').textContent='Quản lý chuồng trại / '+b.name;if(entering)window.scrollTo(0,0);};
+const oldNavigate=navigate;navigate=function(page){oldNavigate(page);if(page==='barns'){selectedBarnId=null;master.classList.remove('hide');detail.classList.add('hide');renderBarns();window.scrollTo(0,0);}};
+renderBarns();
+})();
+</script></body>
 </html>
