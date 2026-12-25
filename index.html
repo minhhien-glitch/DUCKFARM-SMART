@@ -1529,8 +1529,26 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
   <style>
-@media(min-width:701px){.sidebar{position:sticky;top:0;height:100vh;height:100dvh;align-self:flex-start;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}.app{align-items:flex-start}.main{width:0}}
-@media(max-width:700px){.sidebar{overflow-y:auto;overscroll-behavior:contain}.main{width:100%}}
+/* Fixed desktop sidebar; retain document scrolling for existing navigation. */
+@media screen and (min-width: 701px) {
+  .app { --sidebar-width: 252px; display: flex; align-items: flex-start; }
+  .app > #sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0;
+    width: var(--sidebar-width); height: 100vh; height: 100dvh;
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    z-index: 30; box-sizing: border-box;
+  }
+  .app > .main { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); min-width: 0; flex: 1; }
+}
+@media screen and (min-width: 701px) and (max-width: 1100px) {
+  .app { --sidebar-width: 220px; }
+}
+@media screen and (max-width: 700px) {
+  .app > #sidebar { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+  .app > .main { margin-left: 0; width: 100%; }
+}
+.app > #sidebar > * { flex-shrink: 0; }
+
 .barn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}.barn-stats>div{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.barn-stats small,.barn-tile small{display:block;color:var(--muted)}.barn-stats b{display:block;font-size:25px;margin-top:6px}.barn-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.barn-filters input{flex:1;min-width:150px}.barn-filters input,.barn-filters select{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:inherit}.barn-tile{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}.barn-tile .card-head{align-items:flex-start;flex-wrap:wrap;margin:0}.barn-tile progress{width:100%;height:9px;accent-color:#197354}.barn-tile .btn{margin-top:auto;width:100%}.barn-back{margin-bottom:18px}#barnDetailContent{text-align:left}#barnDetailContent .detail-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#barnDetailContent .detail-box{text-align:left;padding:14px}#barnFormDialog{width:min(600px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid var(--line);margin:auto;color:inherit}#barnFormDialog::backdrop{background:#092e2580}#barnFormDialog:not([open]){display:none}#barnDetailContent .barn-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex-wrap:wrap}#barnDetailContent .barn-tabs button{white-space:nowrap}#barnList{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
 </style></head>
   <body>
