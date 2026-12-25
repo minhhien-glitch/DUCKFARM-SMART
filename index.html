@@ -1550,7 +1550,7 @@
 .app > #sidebar > * { flex-shrink: 0; }
 
 .barn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}.barn-stats>div{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.barn-stats small,.barn-tile small{display:block;color:var(--muted)}.barn-stats b{display:block;font-size:25px;margin-top:6px}.barn-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.barn-filters input{flex:1;min-width:150px}.barn-filters input,.barn-filters select{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:inherit}.barn-tile{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}.barn-tile .card-head{align-items:flex-start;flex-wrap:wrap;margin:0}.barn-tile progress{width:100%;height:9px;accent-color:#197354}.barn-tile .btn{margin-top:auto;width:100%}.barn-back{margin-bottom:18px}#barnDetailContent{text-align:left}#barnDetailContent .detail-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#barnDetailContent .detail-box{text-align:left;padding:14px}#barnFormDialog{width:min(600px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid var(--line);margin:auto;color:inherit}#barnFormDialog::backdrop{background:#092e2580}#barnFormDialog:not([open]){display:none}#barnDetailContent .barn-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex-wrap:wrap}#barnDetailContent .barn-tabs button{white-space:nowrap}#barnList{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
-</style></head>
+</style><style>.feed-period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.feed-period-grid>div{background:#f2f7f3;border-radius:12px;padding:14px 18px}.feed-period-grid small,.feed-forecast-table small{display:block;color:#63766d;font-size:12px}.feed-period-grid strong{display:block;font-size:23px;color:#174d39}.feed-forecast-note{font-size:13px;color:#63766d;margin:6px 0 12px}.feed-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}.feed-status.good{background:#e4f3e9;color:#17684e}.feed-status.soon{background:#fff2d7;color:#865c16}.feed-status.low{background:#fce8e5;color:#a53e31}.feed-status.neutral{background:#edf0ee;color:#64736a}.feed-forecast-table{min-width:650px}@media(max-width:600px){.feed-period-grid{grid-template-columns:1fr}}</style></head>
   <body>
     <div class="app">
       <aside class="sidebar" id="sidebar">
@@ -5816,7 +5816,7 @@
         document.head.append(style);
         panel(
           "page-feed",
-          "Ghi nhận sử dụng thức ăn & vật tư",
+          "Ghi nhận xuất kho thức ăn & vật tư",
           form(
             "v2Use",
             select("MaDan", "Đàn vịt") +
@@ -5825,7 +5825,7 @@
               field("SoLuong", "Số lượng", "number", 'min="0.01" step="0.01"') +
               '<label>Ghi chú<input name="GhiChu" maxlength="500"></label>',
           ) +
-            '<div id="v2Stock" class="v2result"></div><h3>Lịch sử sử dụng</h3><label>Từ ngày <input type="date" id="v2From"></label> <label>Đến ngày <input type="date" id="v2To"></label><div id="v2History" class="v2result"></div>',
+            '<div id="v2Stock" class="v2result"></div><h3>Lịch sử xuất kho</h3><label>Từ ngày <input type="date" id="v2From"></label> <label>Đến ngày <input type="date" id="v2To"></label><div id="v2History" class="v2result"></div>',
         );
         panel(
           "page-flocks",
@@ -6038,26 +6038,23 @@
       function v2Forecast() {
         if (!v2Data) return [];
         const today = smartDay();
-        return db.feed.map((f) => {
-          const rows = v2Data.use.filter(
-            (r) =>
-              r.MaThucAn === f.id &&
-              r.DonVi === f.unit &&
-              smartDays(today, dfDate(r.Ngay)) >= 1 &&
-              smartDays(today, dfDate(r.Ngay)) <= 7,
-          );
-          const days = new Set(rows.map((r) => dfDate(r.Ngay))).size;
-          const avg = rows.reduce((s, r) => s + Number(r.SoLuong), 0) / 7;
-          return {
-            f,
-            days,
-            left: days === 7 && avg > 0 ? f.stock / avg : null,
-          };
+        const normalize = x => String(x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();
+        const reference = [['cam vit con',42],['cam vit thit',116],['cam vit de',66],['ngo hat',28],['cam gao',20],['bot ca',8],['premix khoang',3]];
+        return db.feed.map(f => {
+          const rows = v2Data.use.filter(r => String(r.MaThucAn) === String(f.id) && normalize(r.DonVi) === normalize(f.unit) && smartDays(today,dfDate(r.Ngay)) >= 1 && smartDays(today,dfDate(r.Ngay)) <= 7 && Number(r.SoLuong)>0);
+          const days = new Set(rows.map(r=>dfDate(r.Ngay))).size;
+          const actual = rows.reduce((s,r)=>s+Number(r.SoLuong),0)/7;
+          const demo = normalize(f.name).startsWith('demo') && normalize(f.unit)==='kg';
+          const ref = demo ? reference.find(([name])=>normalize(f.name).includes(name))?.[1] : null;
+          const estimated = days!==7 && Number(ref)>0;
+          const avg = days===7 ? actual : estimated ? ref : null;
+          const stock = Number(f.stock);
+          return {f,days,avg,estimated,left:avg>0 && f.stock!=null && Number.isFinite(stock) && stock>=0 ? stock/avg : null};
         });
       }
       function v2Alerts() {
         return v2Forecast()
-          .filter((x) => x.left !== null && x.left <= 3)
+          .filter((x) => !x.estimated && x.left !== null && x.left <= 3)
           .map((x) => [
             "warn",
             x.f.name + " còn khoảng " + x.left.toFixed(1) + " ngày sử dụng.",
@@ -6107,24 +6104,17 @@
           num(
             sum(v2Data.use.filter((r) => kg(r) && dfDate(r.Ngay) === today)),
           ) + " kg";
+        const forecasts = v2Forecast();
         $("v2Stock").innerHTML =
-          "<h3>Tiêu thụ theo kỳ (kg)</h3>" +
-          [1, 7, 30]
-            .map(
-              (n) =>
-                `${n} ngày: ${num(sum(v2Data.use.filter((r) => kg(r) && smartDays(today, dfDate(r.Ngay)) >= 0 && smartDays(today, dfDate(r.Ngay)) < n)))} kg`,
-            )
-            .join(" · ") +
-          "<h3>Dự báo tồn kho</h3>" +
-          v2Table(
-            ["Vật tư", "Số ngày còn lại"],
-            v2Forecast().map((x) => [
-              x.f.name,
-              x.left === null
-                ? "Chưa đủ 7 ngày ghi nhận"
-                : x.left.toFixed(1) + " ngày",
-            ]),
-          );
+          '<h3>Thống kê lượng đã sử dụng (kg)</h3><div class="feed-period-grid">' +
+          [1,7,30].map(n=>`<div><small>${n===1?'Hôm nay':n+' ngày gần đây'}</small><strong>${num(sum(v2Data.use.filter(r=>kg(r)&&smartDays(today,dfDate(r.Ngay))>=0&&smartDays(today,dfDate(r.Ngay))<n)))} kg</strong></div>`).join('') +
+          '</div><h3>Dự báo thời điểm hết hàng</h3><p class="feed-forecast-note">Tồn kho hiện tại chia cho mức sử dụng trung bình mỗi ngày. Mức tham khảo chỉ áp dụng cho vật tư DEMO khi chưa đủ 7 ngày ghi nhận.</p>' +
+          '<table class="feed-forecast-table"><thead><tr><th>Vật tư</th><th>Tồn hiện tại</th><th>Tiêu thụ/ngày</th><th>Dự kiến đủ dùng</th><th>Tình trạng dự kiến</th></tr></thead><tbody>' +
+          forecasts.map(x=>{
+            const status=x.left===null?'Chờ ghi nhận':x.left<=3?'Cần bổ sung':x.left<=7?'Sắp hết':'Đủ dùng';
+            const cls=x.left===null?'neutral':x.left<=3?'low':x.left<=7?'soon':'good';
+            return `<tr><td>${safe(x.f.name)}</td><td>${safe(String(x.f.stock??'—'))} ${safe(x.f.unit||'')}</td><td>${x.avg===null?'—':num(x.avg)+' '+safe(x.f.unit||'')}<small>${x.estimated?'Mức tham khảo':x.days===7?'Theo lịch sử':x.days+'/7 ngày ghi nhận'}</small></td><td><strong>${x.left===null?'—':x.left.toFixed(1)+' ngày'}</strong></td><td><span class="feed-status ${cls}">${status}</span></td></tr>`;
+          }).join('')+'</tbody></table>';
         $("v2History").innerHTML = v2Table(
           ["Ngày", "Đàn", "Vật tư", "Số lượng", "Ghi chú"],
           v2Data.use
