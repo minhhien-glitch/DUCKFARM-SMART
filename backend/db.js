@@ -89,8 +89,10 @@ function ketNoiSQL() {
   });
 }
 
+// DUCKFARM_MULTI_BARN_POOL_V1
 module.exports = {
   truyVan,
   truyVanThamSo,
   ketNoiSQL,
+  getPool,
 };

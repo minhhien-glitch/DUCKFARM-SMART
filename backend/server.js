@@ -6,7 +6,9 @@ const { rateLimit } = require("express-rate-limit");
 
 require("dotenv").config();
 
-const { truyVan, truyVanThamSo, ketNoiSQL } = require("./db");
+const { truyVan, truyVanThamSo, ketNoiSQL, getPool } = require("./db");
+const allocationSql = require("mssql");
+const mountPhanBoRoutes = require("./phanbo-routes");
 
 const app = express();
 
@@ -146,6 +148,71 @@ function xacThucDemo(req, res, next) {
   }
 }
 
+// =====================================
+// API NHAN DU LIEU IOT TU ESP32
+// DUCKFARM SMART
+// =====================================
+
+app.post("/api/iot/moitruong", (req, res) => {
+  const apiKey = req.get("X-API-Key");
+
+  // 1. Kiem tra khoa bi mat cua thiet bi
+  if (
+    !process.env.IOT_API_KEY ||
+    !apiKey ||
+    apiKey !== process.env.IOT_API_KEY
+  ) {
+    return res.status(401).json({
+      message: "API Key khong hop le",
+    });
+  }
+
+  // 2. Nhan du lieu tu ESP32
+  const { MaThietBi, MaChuong, NhietDo, DoAm } = req.body || {};
+
+  // 3. Kiem tra du lieu
+  if (
+    MaThietBi !== "ESP32_01" ||
+    MaChuong !== 13 ||
+    !Number.isFinite(NhietDo) ||
+    NhietDo < -30 ||
+    NhietDo > 80 ||
+    !Number.isFinite(DoAm) ||
+    DoAm < 0 ||
+    DoAm > 100
+  ) {
+    return res.status(400).json({
+      message: "Du lieu IoT khong hop le",
+    });
+  }
+
+  // 4. Luu du lieu vao Azure SQL
+  const sql = `
+    INSERT INTO dbo.DuLieuIoT
+    (MaThietBi, MaChuong, NhietDo, DoAm)
+    VALUES (?, ?, ?, ?)
+  `;
+
+  truyVanThamSo(sql, [MaThietBi, MaChuong, NhietDo, DoAm], (err) => {
+    if (err) {
+      console.error("Loi luu IoT:", err.message);
+
+      return res.status(500).json({
+        message: "Khong luu duoc du lieu IoT",
+      });
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: "Da luu du lieu IoT",
+      MaThietBi,
+      MaChuong,
+      NhietDo,
+      DoAm,
+    });
+  });
+});
+
 // Yeu cau dang nhap khi them, sua, xoa du lieu
 app.use("/api", (req, res, next) => {
   if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
@@ -205,6 +272,7 @@ app.post("/api/chuongtrai", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaChuong INT);
         INSERT INTO dbo.ChuongTrai
         (
             TenChuong,
@@ -215,8 +283,9 @@ app.post("/api/chuongtrai", (req, res) => {
             TrangThai,
             GhiChu
         )
-        OUTPUT INSERTED.MaChuong
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        OUTPUT INSERTED.MaChuong INTO @DFChanged
+        VALUES (?, ?, ?, ?, ?, ?, ?);
+        SELECT MaChuong FROM @DFChanged;
     `;
 
   const thamSo = [
@@ -275,6 +344,7 @@ app.put("/api/chuongtrai/:id", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaChuong INT);
         UPDATE dbo.ChuongTrai
         SET
             TenChuong = ?,
@@ -284,8 +354,9 @@ app.put("/api/chuongtrai/:id", (req, res) => {
             ViTri = ?,
             TrangThai = ?,
             GhiChu = ?
-        OUTPUT INSERTED.MaChuong
-        WHERE MaChuong = ?
+        OUTPUT INSERTED.MaChuong INTO @DFChanged
+        WHERE MaChuong = ?;
+        SELECT MaChuong FROM @DFChanged;
     `;
 
   const thamSo = [
@@ -333,9 +404,11 @@ app.delete("/api/chuongtrai/:id", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaChuong INT);
         DELETE FROM dbo.ChuongTrai
-        OUTPUT DELETED.MaChuong
-        WHERE MaChuong = ?
+        OUTPUT DELETED.MaChuong INTO @DFChanged
+        WHERE MaChuong = ?;
+        SELECT MaChuong FROM @DFChanged;
     `;
 
   truyVanThamSo(cauLenh, [MaChuong], (err, rows) => {
@@ -375,6 +448,14 @@ app.get("/api/danvit", (req, res) => {
 });
 
 // API POST - Them dan vit moi
+// DUCKFARM_MULTI_BARN_LEGACY_WRITE_GUARD_V1
+app.use("/api/danvit", (req, res, next) => {
+  if (["POST", "PUT", "PATCH"].includes(req.method)) {
+    return res.status(409).json({ message: "Can dung API ho so lua nuoi moi /api/phanboluanuoi/hosodan." });
+  }
+  next();
+});
+
 app.post("/api/danvit", (req, res) => {
   const {
     TenDan,
@@ -395,10 +476,12 @@ app.post("/api/danvit", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaDan INT);
         INSERT INTO dbo.DanVit
         (TenDan, GiongVit, SoLuong, NgayNhap, Tuoi, TrangThai, GhiChu, MaChuong)
-        OUTPUT INSERTED.MaDan
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        OUTPUT INSERTED.MaDan INTO @DFChanged
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+        SELECT MaDan FROM @DFChanged;
     `;
 
   const thamSo = [
@@ -458,12 +541,14 @@ app.put("/api/danvit/:id", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaDan INT);
         UPDATE dbo.DanVit
         SET TenDan = ?, GiongVit = ?, SoLuong = ?,
             NgayNhap = ?, Tuoi = ?, TrangThai = ?,
             GhiChu = ?, MaChuong = ?
-        OUTPUT INSERTED.MaDan
-        WHERE MaDan = ?
+        OUTPUT INSERTED.MaDan INTO @DFChanged
+        WHERE MaDan = ?;
+        SELECT MaDan FROM @DFChanged;
     `;
 
   const thamSo = [
@@ -509,9 +594,11 @@ app.delete("/api/danvit/:id", (req, res) => {
   }
 
   const cauLenh = `
+        DECLARE @DFChanged TABLE (MaDan INT);
         DELETE FROM dbo.DanVit
-        OUTPUT DELETED.MaDan
-        WHERE MaDan = ?
+        OUTPUT DELETED.MaDan INTO @DFChanged
+        WHERE MaDan = ?;
+        SELECT MaDan FROM @DFChanged;
     `;
 
   truyVanThamSo(cauLenh, [maDan], (err, rows) => {
@@ -1273,14 +1360,12 @@ app.post("/api/sudungvattu", (req, res) => {
     [RequestId, MaThucAn, MaDan, Ngay, SoLuong, GhiChu || null],
     (err) =>
       err
-        ? res
-            .status(err.number === 50002 ? 409 : 500)
-            .json({
-              message:
-                err.number === 50002
-                  ? "Khong du ton kho"
-                  : "Chua xac nhan luu; kiem tra lich su",
-            })
+        ? res.status(err.number === 50002 ? 409 : 500).json({
+            message:
+              err.number === 50002
+                ? "Khong du ton kho"
+                : "Chua xac nhan luu; kiem tra lich su",
+          })
         : res.status(201).json({ message: "Da luu" }),
   );
 });
@@ -1302,11 +1387,9 @@ app.post("/api/tangtruong", (req, res) => {
     [MaDan, Ngay, CanNang, MucTieu, SoCon],
     (err) =>
       err
-        ? res
-            .status([2601, 2627].includes(err.number) ? 409 : 500)
-            .json({
-              message: "Khong luu duoc; moi dan chi co mot ban ghi moi ngay",
-            })
+        ? res.status([2601, 2627].includes(err.number) ? 409 : 500).json({
+            message: "Khong luu duoc; moi dan chi co mot ban ghi moi ngay",
+          })
         : res.status(201).json({ message: "Da luu" }),
   );
 });
@@ -1351,11 +1434,9 @@ app.put("/api/tangtruong/:id", (req, res) => {
     [MaDan, Ngay, CanNang, MucTieu, SoCon, id],
     (err, rows) => {
       if (err)
-        return res
-          .status([2601, 2627].includes(err.number) ? 409 : 500)
-          .json({
-            message: "Không cập nhật được; kiểm tra ngày cân và dữ liệu",
-          });
+        return res.status([2601, 2627].includes(err.number) ? 409 : 500).json({
+          message: "Không cập nhật được; kiểm tra ngày cân và dữ liệu",
+        });
       if (!rows?.[0]?.Affected)
         return res.status(404).json({ message: "Không tìm thấy bản ghi" });
       res.json({ message: "Đã cập nhật" });
@@ -1379,6 +1460,13 @@ app.delete("/api/tangtruong/:id", (req, res) => {
       res.json({ message: "Đã xóa" });
     },
   );
+});
+
+// DUCKFARM_MULTI_BARN_MOUNT_V1
+mountPhanBoRoutes(app, {
+  sql: allocationSql,
+  getPool,
+  requireWriteAuth: xacThucDemo,
 });
 
 app.listen(PORT, () => {
