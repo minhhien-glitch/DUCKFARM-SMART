@@ -1045,6 +1045,8 @@
         z-index: 2;
         padding: 30px 42px;
         position: relative;
+        width: 58%;
+        min-width: 0;
       }
       .agri-kicker {
         font-size: 11px;
@@ -1067,15 +1069,7 @@
         font-size: 13px;
         line-height: 1.8;
         color: #486552;
-        margin: 0 0 14px;
-      }
-      .agri-demo-note {
-        font-size: 10px;
-        font-weight: 700;
-        color: #387252;
-        background: #ffffffb8;
-        padding: 7px 11px;
-        border-radius: 99px;
+        margin: 0;
       }
       .agri-hero-art {
         position: absolute;
@@ -1188,6 +1182,7 @@
         }
         .agri-hero-copy {
           padding: 23px;
+          width: 100%;
           max-width: 90%;
         }
         .agri-hero h2 {
@@ -1459,17 +1454,235 @@
       }
 
       /* DUCKFARM SMART 2.1 demo access */
-      .df-demo-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#176b54; color:#fff; border:1px solid #176b54; border-radius:12px; padding:10px 14px; font:inherit; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
-      .df-demo-link:hover { background:#104e3d; color:#fff; }
-      .df-demo-link:focus-visible { outline:3px solid #d8a936; outline-offset:3px; }
-      .df-demo-promo { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 26px; margin:0 0 22px; border:1px solid #cfe4d4; border-radius:18px; background:linear-gradient(115deg,#e5f2e6,#f6f9ed); color:var(--ink); }
-      .df-demo-promo h3 { margin:6px 0 8px; font-size:21px; }
-      .df-demo-promo p { margin:0 0 8px; line-height:1.6; font-size:13px; }
-      .df-demo-promo small { color:#456759; font-size:12px; }
-      @media(max-width:700px) { .df-demo-promo { flex-direction:column; align-items:stretch; padding:18px; gap:12px; } .top-actions .df-demo-link { padding:7px 9px; font-size:11px; } }
-      @media print { .df-demo-promo,.df-demo-link { display:none!important; } }
+      .df-demo-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: #176b54;
+        color: #fff;
+        border: 1px solid #176b54;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .df-demo-link:hover {
+        background: #104e3d;
+        color: #fff;
+      }
+      .df-demo-link:focus-visible {
+        outline: 3px solid #d8a936;
+        outline-offset: 3px;
+      }
+      .df-demo-promo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 26px;
+        margin: 0 0 22px;
+        border: 1px solid #cfe4d4;
+        border-radius: 18px;
+        background: linear-gradient(115deg, #e5f2e6, #f6f9ed);
+        color: var(--ink);
+      }
+      .df-demo-promo h3 {
+        margin: 6px 0 8px;
+        font-size: 21px;
+      }
+      .df-demo-promo p {
+        margin: 0 0 8px;
+        line-height: 1.6;
+        font-size: 13px;
+      }
+      .df-demo-promo small {
+        color: #456759;
+        font-size: 12px;
+      }
+      @media (max-width: 700px) {
+        .df-demo-promo {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 18px;
+          gap: 12px;
+        }
+        .top-actions .df-demo-link {
+          padding: 7px 9px;
+          font-size: 11px;
+        }
+      }
+      @media print {
+        .df-demo-promo,
+        .df-demo-link {
+          display: none !important;
+        }
+      }
     </style>
-  </head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <style>
+/* Email alert preferences are a separate, local-only draft. */
+#dfAlertSettings{margin-top:17px;scroll-margin-top:100px}
+#dfAlertSettings .df-alert-header{align-items:flex-start;flex-wrap:wrap;gap:12px}
+#dfAlertSettings .df-alert-header h3{margin-bottom:5px}
+#dfAlertSettings .df-alert-note{padding:13px 15px;border:1px solid #e0e8dc;border-radius:12px;background:#f4f8f1;margin:0 0 19px;color:var(--ink)}
+#dfAlertSettings .df-alert-note p{font-size:12px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+#dfAlertSettings fieldset{min-width:0;border:0;padding:0;margin:0}
+#dfAlertSettings .df-alert-topics legend{font-size:12px;font-weight:750;color:#52635a;margin-bottom:8px;padding:0}
+#dfAlertSettings .df-alert-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#dfAlertSettings .df-alert-option{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;font-size:12px;line-height:1.4}
+#dfAlertSettings .df-alert-option:has(input:checked){background:#edf6ee;border-color:#a9cdb9}
+#dfAlertSettings input[type="checkbox"]{width:16px;height:16px;flex:0 0 16px;accent-color:var(--green);margin:0}
+#dfAlertSettings .df-alert-grid .full{grid-column:1/-1}
+#dfAlertSettings .df-alert-consent{display:flex;align-items:flex-start;gap:9px;padding:11px 0;font-size:12px;line-height:1.6;color:var(--muted)}
+#dfAlertSettings .df-alert-consent input{margin-top:2px}
+#dfAlertSettings .df-alert-feedback{font-size:12px;min-height:1.5em;color:var(--green);margin-top:9px;line-height:1.5}
+#dfAlertSettings .df-alert-feedback.is-error{color:var(--red)}
+#dfAlertSettings .df-alert-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px}
+#dfAlertSettings .df-alert-footer small{color:var(--muted);font-size:12px;flex:1;min-width:160px}
+#dfAlertSettings fieldset:disabled{opacity:.7}
+#dfAlertSettings button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){#dfAlertSettings .df-alert-options{grid-template-columns:1fr}#dfAlertSettings .df-alert-footer .head-actions{width:100%;justify-content:flex-end}}
+@media print{#dfAlertSettings{display:none!important}}
+/* Fixed desktop sidebar; retain document scrolling for existing navigation. */
+@media screen and (min-width: 701px) {
+  .app { --sidebar-width: 252px; display: flex; align-items: flex-start; }
+  .app > #sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0;
+    width: var(--sidebar-width); height: 100vh; height: 100dvh;
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    z-index: 30; box-sizing: border-box;
+  }
+  .app > .main { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); min-width: 0; flex: 1; }
+}
+@media screen and (min-width: 701px) and (max-width: 1100px) {
+  .app { --sidebar-width: 220px; }
+}
+@media screen and (max-width: 700px) {
+  .app > #sidebar { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+  .app > .main { margin-left: 0; width: 100%; }
+}
+.app > #sidebar > * { flex-shrink: 0; }
+
+.barn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}.barn-stats>div{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.barn-stats small,.barn-tile small{display:block;color:var(--muted)}.barn-stats b{display:block;font-size:25px;margin-top:6px}.barn-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.barn-filters input{flex:1;min-width:150px}.barn-filters input,.barn-filters select{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:inherit}.barn-tile{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}.barn-tile .card-head{align-items:flex-start;flex-wrap:wrap;margin:0}.barn-tile progress{width:100%;height:9px;accent-color:#197354}.barn-tile .btn{margin-top:auto;width:100%}.barn-back{margin-bottom:18px}#barnDetailContent{text-align:left}#barnDetailContent .detail-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#barnDetailContent .detail-box{text-align:left;padding:14px}#barnFormDialog{width:min(600px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid var(--line);margin:auto;color:inherit}#barnFormDialog::backdrop{background:#092e2580}#barnFormDialog:not([open]){display:none}#barnDetailContent .barn-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex-wrap:wrap}#barnDetailContent .barn-tabs button{white-space:nowrap}#barnList{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+</style><style>.feed-period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.feed-period-grid>div{background:#f2f7f3;border-radius:12px;padding:14px 18px}.feed-period-grid small,.feed-forecast-table small{display:block;color:#63766d;font-size:12px}.feed-period-grid strong{display:block;font-size:23px;color:#174d39}.feed-forecast-note{font-size:13px;color:#63766d;margin:6px 0 12px}.feed-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}.feed-status.good{background:#e4f3e9;color:#17684e}.feed-status.soon{background:#fff2d7;color:#865c16}.feed-status.low{background:#fce8e5;color:#a53e31}.feed-status.neutral{background:#edf0ee;color:#64736a}.feed-forecast-table{min-width:650px}@media(max-width:600px){.feed-period-grid{grid-template-columns:1fr}}</style><style>
+/* Responsive desktop rail and mobile drawer */
+#sidebarToggle{display:inline-grid;place-items:center;flex-shrink:0;width:38px;height:38px;box-sizing:border-box;padding:0;line-height:1;border:1px solid var(--line);border-radius:10px;background:#fff;color:#17533e}
+#sidebarToggle .df-sidebar-chevron{display:block;position:relative;width:18px;height:18px;flex-shrink:0;transform-origin:center}
+#sidebarToggle .df-sidebar-chevron::before,#sidebarToggle .df-sidebar-chevron::after{content:"";position:absolute;top:50%;width:6px;height:6px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box}
+#sidebarToggle .df-sidebar-chevron::before{left:6.5px}
+#sidebarToggle .df-sidebar-chevron::after{left:12.5px}
+#sidebarToggle[aria-expanded="false"] .df-sidebar-chevron{transform:rotate(180deg)}
+#sidebarToggle:hover{background:#e9f4eb}#sidebarToggle:focus-visible,#nav button:focus-visible{outline:3px solid #d2b754;outline-offset:2px}
+#sidebar .nav-text{white-space:nowrap}#sidebar .ico{flex-shrink:0}
+@media(min-width:701px){
+ .app.sidebar-collapsed{--sidebar-width:82px}
+ .app.sidebar-collapsed>#sidebar{padding:24px 10px;gap:24px}
+ .sidebar-collapsed .brand{justify-content:center;padding:0;gap:0}
+ .sidebar-collapsed #sidebar .brand-mark{width:48px!important;height:48px!important;border-radius:12px!important;padding:4px}
+ .sidebar-collapsed .brand>div:last-child,.sidebar-collapsed .nav-label,.sidebar-collapsed .nav-text,.sidebar-collapsed .side-bottom{display:none!important}
+ .sidebar-collapsed #nav button{justify-content:center;gap:0;padding:12px 8px;min-height:48px}
+ .sidebar-collapsed #nav .ico{margin:0;font-size:19px}
+ .app>#sidebar,.app>.main{transition:width .18s ease,margin-left .18s ease}
+}
+@media(max-width:700px){#sidebarToggle{display:none}.df-mobile-overlay{position:fixed;inset:0;z-index:29;background:#092e2555;border:0}.df-mobile-overlay[hidden]{display:none}}
+@media(min-width:701px){.df-mobile-overlay{display:none!important}}
+@media(prefers-reduced-motion:reduce){.app>#sidebar,.app>.main{transition:none!important}}
+#dfBarnAdjust{width:min(930px,calc(100% - 28px));max-height:calc(100dvh - 28px);border:1px solid #dce8df;border-radius:20px;padding:0;margin:auto;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 24px 90px #143d3440}
+#dfBarnAdjust:not([open]){display:none}#dfBarnAdjust::backdrop{background:#092e2580;backdrop-filter:blur(2px)}
+.df-adjust-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:22px 24px 12px}
+.df-adjust-head h2{font-size:23px;margin:0 0 5px;color:#163d30}.df-adjust-head p{margin:0;color:var(--muted);font-size:13px}
+.df-adjust-body{padding:0 24px 20px}.df-capacity-panel{border:1px solid #d9e7dc;background:#f2f8f3;border-radius:14px;padding:15px;margin:0 0 20px}
+.df-capacity-panel.is-bad{background:#fff4f1;border-color:#f2c2b9}.df-capacity-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.df-capacity-top strong{font-size:22px}.df-capacity-panel progress{width:100%;height:10px;accent-color:#176b54;margin:10px 0 5px}.df-capacity-panel.is-bad progress{accent-color:#c24135}
+.df-adjust-sub{font-weight:700;font-size:14px;margin:17px 0 9px}.df-add-line{display:flex;gap:8px;align-items:stretch}.df-add-line select{flex:1;min-width:0}
+.df-adjust-body select,.df-adjust-body input{border:1px solid #dce6df;border-radius:9px;background:#fff;color:var(--ink);padding:10px;width:100%;font:inherit;font-size:13px}
+.df-adjust-body select:focus,.df-adjust-body input:focus{outline:2px solid #90c3a7;outline-offset:1px}
+.df-edit-list{display:grid;gap:9px;margin-top:12px}.df-edit-row{display:grid;grid-template-columns:minmax(155px,1.35fr) minmax(90px,.65fr) minmax(160px,1.2fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid #e0e9e2;border-radius:12px;background:#fff}
+.df-edit-row b,.df-edit-row small{display:block;overflow-wrap:anywhere}.df-edit-row small{color:var(--muted);font-size:12px;margin-top:4px}.df-edit-row label{display:block;font-size:11px;font-weight:700;color:#52665b}.df-edit-row label input,.df-edit-row label select{display:block;margin-top:5px}
+.df-edit-row .btn{white-space:nowrap;align-self:end}.df-edit-row.df-leaving{background:#f8f6f2}.df-row-cancel{color:#a13d31}
+.df-adjust-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:15px 24px;background:#fff;border-top:1px solid var(--line);z-index:1}
+.df-adjust-foot .btn:disabled,.df-add-line .btn:disabled{opacity:.5;cursor:not-allowed}.df-adjust-foot .btn{min-height:42px}.df-adjust-foot small{margin-right:auto;color:var(--muted);max-width:310px}
+#dfAdjustError{color:#a42c24;font-weight:600;font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin-top:10px}#dfAdjustError:empty{display:none}.df-help{font-size:12px;color:var(--muted);line-height:1.55}
+.df-barn-note{font-size:12px;color:var(--muted);margin:8px 0 0}.df-barn-summary{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.df-barn-summary .pill{font-weight:700}.df-unassigned{color:#95620c}
+@media(max-width:720px){.df-adjust-head{padding:17px 15px 10px}.df-adjust-body{padding:0 15px 15px}.df-adjust-foot{padding:12px 15px}.df-edit-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.df-edit-row>div:first-child{grid-column:1/-1}.df-edit-row .btn{grid-column:1/-1;justify-self:start}.df-add-line{flex-direction:column}.df-adjust-foot small{flex-basis:100%;max-width:none}}
+
+</style>
+<style>
+#dfBarnAdjust{width:min(860px,calc(100% - 28px))}
+.df-allocation-warning{padding:11px 14px;margin-bottom:12px;border:1px solid #ebcf9b;border-radius:10px;background:#fff8e6;color:#805b12;font-size:13px;line-height:1.5}
+.df-add-panel{padding:0 0 14px;border-bottom:1px solid var(--line)}
+.df-add-panel .df-adjust-sub{margin:2px 0 4px}.df-add-panel .df-help{margin:5px 0 10px}.df-add-line .btn{white-space:nowrap}
+.df-allocation-row{border:1px solid #e0e9e2;border-radius:14px;padding:14px;background:#fff;display:grid;gap:11px}
+.df-allocation-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.df-allocation-row-head b{display:block;font-size:15px;color:#184a37}.df-allocation-row-head small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.df-allocation-row-head .btn{padding:8px 10px;white-space:nowrap}
+.df-allocation-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.df-allocation-metrics>div{background:#f3f7f3;padding:10px;border-radius:10px}.df-allocation-metrics>div:last-child{background:#e9f5ea}.df-allocation-metrics small,.df-allocation-controls small{display:block;font-size:11px;color:#5e7165;line-height:1.4}.df-allocation-metrics b{display:block;font-size:19px;color:#176b54;margin-top:4px}
+.df-allocation-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}.df-allocation-controls label{font-size:12px;font-weight:700;color:#52665b}.df-allocation-controls input{margin-top:5px;font-size:15px;font-weight:700}.df-allocation-controls b{display:block;font-size:14px;color:#176b54;padding:4px 0}
+.df-row-error{color:#a42c24;font-size:12px;font-weight:600;margin:0}.df-row-error:empty{display:none}.df-invalid-row{border-color:#eab1a7;background:#fffefa}.df-negative{color:#ac352a!important}
+.df-distribution-strip{background:#edf6eb;border:1px solid #dce8db;border-radius:12px;padding:12px 16px;color:#1b644b;font-weight:600;font-size:13px;margin:12px 0}.df-assigned{color:#247c54}.df-unassigned{color:#95620c}
+@media(max-width:560px){.df-allocation-row{padding:11px}.df-allocation-metrics{gap:5px}.df-allocation-metrics>div{padding:7px}.df-allocation-metrics b{font-size:16px}.df-allocation-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.df-allocation-controls .btn{grid-column:1/-1;justify-self:start}.df-allocation-row-head{flex-wrap:wrap}}
+
+</style>
+
+<style>
+.df-stat-nav{cursor:pointer;transition:box-shadow .16s ease,border-color .16s ease;position:relative}
+.df-stat-nav:hover{box-shadow:0 8px 24px rgba(23,107,79,.13)}
+.df-stat-nav:focus-visible{outline:2px solid #176b4f;outline-offset:3px}
+.df-stat-jump{color:#176b4f;font-size:13px;font-weight:800;margin-left:3px}
+.df-count-preview{line-height:1.5;font-size:13px;background:#edf6ef;border:1px solid #d8e4dc;border-radius:12px;padding:12px;color:#24553c}
+.df-count-preview.df-count-warning{background:#fff5e5;border-color:#efdcba;color:#8d5f15}
+#dfEventStatus:empty{display:none}
+#dfEventStatus:not(:empty){border-radius:10px;padding:10px 12px;background:#edf5f0;color:#24553c;line-height:1.5}
+#dfEventStatus[data-kind="error"]{background:#fff0ee;color:#9f3f34}
+#dfEventStatus[data-kind="success"]{background:#e4f6ec;color:#176b4f;font-weight:700}
+.df-trend-current{margin:6px 0 0;font-size:12px;font-weight:750;color:#176b4f;text-align:center;line-height:1.4}
+</style>
+
+<style>
+/* Slim scrollbar matching the dark navigation rail, including the mobile drawer. */
+#sidebar{scrollbar-width:thin;scrollbar-color:rgba(195,224,210,.43) transparent}
+@supports selector(::-webkit-scrollbar){
+  #sidebar{scrollbar-width:auto;scrollbar-color:auto}
+  #sidebar::-webkit-scrollbar{width:5px;height:5px}
+  #sidebar::-webkit-scrollbar-track{background:transparent}
+  #sidebar::-webkit-scrollbar-thumb{background:rgba(195,224,210,.35);border-radius:10px}
+  #sidebar::-webkit-scrollbar-thumb:hover{background:rgba(195,224,210,.62)}
+  #sidebar::-webkit-scrollbar-button{display:none;width:0;height:0}
+  #sidebar::-webkit-scrollbar-corner{background:transparent}
+}
+.df-trend-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 9px}
+.df-trend-metric{min-width:0}
+.df-trend-metric strong{display:block;color:#184d3a;font-size:clamp(24px,2vw,30px);font-weight:800;letter-spacing:-.8px;line-height:1.2;font-variant-numeric:tabular-nums}
+.df-trend-metric span{display:block;color:#697f72;font-size:11px;line-height:1.35;margin-top:4px}
+.df-trend-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#f1f5f0;border:1px solid #e5ece5;border-radius:9px;flex-shrink:0}
+.df-trend-switch button{border:0;border-radius:6px;background:transparent;color:#667b6f;font-weight:650;font-size:11px;line-height:1.25;padding:7px 10px;white-space:nowrap}
+.df-trend-switch button[aria-pressed="true"]{background:#fff;color:#176b50;box-shadow:0 1px 4px rgba(24,77,58,.12)}
+.df-trend-switch button:hover{color:#176b50}
+.df-trend-switch button:focus-visible,#duckAreaChart:focus-visible{outline:2px solid #498f75;outline-offset:3px}
+.df-trend-wrap{height:220px;margin:0 0 12px;min-width:0}
+#duckAreaChart{cursor:crosshair;touch-action:pan-y;border-radius:5px}
+.df-trend-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.df-trend-legend:empty{display:none}
+.df-trend-legend-item{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;border:1px solid #edf1ed;background:#f9fbf8;border-radius:8px;padding:8px 9px;font-size:11px;color:#586e61}
+.df-trend-legend-item span{min-width:0;display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.df-trend-legend-item i,.df-trend-tip-row i{display:inline-block;flex-shrink:0;width:8px;height:8px;border-radius:50%}
+.df-trend-legend-item b{font-variant-numeric:tabular-nums;color:#244f3d;white-space:nowrap}
+.df-trend-tooltip{position:absolute;z-index:2;pointer-events:none;max-width:calc(100% - 8px);min-width:146px;padding:10px 12px;background:rgba(255,255,255,.98);border:1px solid #e1ebe4;border-radius:10px;box-shadow:0 6px 22px #173f3120;color:#254b3b;font-size:11px;line-height:1.4}
+.df-trend-tooltip[hidden]{display:none}
+.df-trend-tip-date{font-size:10px;color:#698075;margin-bottom:4px}
+.df-trend-tip-total{font-weight:750;margin-bottom:5px}
+.df-trend-tip-row{display:flex;justify-content:space-between;gap:10px;margin-top:3px}
+.df-trend-tip-row span{display:flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.df-trend-tip-row b{white-space:nowrap}
+#duckTrendNote{font-size:11px;line-height:1.5;margin:10px 0 0;color:#708477}
+@media(max-width:700px){.df-trend-wrap{height:195px}.df-trend-header{gap:8px}.df-trend-legend-item{padding:7px}.df-trend-switch button{padding:7px 8px}}
+@media(max-width:370px){.df-trend-legend{grid-template-columns:1fr}}
+</style>
+</head>
   <body>
     <div class="app">
       <aside class="sidebar" id="sidebar">
@@ -1534,7 +1747,13 @@
           </div>
           <div class="top-actions">
             <span class="today" id="today"></span>
-            <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm 2.1 ↗</a>
+            <a
+              class="df-demo-link"
+              href="https://duckfarmsmart-demo.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Trải nghiệm 2.1 ↗</a
+            >
             <button
               class="btn btn-soft"
               id="authStatusButton"
@@ -1551,16 +1770,13 @@
             <div class="agri-hero">
               <div class="agri-hero-copy">
                 <span class="agri-kicker"
-                  >● DUCKFARM SMART · NÔNG NGHIỆP SỐ</span
+                  >DUCKFARM SMART · NÔNG NGHIỆP SỐ</span
                 >
                 <h2>Quản lý trang trại<br /><em>thông minh hơn.</em></h2>
                 <p>
-                  Đàn vịt · Chuồng trại · Sức khỏe · Tài chính<br />Theo dõi tập
-                  trung, vận hành dễ dàng.
+                  Quản lý đàn vịt, chuồng trại, thức ăn và vật tư, sức khỏe, tài chính.<br />
+                  Giám sát môi trường qua IoT, quản lý dữ liệu tập trung.
                 </p>
-                <span class="agri-demo-note"
-                  >Bản trải nghiệm dành cho khách tham quan</span
-                >
               </div>
               <div class="agri-hero-art" aria-hidden="true">
                 <div class="agri-sun"></div>
@@ -1573,47 +1789,78 @@
             <div class="page-head">
               <div>
                 <div class="eyebrow">BẢNG ĐIỀU KHIỂN</div>
-                <h2>Chào buổi sáng! 👋</h2>
+                <h2 id="dfDashboardGreeting">Chào bạn! 👋</h2>
                 <p>
                   Cùng theo dõi sức khỏe và hiệu quả trang trại của bạn hôm nay.
                 </p>
-              </div>
-              <div class="head-actions">
-                <button class="btn" onclick="exportData()">
-                  ⇩ Xuất dữ liệu</button
-                ><button class="btn btn-primary" onclick="openModal('flock')">
-                  ＋ Thêm đàn vịt
-                </button>
               </div>
             </div>
             <div class="df-demo-promo">
               <div>
                 <div class="eyebrow">KHÁM PHÁ PHIÊN BẢN MỚI</div>
                 <h3>DUCKFARM SMART 2.1</h3>
-                <p>Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh sửa và trải nghiệm các vai trò người dùng.</p>
-                <small>Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ liệu của website chính thức.</small>
+                <p>
+                  Khám phá quản lý trứng, đơn hàng, giao nhiệm vụ, nhật ký chỉnh
+                  sửa và trải nghiệm các vai trò người dùng.
+                </p>
+                <small
+                  >Bản thử nghiệm sử dụng dữ liệu mẫu lưu cục bộ, độc lập với dữ
+                  liệu của website chính thức.</small
+                >
               </div>
-              <a class="df-demo-link" href="https://duckfarmsmart-demo.vercel.app" target="_blank" rel="noopener noreferrer">Trải nghiệm ngay ↗</a>
+              <a
+                class="df-demo-link"
+                href="https://duckfarmsmart-demo.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Trải nghiệm ngay ↗</a
+              >
+            </div>
+            <div id="sensorBox">
+              <div>
+                <strong>Giám sát môi trường</strong>
+                <div id="sensorBarn"></div>
+              </div>
+              <div><small>Nhiệt độ</small><b id="sensorT">—</b></div>
+              <div><small>Độ ẩm</small><b id="sensorH">—</b></div>
+              <div>
+                <strong id="sensorStatus" role="status">Đang kiểm tra…</strong>
+                <div id="sensorTime"></div>
+              </div>
+            </div>
+            <div class="card" id="iotHistory" style="margin-bottom: 18px">
+              <div class="card-head">
+                <div>
+                  <h3>Diễn biến môi trường</h3>
+                  <p id="iotHistoryNote">Đang tải lịch sử đo…</p>
+                </div>
+                <select id="iotHours" aria-label="Khoảng thời gian">
+                  <option value="1">1 giờ</option>
+                  <option value="24" selected>24 giờ</option>
+                  <option value="168">7 ngày</option>
+                </select>
+              </div>
+              <div style="height: 240px"><canvas id="iotChart"></canvas></div>
             </div>
             <div class="grid stats">
-              <div class="card">
+              <div class="card df-stat-nav" role="link" tabindex="0" aria-label="Tổng đàn hiện tại — mở quản lý đàn vịt" onclick="dfOpenStatPage('flocks')" onkeydown="dfStatKey(event,'flocks')">
                 <div class="stat-top">
                   <span class="stat-label">Tổng đàn hiện tại</span
                   ><span class="stat-icon">🦆</span>
                 </div>
                 <div class="stat-value" id="statDucks">2.450</div>
                 <div class="stat-foot">
-                  <span class="up">● Đang theo dõi</span> · Tổng số con
+                  <span class="up">● Đang theo dõi</span> · Tổng số con <span class="df-stat-jump" aria-hidden="true">↗</span>
                 </div>
               </div>
-              <div class="card">
+              <div class="card df-stat-nav" role="link" tabindex="0" aria-label="Tỷ lệ khỏe mạnh — mở theo dõi sức khỏe" onclick="dfOpenStatPage('health')" onkeydown="dfStatKey(event,'health')">
                 <div class="stat-top">
                   <span class="stat-label">Tỷ lệ khỏe mạnh</span
                   ><span class="stat-icon">♡</span>
                 </div>
-                <div class="stat-value" id="statHealth">96,8%</div>
+                <div class="stat-value" id="statHealth">—</div>
                 <div class="stat-foot">
-                  <span class="up">↑ Tốt</span> · Theo dõi sức khỏe
+                  <span id="statHealthCoverage">Chờ dữ liệu sức khỏe</span> <span class="df-stat-jump" aria-hidden="true">↗</span>
                 </div>
               </div>
               <div class="card">
@@ -1626,7 +1873,7 @@
               </div>
               <div class="card">
                 <div class="stat-top">
-                  <span class="stat-label">Lợi nhuận dự kiến</span
+                  <span class="stat-label">Chênh lệch thu chi tháng</span
                   ><span class="stat-icon">📈</span>
                 </div>
                 <div class="stat-value" id="statProfit">12,4 tr</div>
@@ -1665,14 +1912,16 @@
                 ></div>
                 <div class="legend">
                   <span>Doanh thu</span><span class="orange">Chi phí</span
-                  ><span style="color: #3260a8">Lợi nhuận</span>
+                  ><span class="profit-legend" style="color: #3260a8"
+                    >Lợi nhuận</span
+                  >
                 </div>
               </div>
               <div class="card">
                 <div class="card-head">
                   <div>
                     <h3>Biến động số lượng vịt</h3>
-                    <p>Biểu đồ miền theo giống vịt, lấy từ lịch sử ghi nhận</p>
+                    <p>Theo dõi số lượng của các lứa hiện đang nuôi</p>
                   </div>
                   <select
                     id="duckTrendPeriod"
@@ -1683,18 +1932,27 @@
                     <option value="month">Theo tháng (12 tháng)</option>
                   </select>
                 </div>
-                <div class="chart-wrap">
-                  <canvas id="duckAreaChart"></canvas>
+                <div class="df-trend-header">
+                  <div class="df-trend-metric">
+                    <strong id="duckTrendCurrent" aria-live="polite">—</strong>
+                    <span id="duckTrendDate">Đang tải tổng đàn</span>
+                  </div>
+                  <div class="df-trend-switch" role="group" aria-label="Chế độ hiển thị biểu đồ">
+                    <button type="button" id="duckTrendTotalMode" aria-pressed="true" onclick="dfSetTrendMode('total')">Tổng đàn</button>
+                    <button type="button" id="duckTrendBreedMode" aria-pressed="false" onclick="dfSetTrendMode('breeds')">Theo giống</button>
+                  </div>
                 </div>
+                <div class="chart-wrap df-trend-wrap" id="duckTrendWrap">
+                  <canvas id="duckAreaChart" role="img" tabindex="0" aria-label="Biểu đồ biến động số lượng vịt"></canvas>
+                  <div class="df-trend-tooltip" id="duckTrendTooltip" role="status" hidden></div>
+                </div>
+                <div id="duckAreaLegend" class="df-trend-legend" aria-label="Số lượng hiện tại theo giống vịt"></div>
                 <div
                   class="smart-alert"
                   id="smartDucks"
                   aria-live="polite"
                 ></div>
-                <p class="df-note">
-                  Số liệu lịch sử chỉ có từ khi bắt đầu ghi nhận biến động;
-                  không tự tạo dữ liệu quá khứ.
-                </p>
+                <p class="df-note" id="duckTrendNote">Đang tải dữ liệu lịch sử.</p>
               </div>
             </div>
             <div class="card" style="margin-top: 16px">
@@ -1757,15 +2015,15 @@
                 <div class="eyebrow">QUẢN LÝ CHĂN NUÔI</div>
                 <h2>Quản lý đàn vịt 🦆</h2>
                 <p>
-                  Lưu hồ sơ từng lứa nuôi, số lượng, giống vịt và tiến độ phát
-                  triển.
+                  Tạo và cập nhật hồ sơ từng lứa, tổng số con, giống vịt và tiến độ phát triển.
+                  Phân bổ hoặc chuyển vịt giữa các chuồng tại Quản lý chuồng trại.
                 </p>
               </div>
               <div class="head-actions">
                 <button class="btn" onclick="exportData()">
                   ⇩ Xuất dữ liệu</button
                 ><button class="btn btn-primary" onclick="openModal('flock')">
-                  ＋ Thêm đàn vịt
+                  ＋ Thêm hồ sơ lứa nuôi
                 </button>
               </div>
             </div>
@@ -1773,7 +2031,7 @@
               <div class="card">
                 <div class="stat-label">Số lứa đang nuôi</div>
                 <div class="stat-value" id="flockCount">4</div>
-                <div class="stat-foot">Các lứa đã ghi nhận</div>
+                <div class="stat-foot">Đang nuôi và sắp xuất bán</div>
               </div>
               <div class="card">
                 <div class="stat-label">Tổng số con</div>
@@ -1782,8 +2040,8 @@
               </div>
               <div class="card">
                 <div class="stat-label">Tuổi trung bình</div>
-                <div class="stat-value">28 ngày</div>
-                <div class="stat-foot">Ước tính từ dữ liệu mẫu</div>
+                <div class="stat-value" id="dfAvgAge">—</div>
+                <div class="stat-foot">Theo lứa đang nuôi</div>
               </div>
               <div class="card">
                 <div class="stat-label">Sắp đến kỳ xuất bán</div>
@@ -1828,17 +2086,17 @@
           </section>
 
           <section id="page-barns" class="page hide">
-            <div class="page-head">
+            <div id="barnMaster"><div class="page-head">
               <div>
                 <div class="eyebrow">QUẢN LÝ KHU CHĂN NUÔI</div>
                 <h2>Quản lý chuồng trại 🏠</h2>
                 <p>
                   Mỗi chuồng chuyên một giống vịt, lưu trữ lịch sử các lứa nuôi.
                 </p>
-              </div>
-            </div>
+              </div><button class="btn btn-primary" onclick="showBarnForm()">＋ Thêm chuồng</button>
+            </div><div id="barnStats" class="barn-stats"></div>
 
-            <div class="card" style="margin-bottom: 18px">
+            <dialog id="barnFormDialog" class="card">
               <div class="card-head">
                 <div>
                   <h3>Thêm chuồng mới</h3>
@@ -1880,11 +2138,11 @@
               </div>
 
               <div class="modal-actions">
-                <button class="btn btn-primary" onclick="addBarn()">
-                  ＋ Thêm chuồng trại
-                </button>
+                <button class="btn btn-primary" id="barnSave" onclick="saveBarnForm()">
+                  Lưu chuồng
+                </button><button class="btn" onclick="document.getElementById('barnFormDialog').close()">Hủy</button>
               </div>
-            </div>
+            </dialog>
 
             <div class="card">
               <div class="card-head">
@@ -1896,7 +2154,7 @@
                   </p>
                 </div>
               </div>
-              <div
+              <div class="barn-filters"><input id="barnSearch" placeholder="Tìm tên, giống vịt, vị trí" aria-label="Tìm chuồng"><select id="barnStatus" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang nuôi</option><option value="empty">Chuồng trống</option></select></div><div
                 id="barnList"
                 class="grid"
                 style="
@@ -1905,7 +2163,7 @@
               ></div>
             </div>
 
-            <div class="card" id="barnDetail" style="margin-top: 18px">
+            </div><div id="barnDetail" class="card hide"><button class="btn barn-back" onclick="backBarn()">← Quay lại danh sách chuồng</button>
               <div id="barnDetailContent" class="empty">
                 Hãy chọn một chuồng để xem thông tin chi tiết.
               </div>
@@ -2004,7 +2262,7 @@
             >
               <button
                 class="df-tab active"
-                onclick="switchHealthTab('health-log', this)"
+                id="dfHealthLogTab" onclick="switchHealthTab('health-log', this)"
               >
                 Theo dõi sức khỏe
               </button>
@@ -2025,15 +2283,14 @@
               <div class="card df-form-card">
                 <h3>Ghi nhận sức khỏe và số con chết</h3>
                 <p>
-                  Chọn đàn và ngày; số vịt chết được ghi nhận sẽ tự động trừ
-                  khỏi tổng số vịt hiện tại của đàn.
+                  Chọn đàn và ngày ghi nhận. Chỉ nhập số con chết mới phát sinh; hệ thống sẽ kiểm tra số còn lại từ SQL sau khi lưu. Không sửa tổng đàn lần nữa nếu API đã trừ.
                 </p>
                 <form
                   onsubmit="saveDuckHealthEvent(event)"
-                  class="df-form-grid"
+                  class="df-form-grid" oninput="dfHealthPreview()"
                 >
                   <label
-                    >Đàn vịt<select id="dfEventFlock" required></select
+                    >Đàn vịt<select id="dfEventFlock" onchange="dfHealthPreview()" required></select
                   ></label>
                   <label
                     >Ngày ghi nhận<input id="dfEventDate" type="date" required
@@ -2062,11 +2319,12 @@
                       maxlength="500"
                       placeholder="Ví dụ: rét đậm, dịch bệnh..."
                   /></label>
+                  <div id="dfEventPreview" class="df-wide df-count-preview" aria-live="polite">Chọn đàn để xem số lượng dự kiến.</div>
                   <button type="submit" class="btn btn-primary">
                     Lưu tình trạng sức khỏe
                   </button>
                 </form>
-                <p id="dfEventStatus" class="df-note"></p>
+                <p id="dfEventStatus" class="df-note" role="status" aria-live="polite"></p>
               </div>
               <div class="card table-card" style="margin-top: 16px">
                 <h3>Lịch sử theo dõi</h3>
@@ -2218,6 +2476,13 @@
                 style="margin: 0 0 16px"
               ></div>
               <div class="card df-form-card">
+                <h3>Nhật ký môi trường theo khung giờ</h3>
+                <p>Theo dõi lúc 00:00, 07:00 và 13:00. Hiển thị số đo gần nhất trước hoặc tại mỗi mốc giờ.</p>
+                <div class="df-form-grid"><label>Ngày theo dõi<input type="date" id="iotDailyDate"></label><label>Chuồng / thiết bị<input id="iotDailyBarn" readonly></label></div>
+                <p id="iotDailyNote" role="status">Đang tải số đo…</p>
+                <div class="table-wrap"><table><thead><tr><th>Mốc giờ</th><th>Giờ đo thực tế</th><th>Nhiệt độ</th><th>Độ ẩm</th><th>Độ sạch</th><th>Thao tác</th></tr></thead><tbody id="iotDailyRows"></tbody></table></div>
+                <p>Nhiệt độ và độ ẩm được ghi nhận tự động. Vui lòng kiểm tra trước khi xác nhận độ sạch.</p>
+              </div><div class="card df-form-card">
                 <h3>Nhập số đo môi trường thủ công</h3>
                 <form
                   class="df-form-grid"
@@ -2226,7 +2491,7 @@
                   <label
                     >Chuồng trại<select id="dfEnvBarn" required></select></label
                   ><label
-                    >Ngày đo<input id="dfEnvDate" type="date" required /></label
+                    >Ngày đo<input id="dfEnvDate" type="date" required /></label><label>Giờ đo<input id="dfEnvTime" type="time" required /></label
                   ><label
                     >Nhiệt độ (°C)<input
                       id="dfEnvTemp"
@@ -2245,6 +2510,7 @@
                       required /></label
                   ><label
                     >Độ sạch<select id="dfEnvClean">
+                      <option value="">Chưa có dữ liệu</option>
                       <option>Sạch</option>
                       <option>Bẩn</option>
                     </select></label
@@ -2294,7 +2560,7 @@
                   <table>
                     <thead>
                       <tr>
-                        <th>Ngày</th>
+                        <th>Ngày</th><th>Giờ ghi nhận</th><th>Giờ đo thực tế / nguồn</th>
                         <th>Chuồng</th>
                         <th>Nhiệt độ</th>
                         <th>Độ ẩm</th>
@@ -2312,7 +2578,7 @@
                   <div class="stat-label">Tỷ lệ khỏe mạnh</div>
                   <div class="stat-value" id="dfHealthRate">—</div>
                   <div class="stat-foot">
-                    Theo lần ghi nhận mới nhất của từng đàn
+                    <span id="dfHealthCoverage">Chờ dữ liệu sức khỏe</span>
                   </div>
                 </div>
                 <div class="card">
@@ -2326,8 +2592,8 @@
                   <div class="stat-foot">Lịch chăm sóc đã ghi nhận</div>
                 </div>
                 <div class="card">
-                  <div class="stat-label">Đàn cần theo dõi</div>
-                  <div class="stat-value" id="dfSickTotal">0</div>
+                  <div class="stat-label">Số vịt đang bệnh</div>
+                  <div class="stat-value" id="dfSickTotal">—</div>
                   <div class="stat-foot">
                     Số con đang bị bệnh theo lần ghi nhận gần nhất
                   </div>
@@ -2472,7 +2738,9 @@
               <div class="chart-wrap"><canvas id="financeChart2"></canvas></div>
               <div class="legend">
                 <span>Doanh thu</span><span class="orange">Chi phí</span
-                ><span style="color: #3260a8">Lợi nhuận</span>
+                ><span class="profit-legend" style="color: #3260a8"
+                  >Lợi nhuận</span
+                >
               </div>
             </div>
             <div class="toolbar">
@@ -2523,6 +2791,9 @@
                 </p>
               </div>
               <div class="head-actions">
+                <button class="btn" type="button" onclick="document.getElementById('dfAlertSettings').scrollIntoView({block:'start',behavior:'smooth'})">
+                  Cảnh báo email
+                </button>
                 <button class="btn" type="button" onclick="printMinutes()">
                   In biên bản
                 </button>
@@ -2677,174 +2948,80 @@
                 Điền thông tin phía trên rồi nhấn “Lưu biên bản”.
               </div>
             </div>
-          </section>
 
-          <section id="page-minutes" class="page hide">
-            <div class="page-head">
-              <div>
-                <div class="eyebrow">LÀM VIỆC VỚI CHỦ TRANG TRẠI</div>
-                <h2>Biên bản & nhu cầu dịch vụ 📝</h2>
-                <p>
-                  Ghi nhận thông tin trang trại, dữ liệu cần thu thập và khả
-                  năng sử dụng dịch vụ.
-                </p>
-              </div>
-              <div class="head-actions">
-                <button class="btn" type="button" onclick="printMinutes()">
-                  In biên bản
-                </button>
-              </div>
-            </div>
-
-            <form id="minutesForm" onsubmit="saveMinutes(event)">
-              <div class="card">
-                <div class="card-head">
-                  <div>
-                    <h3>1. Thông tin trang trại</h3>
-                    <p>Thông tin cơ bản để chuẩn bị tư vấn và triển khai.</p>
-                  </div>
-                </div>
-                <div class="form-grid">
-                  <div class="field">
-                    <label for="minutesFarm">Tên trang trại</label>
-                    <input id="minutesFarm" name="farm" required />
-                  </div>
-                  <div class="field">
-                    <label for="minutesOwner"
-                      >Tên chủ trang trại/người đại diện</label
-                    >
-                    <input id="minutesOwner" name="owner" required />
-                  </div>
-                  <div class="field">
-                    <label for="minutesContact"
-                      >Số điện thoại/email liên hệ</label
-                    >
-                    <input id="minutesContact" name="contact" />
-                  </div>
-                  <div class="field">
-                    <label for="minutesScale">Quy mô đàn vịt (con)</label>
-                    <input
-                      id="minutesScale"
-                      name="scale"
-                      type="number"
-                      min="0"
-                    />
-                  </div>
-                  <div class="field full">
-                    <label for="minutesNeeds"
-                      >Vấn đề trang trại đang cần giải quyết</label
-                    >
-                    <textarea
-                      id="minutesNeeds"
-                      name="needs"
-                      rows="3"
-                      placeholder="Ví dụ: khó theo dõi tồn kho, thiếu báo cáo chi phí, khó quản lý lịch tiêm phòng..."
-                    ></textarea>
-                  </div>
-                  <div class="field full">
-                    <label for="minutesData"
-                      >Dữ liệu trang trại có thể cung cấp</label
-                    >
-                    <textarea
-                      id="minutesData"
-                      name="data"
-                      rows="3"
-                      placeholder="Ví dụ: số lượng đàn, hóa đơn thức ăn, chi phí thuốc thú y, doanh thu bán vịt..."
-                    ></textarea>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card" style="margin-top: 17px">
-                <div class="card-head">
-                  <div>
-                    <h3>2. Nhu cầu và khả năng sử dụng dịch vụ</h3>
-                    <p>
-                      Ghi nhận ý kiến của chủ trang trại, không mặc định là cam
-                      kết mua.
-                    </p>
-                  </div>
-                </div>
-                <div class="form-grid">
-                  <div class="field">
-                    <label for="minutesService">Dịch vụ quan tâm</label>
-                    <select id="minutesService" name="service">
-                      <option value="">Chưa xác định</option>
-                      <option>Quản lý trang trại bằng phần mềm</option>
-                      <option>Báo cáo thu chi và hiệu quả chăn nuôi</option>
-                      <option>Quản lý kho vật tư và nhắc lịch chăm sóc</option>
-                      <option>Đào tạo và hỗ trợ sử dụng</option>
-                      <option>Gói dịch vụ tổng hợp</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="minutesBudget">Ngân sách dự kiến</label>
-                    <select id="minutesBudget" name="budget">
-                      <option value="">Chưa trao đổi</option>
-                      <option>Chưa có ngân sách</option>
-                      <option>Dưới 500.000 ₫/tháng</option>
-                      <option>500.000–1.000.000 ₫/tháng</option>
-                      <option>Trên 1.000.000 ₫/tháng</option>
-                      <option>Cần báo giá trước</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="minutesPurchase">Mức độ sẵn sàng mua</label>
-                    <select id="minutesPurchase" name="purchase">
-                      <option>Chưa trao đổi</option>
-                      <option>Chưa có nhu cầu</option>
-                      <option>Muốn tìm hiểu thêm</option>
-                      <option>Cân nhắc sau khi nhận báo giá</option>
-                      <option>Đồng ý dùng thử</option>
-                      <option>Đồng ý mua dịch vụ</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="minutesDate">Ngày làm việc</label>
-                    <input id="minutesDate" name="date" type="date" required />
-                  </div>
-                  <div class="field full">
-                    <label for="minutesNotes"
-                      >Ý kiến, thỏa thuận và việc cần làm tiếp theo</label
-                    >
-                    <textarea
-                      id="minutesNotes"
-                      name="notes"
-                      rows="4"
-                      placeholder="Ghi rõ việc cần bổ sung, người phụ trách và thời hạn dự kiến..."
-                    ></textarea>
-                  </div>
-                </div>
-                <div class="modal-actions">
-                  <button class="btn" type="reset">
-                    Xóa nội dung đang nhập
-                  </button>
-                  <button class="btn btn-primary" type="submit">
-                    Lưu biên bản
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            <div class="card" id="minutesPrint" style="margin-top: 17px">
-              <div class="card-head">
+            <section class="card df-alert-settings" id="dfAlertSettings" aria-labelledby="dfAlertHeading">
+              <div class="card-head df-alert-header">
                 <div>
-                  <h3>3. Biên bản đã lưu</h3>
-                  <p id="minutesSavedAt">Chưa có biên bản được lưu.</p>
+                  <h3 id="dfAlertHeading">Nhận cảnh báo qua email</h3>
+                  <p>Chuẩn bị thông tin người nhận và loại bất thường cần theo dõi.</p>
                 </div>
-                <button
-                  class="btn"
-                  type="button"
-                  onclick="deleteSavedMinutes()"
-                >
-                  🗑 Xóa biên bản đã lưu
-                </button>
+                <span class="pill pill-orange">Chưa bật gửi email</span>
               </div>
-              <div id="minutesPreview" class="notice">
-                Điền thông tin phía trên rồi nhấn “Lưu biên bản”.
+              <div class="df-alert-note">
+                <strong>Thông tin chuẩn bị triển khai</strong>
+                <p>Cấu hình hiện chỉ lưu bản nháp trên trình duyệt này; chưa đăng ký trên máy chủ và chưa gửi email. Khi dịch vụ sẵn sàng, người nhận cần xác minh email và đồng ý nhận cảnh báo.</p>
               </div>
-            </div>
+              <form id="dfAlertForm" autocomplete="off">
+                <fieldset id="dfAlertFields" disabled>
+                  <div class="form-grid df-alert-grid">
+                    <div class="field">
+                      <label for="dfAlertName">Tên người nhận *</label>
+                      <input id="dfAlertName" name="recipientName" required maxlength="100" placeholder="Họ và tên" autocomplete="name" />
+                    </div>
+                    <div class="field">
+                      <label for="dfAlertEmail">Email nhận cảnh báo *</label>
+                      <input id="dfAlertEmail" name="email" type="email" required maxlength="254" placeholder="ten@vidu.com" autocomplete="email" />
+                    </div>
+                    <div class="field">
+                      <label for="dfAlertFarm">Trang trại</label>
+                      <input id="dfAlertFarm" name="farm" maxlength="150" placeholder="Tên trang trại cần theo dõi" />
+                    </div>
+                    <div class="field">
+                      <label for="dfAlertRole">Vai trò</label>
+                      <select id="dfAlertRole" name="role">
+                        <option value="">Chọn vai trò</option>
+                        <option value="owner">Chủ trang trại</option>
+                        <option value="manager">Quản lý trang trại</option>
+                        <option value="technician">Nhân viên kỹ thuật</option>
+                        <option value="other">Khác</option>
+                      </select>
+                    </div>
+                    <fieldset class="df-alert-topics full">
+                      <legend>Loại cảnh báo quan tâm *</legend>
+                      <div class="df-alert-options">
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="health" /><span>Sức khỏe &amp; hao hụt đàn</span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="environment" /><span>Nhiệt độ, độ ẩm &amp; IoT</span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="capacity" /><span>Sức chứa &amp; phân bổ chuồng</span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="inventory" /><span>Tồn kho thức ăn &amp; vật tư</span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="finance" /><span>Thu chi bất thường</span></label>
+                      </div>
+                    </fieldset>
+                    <div class="field full">
+                      <label for="dfAlertFrequency">Tần suất mong muốn</label>
+                      <select id="dfAlertFrequency" name="frequency">
+                        <option value="incident">Khi phát hiện bất thường</option>
+                        <option value="daily">Tổng hợp mỗi ngày</option>
+                      </select>
+                    </div>
+                    <label class="df-alert-consent full">
+                      <input type="checkbox" name="localConsent" id="dfAlertConsent" required />
+                      <span>Tôi đồng ý lưu thông tin trên trình duyệt này để chuẩn bị cấu hình cảnh báo. Không nên nhập email cá nhân trên thiết bị dùng chung.</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div class="df-alert-feedback" id="dfAlertFeedback" role="status" aria-live="polite"></div>
+                <div class="df-alert-footer">
+                  <small id="dfAlertSavedState" aria-live="polite">Đăng nhập Demo để quản lý bản nháp.</small>
+                  <div class="head-actions">
+                    <button type="button" class="btn" id="dfAlertDelete" disabled>Xóa bản nháp</button>
+                    <button type="submit" class="btn btn-primary" id="dfAlertSave" disabled>Lưu bản nháp</button>
+                  </div>
+                </div>
+              </form>
+            </section>
           </section>
+
+          
           <div class="footer-note">
             DUCKFARM SMART · Công nghệ đồng hành cùng người chăn nuôi
           </div>
@@ -3024,7 +3201,7 @@
         });
       });
 
-      const API_URL = "https://duckfarm-smart-test.onrender.com/api";
+      const API_URL = "https://160.30.158.60/api";
 
       async function kiemTraKetNoiBackend() {
         try {
@@ -3068,6 +3245,82 @@
               "'": "&#39;",
             })[c],
         );
+/* Shared validation: SQL SoLuong is the total living flock, not the barn allocation. */
+const dfKey=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').trim().toLowerCase().replace(/\s+/g,' ');
+function dfStatus(v){const s=dfKey(v);if(['dang nuoi','dang hoat dong'].includes(s))return 'Đang nuôi';if(['sap xuat ban','sap ban'].includes(s))return 'Sắp xuất bán';if(/^(da hoan thanh|hoan thanh|da xuat ban|da ban|da xuat|xuat ban xong|ket thuc|da ket thuc|ngung nuoi)$/.test(s))return 'Đã hoàn thành';return String(v??'').trim()||'Chưa rõ trạng thái';}
+const dfActive=f=>dfStatus(f.status)!=='Đã hoàn thành';
+const dfKnownActive=f=>['Đang nuôi','Sắp xuất bán'].includes(dfStatus(f.status));
+const dfId=v=>v===null||v===undefined||v===''?null:Number(v);
+const dfCount=v=>v!==null&&v!==undefined&&v!==''&&!(typeof v==='string'&&!v.trim())&&['string','number'].includes(typeof v)&&Number.isSafeInteger(Number(v))&&Number(v)>=0&&Number(v)<=2147483647;
+const dfPositiveId=v=>dfCount(v)&&Number(v)>0;
+const dfAssigned=f=>f.allocations.reduce((n,a)=>n+a.count,0);
+const dfAt=(f,id)=>f.allocations.find(a=>a.barnId===Number(id))?.count||0;
+const dfFree=f=>dfActive(f)?f.count-dfAssigned(f):0;
+function dfBarnRows(flocks,id){return flocks.filter(f=>dfAt(f,id)>0||(!dfActive(f)&&f.allocations.length===0&&f.barnId===Number(id))).map(f=>({...f,totalCount:f.count,count:dfAt(f,id)||(!dfActive(f)?f.count:0),unassigned:dfFree(f)}));}
+function dfBarnTotal(flocks,id){return flocks.filter(dfActive).reduce((n,f)=>n+dfAt(f,id),0);}
+function dfMapFlocks(rows,allocations=null){
+ const ids=new Set(),by=new Map(),pairs=new Set();
+ if(!Array.isArray(rows)||allocations!==null&&!Array.isArray(allocations))throw Error('Dữ liệu phân bổ không hợp lệ.');
+ for(const d of rows){const id=Number(d.MaDan),barnId=dfId(d.MaChuong);if(!dfPositiveId(id)||ids.has(id)||!dfCount(d.SoLuong)||(barnId!==null&&!dfPositiveId(barnId)))throw Error('Mã lứa hoặc số lượng từ SQL không hợp lệ.');ids.add(id);by.set(id,{id,name:d.TenDan||'',breed:d.GiongVit||'',count:Number(d.SoLuong),date:String(d.NgayNhap||'').slice(0,10),age:Number(d.Tuoi)||0,status:dfStatus(d.TrangThai),rawStatus:d.TrangThai||'',note:d.GhiChu||'',barnId,allocations:[]});}
+ if(allocations===null){for(const f of by.values())if(f.barnId!==null&&f.count>0)f.allocations.push({barnId:f.barnId,count:f.count});}
+ else for(const a of allocations){const id=Number(a.MaDan),bid=Number(a.MaChuong),key=id+':'+bid;if(!by.has(id)||!dfPositiveId(bid)||!dfCount(a.SoLuong)||Number(a.SoLuong)===0||pairs.has(key))throw Error('SQL có phân bổ sai hoặc trùng.');pairs.add(key);by.get(id).allocations.push({barnId:bid,count:Number(a.SoLuong)});}
+ for(const f of by.values()){f.allocations.sort((a,b)=>a.barnId-b.barnId);if(dfActive(f)&&dfAssigned(f)>f.count)throw Error('Lứa '+f.name+' đã phân bổ vượt tổng đàn. Cần đối chiếu SQL.');}
+ return [...by.values()];
+}
+function dfMapBarns(rows,flocks){
+ const ids=new Set(),barns=rows.map(d=>{const id=Number(d.MaChuong);if(!dfPositiveId(id)||ids.has(id))throw Error('Mã chuồng không hợp lệ hoặc trùng.');ids.add(id);
+ const note=String(d.GhiChu||''),match=note.match(/gi[oố]ng\s+chuy[eê]n\s+nu[oô]i\s*:\s*([^\r\n]+)/i),linked=dfBarnRows(flocks,id),breeds=[...new Map(linked.filter(f=>f.breed.trim()).map(f=>[dfKey(f.breed),f.breed])).values()];
+ const breed=String(d.GiongVit||d.GiongChuyenNuoi||match?.[1]||(breeds.length===1?breeds[0]:'')).trim();
+ return {id,name:d.TenChuong||'',code:d.MaSoChuong||'',capacity:dfCount(d.SucChua)?Number(d.SucChua):0,area:Number(d.DienTich)||0,location:d.ViTri||'',status:d.TrangThai||'',note,breed:breed||'Chưa xác định giống',breedKnown:!!breed};});
+ for(const f of flocks)for(const a of f.allocations)if(!ids.has(a.barnId))throw Error('Có phân bổ trỏ đến chuồng không tồn tại.');
+ return barns;
+}
+function dfBarnUsable(b){return !!b&&!/ngung|bao tri|dong cua|khong hoat dong|nghi hoat dong/.test(dfKey(b.status));}
+function dfFitsBreed(f,b,flocks){const k=dfKey(f.breed);return !!k&&!!b&&(!b.breedKnown||dfKey(b.breed)===k)&&!flocks.some(x=>x.id!==f.id&&dfAt(x,b.id)>0&&dfActive(x)&&dfKey(x.breed)!==k);}
+function dfPlan(before,barns,targetId,changes){
+ const barn=barns.find(b=>b.id===Number(targetId));if(!barn||!dfCount(barn.capacity)||barn.capacity<=0)throw Error('Chuồng chưa có sức chứa hợp lệ.');
+ const result=before.map(f=>({...f,allocations:f.allocations.map(a=>({...a}))})),seen=new Set();let increase=false;
+ if(!Array.isArray(changes)||changes.length>500)throw Error('Danh sách điều chỉnh không hợp lệ.');
+ for(const c of changes){
+  if(!dfPositiveId(c.id)||seen.has(Number(c.id))||!dfCount(c.count))throw Error('Số lượng phải là số nguyên không âm; không chọn trùng lứa.');
+  const id=Number(c.id),count=Number(c.count);seen.add(id);
+  const f=result.find(x=>x.id===id);if(!f||!dfKnownActive(f))throw Error('Lứa đã kết thúc, không tồn tại hoặc chưa rõ trạng thái.');
+  const old=dfAt(f,barn.id),other=dfAssigned(f)-old;
+  if(count>f.count-other)throw Error(f.name+': chỉ có thể phân bổ tối đa '+(f.count-other)+' con vào chuồng này (đã phân bổ '+other+' con ở chuồng khác).');
+  if(count>old){increase=true;if(!dfBarnUsable(barn))throw Error('Chuồng đang ngừng hoạt động hoặc bảo trì.');}
+  f.allocations=f.allocations.filter(a=>a.barnId!==barn.id);
+  if(count>0)f.allocations.push({barnId:barn.id,count});f.allocations.sort((a,b)=>a.barnId-b.barnId);
+ }
+ const total=dfBarnTotal(result,barn.id);if(total>barn.capacity)throw Error(barn.name+': '+total+' / '+barn.capacity+' con — vượt sức chứa.');
+ if(increase&&result.some(f=>dfActive(f)&&dfAt(f,barn.id)>0&&!dfFitsBreed(f,barn,result)))throw Error('Có lứa khác giống chuyên nuôi hoặc khác giống trong chuồng.');
+ return result;
+}
+function dfPayload(f){return {TenDan:f.name,GiongVit:f.breed,SoLuong:f.count,NgayNhap:f.date,Tuoi:f.age,TrangThai:f.rawStatus&&dfStatus(f.rawStatus)===f.status?f.rawStatus:f.status,GhiChu:f.note||'',MaChuong:null};}
+
+let dfAllocationMode='loading',dfAllocationRevision=null,dfEverLive=false;
+async function dfFresh(){
+ try{
+  const res=await fetch(API_BASE+'/phanboluanuoi',{cache:'no-store',signal:AbortSignal.timeout(18000)});
+  if(res.status===404||res.status===405){
+   if(dfEverLive)throw Error('API phân bổ từng hoạt động nhưng hiện không khả dụng. Không dùng dữ liệu cũ để thay thế.');
+   const [fr,br]=await Promise.all([goiAPI('/danvit'),goiAPI('/chuongtrai')]);
+   const flocks=dfMapFlocks(fr),barns=dfMapBarns(br,flocks);
+   failedReads.delete('/phanboluanuoi');return {mode:'legacy',revision:null,flocks,barns};
+  }
+  if(!res.ok)throw Error('API phân bổ: HTTP '+res.status);
+  const s=await res.json();
+  if(s?.schema!==1||typeof s.revision!=='string'||!Array.isArray(s.flocks)||!Array.isArray(s.barns)||!Array.isArray(s.allocations))throw Error('API phân bổ trả cấu trúc chưa hợp lệ.');
+  const flocks=dfMapFlocks(s.flocks,s.allocations),barns=dfMapBarns(s.barns,flocks);
+  dfEverLive=true;failedReads.delete('/phanboluanuoi');failedReads.delete('/danvit');failedReads.delete('/chuongtrai');
+  return {mode:'live',revision:s.revision,flocks,barns};
+ }catch(e){failedReads.add('/phanboluanuoi');throw e;}
+}
+function dfApply(snapshot,{render=true}={}){
+ db.flocks=snapshot.flocks;db.barns=snapshot.barns;dfAllocationMode=snapshot.mode;dfAllocationRevision=snapshot.revision;smartLoaded.flocks=true;
+ if(render){renderAll();if(v2Data)v2Render();}
+}
+function dfLocations(f){return f.allocations.length?f.allocations.map(a=>(db.barns.find(b=>b.id===a.barnId)?.name||'Chuồng #'+a.barnId)+' · '+num(a.count)+' con').join(' • '):(!dfActive(f)&&f.barnId!==null?dfBarnName(f.barnId):'Chưa phân bổ');}
+
       const initial = {
         barns: [
           {
@@ -3321,7 +3574,7 @@
             }));
           }
           data.flocks.forEach((f) => {
-            if (!f.barnId) {
+            if (!Object.prototype.hasOwnProperty.call(f,"barnId")) {
               const barn = data.barns.find((b) => b.breed === f.breed);
               if (barn) f.barnId = barn.id;
             }
@@ -3399,23 +3652,7 @@
       function renderDashboard() {
         let ducks = db.flocks.reduce((a, f) => a + Number(f.count || 0), 0);
         $("statDucks").textContent = num(ducks);
-        if (typeof dfEvents !== "undefined" && dfEvents.length) {
-          const latest = new Map();
-          dfEvents.forEach((e) => {
-            const prev = latest.get(e.MaDan);
-            if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
-              latest.set(e.MaDan, e);
-          });
-          const sick = [...latest.values()].reduce(
-            (n, e) => n + Number(e.SoConBenh || 0),
-            0,
-          );
-          $("statHealth").textContent = ducks
-            ? ((Math.max(0, ducks - sick) / ducks) * 100)
-                .toFixed(1)
-                .replace(".", ",") + "%"
-            : "—";
-        } else $("statHealth").textContent = "—";
+        updateHealthSummary();
         $("flockDucks").textContent = num(ducks);
         $("flockCount").textContent = db.flocks.length;
 
@@ -3454,6 +3691,7 @@
         $("finProfit").textContent = money(allIncome - allExpense);
         $("dashboardFlocks").innerHTML =
           db.flocks
+            .filter(dfActive)
             .slice(0, 4)
             .map(
               (f) =>
@@ -3483,32 +3721,8 @@
       }
 
       async function taiDanVitTuSQL() {
-        try {
-          const danhSach = await goiAPI("/danvit");
-
-          db.flocks = danhSach.map((dan) => ({
-            id: dan.MaDan,
-            name: dan.TenDan || "",
-            breed: dan.GiongVit || "",
-            count: Number(dan.SoLuong) || 0,
-            date: dan.NgayNhap ? dan.NgayNhap.slice(0, 10) : "",
-            age: Number(dan.Tuoi) || 0,
-            status: dan.TrangThai || "",
-            note: dan.GhiChu || "",
-            barnId: dan.MaChuong,
-          }));
-
-          smartLoaded.flocks = true;
-          renderDashboard();
-          renderFlocks();
-          renderBarns();
-          dfRenderRecords();
-
-          console.log("Da hien thi dan vit tu SQL Server:", db.flocks);
-        } catch (error) {
-          smartLoaded.flocks = false;
-          console.error("Loi tai dan vit:", error);
-        }
+        try { dfApply(await dfFresh()); }
+        catch(e){smartLoaded.flocks=false;failedReads.add('/phanboluanuoi');console.error('Không tải được đàn và phân bổ:',e);renderDashboard();drawDuckAreaChart();}
       }
 
       function renderFlocks() {
@@ -3523,7 +3737,7 @@
           arr
             .map(
               (f) =>
-                `<tr><td><div class="duck-name"><div class="duck-icon">🦆</div><div><b>${safe(f.name)}</b><small>${safe(f.note || "Mã lứa #" + f.id)}</small></div></div></td><td>${safe(f.breed)}</td><td><b>${num(f.count)}</b> con</td><td>${num(dfDeadForFlock(f.id))} con</td><td>${formatDate(f.date)}</td><td>${Number(f.age) || 0} ngày</td><td>${badge(f.status)}</td><td><div class="actions-cell"><button class="icon-btn" onclick="viewFlock(${f.id})" title="Chi tiết">↗</button><button class="icon-btn" onclick="editItem('flock',${f.id})" title="Sửa">✎</button><button class="icon-btn" onclick="deleteItem('flock',${f.id})" title="Xóa">⌫</button></div></td></tr>`,
+                `<tr><td><div class="duck-name"><div class="duck-icon">🦆</div><div><b>${safe(f.name)}</b><small>${safe(f.note || "Mã lứa #" + f.id)}</small></div></div></td><td>${safe(f.breed)}</td><td><b>${num(f.count)}</b> con</td><td>${num(dfDeadForFlock(f.id))} con</td><td>${formatDate(f.date)}</td><td>${Number(f.age) || 0} ngày</td><td>${badge(f.status)}</td><td><div class="actions-cell"><button class="icon-btn" onclick="viewFlock(${f.id})" title="Chi tiết">↗</button><button class="icon-btn" onclick="editItem('flock',${f.id})" title="Sửa hồ sơ lứa nuôi" aria-label="Sửa hồ sơ lứa nuôi">✎</button><button class="icon-btn" onclick="deleteItem('flock',${f.id})" title="Xóa hồ sơ lứa nuôi" aria-label="Xóa hồ sơ lứa nuôi">⌫</button></div></td></tr>`,
             )
             .join("") ||
           '<tr><td colspan="8" class="empty">Không tìm thấy dữ liệu phù hợp.</td></tr>';
@@ -3537,9 +3751,9 @@
         const barn = db.barns.find((b) => Number(b.id) === Number(id));
         if (!barn) return;
 
-        const flocks = db.flocks.filter((f) => Number(f.barnId) === Number(id));
-        const active = flocks.filter((f) => f.status === "Đang nuôi");
-        const history = flocks.filter((f) => f.status === "Đã hoàn thành");
+        const flocks = dfBarnRows(db.flocks,Number(id));
+        const active = flocks.filter(dfActive);
+        const history = flocks.filter(f => !dfActive(f));
 
         $("barnDetailContent").innerHTML = `
     <div class="card-head">
@@ -3550,11 +3764,11 @@
       </div>
       <button class="btn btn-primary"
         onclick="openBarnFlock(${barn.id})">
-        ＋ Thêm lứa nuôi
+        Điều chỉnh lứa nuôi
       </button>
     </div>
 
-    <h3>Lứa đang nuôi (${active.length})</h3>
+    <div class="sensorMini" data-bid="${Number(barn.id)}"></div><h3>Lứa đang nuôi (${active.length})</h3>
     ${
       active.length
         ? active
@@ -3562,7 +3776,7 @@
               (f) => `
       <div class="notice">
         <strong>${safe(f.name)}</strong><br>
-        ${num(f.count)} con · ${num(f.age)} ngày tuổi
+        ${num(f.count)} con tại chuồng / ${num(f.totalCount)} con cả lứa · ${num(f.age)} ngày tuổi
       </div>
     `,
             )
@@ -3605,19 +3819,10 @@
     }
   `;
 
-        $("barnDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+        
       }
 
-      function openBarnFlock(id) {
-        const barn = db.barns.find((b) => Number(b.id) === Number(id));
-        if (!barn) return;
 
-        openModal("flock");
-        const form = $("dataForm");
-        form.elements.namedItem("barnId").value = String(barn.id);
-        form.elements.namedItem("breed").value = barn.breed;
-        form.elements.namedItem("breed").disabled = true;
-      }
       function renderFeed() {
         let q = ($("feedSearch")?.value || "").toLowerCase();
         let arr = db.feed.filter((f) =>
@@ -3686,7 +3891,7 @@
           (!lastSQL || failedReads.size || loadingSQL || !navigator.onLine)
         )
           throw new Error(
-            "Dữ liệu chưa đồng bộ. Vui lòng tải lại trước khi lưu, sửa hoặc xóa.",
+            "Dữ liệu chưa đồng bộ. Vui lòng chờ đồng bộ trước khi lưu, sửa hoặc xóa.",
           );
         if (isWrite && !yeuCauDangNhap())
           throw new Error("Vui lòng đăng nhập Demo trước khi thay đổi dữ liệu");
@@ -3838,32 +4043,9 @@
       }
 
       async function taiChuongTraiTuSQL() {
-        try {
-          const danhSach = await goiAPI("/chuongtrai");
-
-          db.barns = danhSach.map((chuong) => ({
-            id: chuong.MaChuong,
-            name: chuong.TenChuong || "",
-            code: chuong.MaSoChuong || "",
-            capacity: Number(chuong.SucChua) || 0,
-            area: Number(chuong.DienTich) || 0,
-            location: chuong.ViTri || "",
-            status: chuong.TrangThai || "",
-            note: chuong.GhiChu || "",
-            breed:
-              db.flocks.find(
-                (f) => Number(f.barnId) === Number(chuong.MaChuong),
-              )?.breed ||
-              (chuong.GhiChu || "").replace(/^Giống chuyên nuôi:\s*/, "") ||
-              "Chưa có đàn",
-          }));
-
-          renderBarns();
-
-          console.log("Da tai chuong trai tu SQL Server:", db.barns);
-        } catch (error) {
-          console.error("Loi tai chuong trai:", error);
-        }
+        if(loadingSQL&&smartLoaded.flocks&&!failedReads.has('/phanboluanuoi'))return;
+        try { dfApply(await dfFresh()); }
+        catch(e){smartLoaded.flocks=false;failedReads.add('/phanboluanuoi');console.error('Không tải được chuồng và phân bổ:',e);}
       }
 
       function renderBarns() {
@@ -3873,10 +4055,8 @@
         list.innerHTML =
           db.barns
             .map((b) => {
-              const flocks = db.flocks.filter(
-                (f) => Number(f.barnId) === Number(b.id),
-              );
-              const active = flocks.filter((f) => f.status === "Đang nuôi");
+              const flocks = dfBarnRows(db.flocks,Number(b.id));
+              const active = flocks.filter(dfActive);
               const completed = flocks.filter(
                 (f) => f.status === "Đã hoàn thành",
               );
@@ -3897,7 +4077,7 @@
         <p><strong>Giống vịt:</strong> ${safe(b.breed)}</p>
         <p><strong>Đang nuôi:</strong> ${num(total)} con</p>
         <p><strong>Lứa đã hoàn thành:</strong> ${completed.length}</p>
-        <p><strong>Sức chứa:</strong> ${num(b.capacity)} con</p>
+        <div class="sensorMini" data-bid="${Number(b.id)}"></div><p><strong>Sức chứa:</strong> ${num(b.capacity)} con</p>
         <button class="btn btn-primary" style="width:100%"
           onclick="openBarn(${b.id})">
           Xem chuồng →
@@ -3914,9 +4094,9 @@
         const barn = db.barns.find((b) => Number(b.id) === Number(id));
         if (!barn) return;
 
-        const flocks = db.flocks.filter((f) => Number(f.barnId) === Number(id));
-        const active = flocks.filter((f) => f.status === "Đang nuôi");
-        const history = flocks.filter((f) => f.status === "Đã hoàn thành");
+        const flocks = dfBarnRows(db.flocks,Number(id));
+        const active = flocks.filter(dfActive);
+        const history = flocks.filter(f => !dfActive(f));
 
         $("barnDetailContent").innerHTML = `
     <div class="card-head">
@@ -3929,11 +4109,11 @@
         <button class="btn btn-danger" type="button"
           onclick="xoaChuongTrai(${barn.id})">🗑 Xóa chuồng</button>
         <button class="btn btn-primary" type="button"
-          onclick="openBarnFlock(${barn.id})">＋ Thêm lứa nuôi</button>
+          onclick="openBarnFlock(${barn.id})">Điều chỉnh lứa nuôi</button>
       </div>
     </div>
 
-    <h3>Lứa đang nuôi (${active.length})</h3>
+    <div class="sensorMini" data-bid="${Number(barn.id)}"></div><h3>Lứa đang nuôi (${active.length})</h3>
     ${
       active.length
         ? active
@@ -3941,7 +4121,7 @@
               (f) => `
       <div class="notice">
         <strong>${safe(f.name)}</strong><br>
-        ${num(f.count)} con · ${num(f.age)} ngày tuổi
+        ${num(f.count)} con tại chuồng / ${num(f.totalCount)} con cả lứa · ${num(f.age)} ngày tuổi
       </div>
     `,
             )
@@ -3984,7 +4164,7 @@
     }
   `;
 
-        $("barnDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+        
       }
 
       async function xoaChuongTrai(id) {
@@ -3993,7 +4173,7 @@
         if (!yeuCauDangNhap()) return;
 
         // Khong xoa chuong da co lua nuoi, ke ca lua da hoan thanh.
-        const linked = db.flocks.filter((f) => Number(f.barnId) === Number(id));
+        const linked = dfBarnRows(db.flocks,Number(id));
         if (linked.length) {
           toast(
             "Không thể xóa: chuồng đã có " +
@@ -4025,15 +4205,10 @@
         }
       }
 
+      // A barn manages allocations of existing profiles, never profile creation.
       function openBarnFlock(id) {
-        const barn = db.barns.find((b) => Number(b.id) === Number(id));
-        if (!barn) return;
-
-        openModal("flock");
-        const form = $("dataForm");
-        form.elements.namedItem("barnId").value = String(barn.id);
-        form.elements.namedItem("breed").value = barn.breed;
-        form.elements.namedItem("breed").disabled = true;
+        if (typeof window.openBarnAdjust === "function") return window.openBarnAdjust(id);
+        toast("Chức năng phân bổ chưa sẵn sàng. Vui lòng tải lại trang.");
       }
 
       function renderHealth() {
@@ -4090,6 +4265,8 @@
         dfRenderRecords();
         if (currentPage === "dashboard" || currentPage === "finance") {
           drawFinanceChart();
+          drawDuckAreaChart();
+          drawExpensePieChart();
         }
         if (selectedBarnId !== null && currentPage === "barns") {
           openBarn(selectedBarnId);
@@ -4282,11 +4459,10 @@
 
       const schema = {
         flock: {
-          title: "đàn vịt",
-          subtitle: "Tạo hồ sơ theo dõi một lứa nuôi.",
+          title: "hồ sơ lứa nuôi",
+          subtitle: "Thông tin của cả lứa. Phân bổ vịt tại Quản lý chuồng trại.",
           fields: [
             ["name", "Tên lứa nuôi", "text", true],
-            ["barnId", "Chuồng trại", "select", true, []],
             [
               "breed",
               "Giống vịt",
@@ -4468,79 +4644,7 @@
           health: "health",
           transaction: "transactions",
         }[modalType];
-        if (modalType === "flock") {
-          const barn = db.barns.find(
-            (b) => Number(b.id) === Number(obj.barnId),
-          );
-          if (!barn) {
-            toast("Vui lòng chọn chuồng trại.");
-            return;
-          }
-          obj.breed = barn.breed;
-          const otherActive = db.flocks.some(
-            (f) =>
-              Number(f.barnId) === Number(obj.barnId) &&
-              f.status === "Đang nuôi" &&
-              f.id !== editing,
-          );
-          if (obj.status === "Đang nuôi" && otherActive) {
-            toast("Chuồng này đã có một lứa đang nuôi.");
-            return;
-          }
-        }
-
-        if (modalType === "flock" && editing === null) {
-          const duLieu = {
-            TenDan: obj.name,
-            GiongVit: obj.breed,
-            SoLuong: obj.count,
-            NgayNhap: obj.date,
-            Tuoi: obj.age,
-            TrangThai: obj.status,
-            GhiChu: obj.note || "",
-            MaChuong: Number(obj.barnId),
-          };
-
-          try {
-            await goiAPI("/danvit", "POST", duLieu);
-
-            closeModal();
-            await taiDanVitTuSQL();
-            toast("Da them dan vit vao SQL Server!");
-          } catch (error) {
-            console.error("Loi POST dan vit:", error);
-            toast("Them dan vit that bai. Kiem tra backend!");
-          }
-
-          return;
-        }
-
-        // CAP NHAT DAN VIT VAO SQL SERVER
-        if (modalType === "flock" && editing !== null) {
-          const duLieu = {
-            TenDan: obj.name,
-            GiongVit: obj.breed,
-            SoLuong: Number(obj.count),
-            NgayNhap: obj.date,
-            Tuoi: Number(obj.age),
-            TrangThai: obj.status,
-            GhiChu: obj.note || "",
-            MaChuong: Number(obj.barnId),
-          };
-
-          try {
-            await goiAPI("/danvit/" + editing, "PUT", duLieu);
-
-            closeModal();
-            await taiDanVitTuSQL();
-            toast("Da cap nhat dan vit vao SQL Server!");
-          } catch (error) {
-            console.error("Loi PUT dan vit:", error);
-            toast("Cap nhat dan vit that bai!");
-          }
-
-          return;
-        }
+        if (modalType === "flock") { toast("Vui lòng mở lại biểu mẫu đàn vịt."); return; }
 
         if (sqlConfig[modalType]) {
           // Luu loai bieu mau truoc khi dong modal: closeModal() se xoa modalType.
@@ -4730,7 +4834,7 @@
         drawChart($("financeChart2"));
       }
       function drawChart(canvas) {
-        if (!canvas || canvas.offsetParent === null) return;
+        if (!canvas || canvas.offsetParent === null || !smartLoaded.finance) return;
         let rect = canvas.getBoundingClientRect(),
           dpr = window.devicePixelRatio || 1,
           w = rect.width,
@@ -4833,6 +4937,15 @@
         dfVaccines = [],
         dfEnvironments = [];
       const dfColors = ["#176b4f", "#369a74", "#85c7a0", "#c8e6a8", "#9ab8d2"];
+      function dfOpenStatPage(page){
+        navigate(page);
+        if(page==='health')switchHealthTab('health-log',$('dfHealthLogTab'));
+        window.scrollTo({top:0,behavior:'auto'});
+        $('page-'+page)?.querySelector('.page-head')?.scrollIntoView({block:'start',behavior:'auto'});
+      }
+      function dfStatKey(event,page){
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();dfOpenStatPage(page);}
+      }
       function switchHealthTab(id, button) {
         document
           .querySelectorAll(".df-tab-panel")
@@ -4871,7 +4984,8 @@
         if ([...el.options].some((o) => o.value === v)) el.value = v;
       }
       function dfRefreshForms() {
-        dfSelect("dfEventFlock", db.flocks, "Chọn đàn");
+        dfSelect("dfEventFlock", db.flocks.filter(f=>dfKnownActive(f)&&f.count>0), "Chọn đàn");
+        dfHealthPreview();
         dfSelect("dfVaccineFlock", db.flocks, "Chọn đàn");
         dfSelect("dfEnvBarn", db.barns, "Chọn chuồng");
       }
@@ -4895,24 +5009,7 @@
             k === "Env" ? db.barns : db.flocks,
             "Tất cả",
           );
-        const latest = new Map();
-        dfEvents.forEach((e) => {
-          const prev = latest.get(e.MaDan);
-          if (!prev || dfDate(e.NgayGhiNhan) >= dfDate(prev.NgayGhiNhan))
-            latest.set(e.MaDan, e);
-        });
-        const sick = [...latest.values()].reduce(
-          (n, e) => n + Number(e.SoConBenh || 0),
-          0,
-        );
-        const alive = db.flocks.reduce((n, f) => n + Number(f.count || 0), 0);
-        if ($("dfSickTotal")) $("dfSickTotal").textContent = num(sick);
-        if ($("dfHealthRate"))
-          $("dfHealthRate").textContent = alive
-            ? ((Math.max(0, alive - sick) / alive) * 100)
-                .toFixed(1)
-                .replace(".", ",") + "%"
-            : "—";
+        updateHealthSummary();
         $("dfHealthHistory").innerHTML =
           dfEvents
             .filter((e) => historyMatch("Health", e, "NgayGhiNhan", "MaDan"))
@@ -4937,16 +5034,15 @@
             )
             .join("") ||
           '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
-        $("dfEnvHistory").innerHTML =
-          dfEnvironments
-            .filter((e) => historyMatch("Env", e, "NgayDo", "MaChuong"))
-            .sort((a, b) => dfDate(b.NgayDo).localeCompare(dfDate(a.NgayDo)))
-            .map(
-              (e) =>
-                `<tr><td>${safe(dfDate(e.NgayDo))}</td><td>${safe(dfBarnName(e.MaChuong))}</td><td>${Number(e.NhietDo)}°C</td><td>${Number(e.DoAm)}%</td><td>${safe(e.DoSach)}</td></tr>`,
-            )
-            .join("") ||
-          '<tr><td colspan="5">Không có bản ghi phù hợp hoặc chưa tải được dữ liệu</td></tr>';
+        const autoRows = window.duckSlotRows ? window.duckSlotRows() : [];
+        const manualRows = dfEnvironments.map(e => ({...e, slot:(String(e.GhiChu||"").match(/\[IoTSlot \d{4}-\d{2}-\d{2} (\d{2}:\d{2}) /)||String(e.GhiChu||"").match(/^\[GioDo (\d{2}:\d{2})\]/)||[])[1]||"—", source:String(e.GhiChu||"").includes("[IoTSlot ")?"IoT · đã xác nhận":"Thủ công"}));
+        const merged = autoRows.map(e => {
+          const saved = manualRows.find(m => Number(m.MaChuong)===Number(e.MaChuong) && String(m.GhiChu||"").includes(e.tag));
+          return {...e, NhietDo:saved?saved.NhietDo:e.NhietDo, DoAm:saved?saved.DoAm:e.DoAm, DoSach:saved?.DoSach || "Chưa có dữ liệu"};
+        }).concat(manualRows.filter(m=>!autoRows.some(e=>Number(m.MaChuong)===Number(e.MaChuong)&&String(m.GhiChu||"").includes(e.tag))));
+        $("dfEnvHistory").innerHTML = merged.filter(e=>historyMatch("Env",e,"NgayDo","MaChuong"))
+          .sort((a,b)=>(dfDate(b.NgayDo)+b.slot).localeCompare(dfDate(a.NgayDo)+a.slot))
+          .map(e=>`<tr><td>${safe(dfDate(e.NgayDo))}</td><td>${safe(e.slot)}</td><td>${safe(e.source)}</td><td>${safe(dfBarnName(e.MaChuong))}</td><td>${e.NhietDo==null?"—":safe(e.NhietDo)+"°C"}</td><td>${e.DoAm==null?"—":safe(e.DoAm)+"%"}</td><td>${safe(e.DoSach||"Chưa có dữ liệu")}</td></tr>`).join("") || '<tr><td colspan="7">Không có bản ghi phù hợp</td></tr>';
         renderFlocks();
         renderDashboard();
         drawDuckAreaChart();
@@ -4974,28 +5070,131 @@
         }
         dfRenderRecords();
       }
+      // A health record is written once, then verified against SQL. The browser never
+      // decrements SoLuong independently of the API.
+      let dfHealthWriteBusy=false,dfHealthPendingReview=false;
+      function dfValidDay(value){
+        const day=String(value??'').slice(0,10);
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return '';
+        const ms=Date.parse(day+'T00:00:00Z');
+        return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===day?day:'';
+      }
+      function dfMortalityError(f,data,mode,today=todayISO()){
+        if(!f||!dfKnownActive(f)||!dfCount(f.count)||f.count<=0)return 'Chọn lứa đang nuôi hoặc sắp xuất bán còn vịt.';
+        if(!dfCount(data.SoConBenh)||!dfCount(data.SoConChet))return 'Số con bệnh và chết mới phải là số nguyên không âm.';
+        if(Number(data.SoConBenh)+Number(data.SoConChet)>f.count)return 'Số con bệnh cộng số con chết mới vượt số vịt đang còn.';
+        const date=dfValidDay(data.NgayGhiNhan);
+        if(!date||date!==data.NgayGhiNhan||date>today||(dfValidDay(f.date)&&date<f.date))return 'Ngày ghi nhận phải từ ngày nhập đàn đến hôm nay.';
+        // Legacy API has a single MaChuong per flock: a successful server-side
+        // decrement also reduces the derived single-barn population. Live multi-barn
+        // allocation is separate: never silently deduct from the wrong barn.
+        if(Number(data.SoConChet)>0){
+          if(!['legacy','live'].includes(mode))return 'Chưa xác định được nguồn dữ liệu. Vui lòng chờ đồng bộ.';
+          if(mode==='live'&&Number(data.SoConChet)>dfFree(f))return 'Số con chết vượt số chưa phân bổ. Hãy giảm đúng số con ở chuồng xảy ra hao hụt trước; sau đó ghi nhận số chết một lần. Không sửa tổng đàn thủ công.';
+        }
+        return '';
+      }
+      function dfHealthFormData(){
+        return {MaDan:Number($('dfEventFlock').value),NgayGhiNhan:$('dfEventDate').value,
+          SoConBenh:$('dfEventSick').value,SoConChet:$('dfEventDead').value,GhiChu:$('dfEventNote').value};
+      }
+      function dfHealthPreview(){
+        const preview=$('dfEventPreview');if(!preview)return;
+        const data=dfHealthFormData(),f=db.flocks.find(x=>Number(x.id)===data.MaDan);
+        const date=$('dfEventDate'),dead=$('dfEventDead'),sick=$('dfEventSick');
+        date.max=todayISO();date.min=dfValidDay(f?.date);
+        if(!f||!smartLoaded.flocks){preview.textContent='Chọn đàn để xem số lượng còn lại trước và sau khi ghi nhận.';preview.classList.remove('df-count-warning');dead.removeAttribute('max');sick.removeAttribute('max');return;}
+        const error=dfMortalityError(f,data,dfAllocationMode),validDead=dfCount(data.SoConChet)&&Number(data.SoConChet)<=f.count;
+        dead.max=String(f.count);sick.max=String(Math.max(0,f.count-(validDead?Number(data.SoConChet):0)));
+        preview.textContent='Hiện tại: '+num(f.count)+' con'+(validDead?' · Chết mới: '+num(Number(data.SoConChet))+' con · Dự kiến còn: '+num(f.count-Number(data.SoConChet))+' con':'')+
+          (dfAllocationMode==='live'?' · Chưa phân bổ: '+num(dfFree(f))+' con.':'.')+(error?' '+error:' Chỉ xác nhận sau khi đọc lại dữ liệu SQL.');
+        preview.classList.toggle('df-count-warning',!!error);
+      }
+      function dfHealthNotice(message,kind='info'){
+        const notice=$('dfEventStatus');notice.textContent=message;notice.dataset.kind=kind;
+      }
+      function dfSameHealthRecord(row,data){
+        return Number(row.MaDan)===Number(data.MaDan)&&dfValidDay(row.NgayGhiNhan)===data.NgayGhiNhan
+          &&dfCount(row.SoConBenh)&&dfCount(row.SoConChet)&&Number(row.SoConBenh)===data.SoConBenh&&Number(row.SoConChet)===data.SoConChet
+          &&String(row.GhiChu??'').trim()===String(data.GhiChu??'').trim();
+      }
+      function dfHealthReceipt(before,after,oldEvents,newEvents,data){
+        const expected=before.count-data.SoConChet;
+        const matches=rows=>rows.filter(r=>dfSameHealthRecord(r,data)).length;
+        const added=matches(newEvents)-matches(oldEvents);
+        return {expected,actual:after?.count??null,added,ok:!!after&&dfActive(after)&&after.count===expected&&added===1};
+      }
+      function dfHealthApplyRead(snapshot,events){
+        if(snapshot){dfApply(snapshot,{render:false});}else{smartLoaded.flocks=false;failedReads.add('/phanboluanuoi');}
+        if(events){dfEvents=events;smartLoaded.events=true;}else{smartLoaded.events=false;failedReads.add('/theodoisuckhoe');}
+        renderAll();
+        if(v2Data)v2Render();
+        dfHealthPreview();
+      }
       async function saveDuckHealthEvent(ev) {
         ev.preventDefault();
-        const btn = ev.submitter;
-        if (btn) btn.disabled = true;
-        try {
-          const data = {
-            MaDan: Number($("dfEventFlock").value),
-            NgayGhiNhan: $("dfEventDate").value,
-            SoConBenh: Number($("dfEventSick").value),
-            SoConChet: Number($("dfEventDead").value),
-            GhiChu: $("dfEventNote").value,
-          };
-          await goiAPI("/theodoisuckhoe", "POST", data);
-          ev.target.reset();
-          $("dfEventDate").value = todayISO();
-          await taiDanVitTuSQL();
-          await dfLoadRecords();
-          toast("Đã lưu và cập nhật số vịt còn lại trong Azure SQL.");
-        } catch (err) {
-          toast("Không lưu được: " + err.message);
-        } finally {
-          if (btn) btn.disabled = false;
+        if(dfHealthWriteBusy)return;
+        if(dfHealthPendingReview){toast('Hãy tải lại trang và kiểm tra bản ghi, tổng đàn trước khi ghi nhận tiếp.');return;}
+        const raw=dfHealthFormData(),shown=db.flocks.find(f=>Number(f.id)===raw.MaDan);
+        const err=dfMortalityError(shown,raw,dfAllocationMode);
+        if(err){dfHealthNotice(err,'error');toast(err);return;}
+        if(!smartLoaded.flocks||!smartLoaded.events||loadingSQL||failedReads.size||!lastSQL||!navigator.onLine){
+          dfHealthNotice('Dữ liệu chưa đồng bộ. Hãy chờ hệ thống cập nhật trước khi ghi nhận.','error');return;
+        }
+        if(!yeuCauDangNhap())return;
+        const data={...raw,SoConBenh:Number(raw.SoConBenh),SoConChet:Number(raw.SoConChet),GhiChu:String(raw.GhiChu).trim()};
+        const btn=ev.submitter||ev.target.querySelector('button[type=submit]'),form=ev.target,shownMode=dfAllocationMode;
+        let attempted=false,postError=null;
+        dfHealthWriteBusy=true;activeWrites++;
+        if(btn){btn.disabled=true;btn.textContent='Đang kiểm tra…';}
+        dfHealthNotice('Đang tải lại số lượng đàn và lịch sử từ SQL…');
+        try{
+          const [base,oldEvents]=await Promise.all([dfFresh(),goiAPI('/theodoisuckhoe')]);
+          const before=base.flocks.find(f=>Number(f.id)===data.MaDan);
+          const error=dfMortalityError(before,data,base.mode);
+          if(error||!before||base.mode!==shownMode||before.count!==shown.count||
+            JSON.stringify(before.allocations)!==JSON.stringify(shown.allocations)||before.status!==shown.status){
+            dfHealthApplyRead(base,oldEvents);
+            throw Error(error||'Dữ liệu đàn vừa thay đổi. Hãy kiểm tra lại số lượng rồi lưu.');
+          }
+          if(oldEvents.some(r=>dfSameHealthRecord(r,data))&&!confirm('Đã có bản ghi giống hệt trong lịch sử. Chỉ tiếp tục nếu đây là một lần kiểm tra mới, không phải ghi nhận lặp. Tiếp tục?')){
+            dfHealthNotice('Đã hủy. Không có dữ liệu mới được ghi.');return;
+          }
+          if(data.SoConChet>0&&!confirm('Xác nhận ghi nhận '+num(data.SoConChet)+' con chết mới của '+before.name+'? Dự kiến '+num(before.count)+' → '+num(before.count-data.SoConChet)+' con.')) {
+            dfHealthNotice('Đã hủy. Không có dữ liệu mới được ghi.');return;
+          }
+          if(btn)btn.textContent='Đang lưu…';
+          attempted=true;
+          try{await goiAPI('/theodoisuckhoe','POST',data);}catch(error){postError=error;}
+          if(btn)btn.textContent='Đang đối chiếu…';
+          dfHealthNotice('Đang đối chiếu kết quả với cơ sở dữ liệu (không gửi lại yêu cầu)…');
+          const [snapResult,eventResult]=await Promise.allSettled([dfFresh(),goiAPI('/theodoisuckhoe')]);
+          const snap=snapResult.status==='fulfilled'?snapResult.value:null;
+          const events=eventResult.status==='fulfilled'?eventResult.value:null;
+          dfHealthApplyRead(snap,events);
+          if(!snap||!events){
+            dfHealthPendingReview=true;
+            throw Error('Chưa đọc lại đủ dữ liệu. Không ghi nhận lại số chết; hãy tải lại trang và kiểm tra lịch sử, tổng đàn.');
+          }
+          const after=snap.flocks.find(f=>Number(f.id)===data.MaDan);
+          const receipt=dfHealthReceipt(before,after,oldEvents,events,data);
+          if(!receipt.ok){
+            dfHealthPendingReview=true;
+            const msg=(receipt.added===1?'Đã thấy bản ghi sức khỏe mới nhưng chưa xác nhận tổng đàn đúng.':receipt.added>1?'Có nhiều bản ghi giống nhau mới; cần đối chiếu tránh ghi trùng.':'Chưa xác nhận bản ghi mới trong SQL.')+
+              ' Tổng trước: '+num(before.count)+' · Dự kiến: '+num(receipt.expected)+' · SQL thực tế: '+(receipt.actual===null?'Không tìm thấy':num(receipt.actual))+' con.'+
+              (postError?' Phản hồi API: '+postError.message+'.':'')+' Không ghi lại số chết; hãy kiểm tra lịch sử và nhờ nhóm kỹ thuật đối chiếu.';
+            throw Error(msg);
+          }
+          form.reset();$('dfEventDate').value=todayISO();dfHealthPreview();
+          const farmTotal=snap.flocks.filter(dfActive).reduce((n,f)=>n+f.count,0);
+          const message='Đã đối chiếu SQL: '+before.name+' · '+num(before.count)+' → '+num(after.count)+' con (chết mới '+num(data.SoConChet)+'). Tổng đàn hiện tại: '+num(farmTotal)+' con.';
+          dfHealthNotice(message,'success');toast('Đã xác nhận số lượng và bản ghi sức khỏe.');
+        }catch(error){
+          if(attempted)dfHealthPendingReview=true;
+          dfHealthNotice(error.message,'error');toast(attempted?'Cần kiểm tra kết quả ghi nhận; không lưu lặp.':error.message);
+        }finally{
+          activeWrites--;dfHealthWriteBusy=false;
+          if(btn){btn.disabled=dfHealthPendingReview;btn.textContent=dfHealthPendingReview?'Cần đối chiếu lại':'Lưu tình trạng sức khỏe';}
         }
       }
       async function saveDuckRecord(ev, type) {
@@ -5015,13 +5214,15 @@
             };
           } else {
             path = "/moitruong";
+            if (String($("dfEnvNote").value).includes("[IoTSlot ")) throw Error("Hãy xác nhận độ sạch trực tiếp tại nhật ký IoT.");
+            if (!$ ("dfEnvClean").value) throw Error("Vui lòng chọn độ sạch khi lưu thủ công; số đo IoT chưa đánh giá vẫn có trong bảng phía trên.");
             data = {
               MaChuong: Number($("dfEnvBarn").value),
               NgayDo: $("dfEnvDate").value,
               NhietDo: Number($("dfEnvTemp").value),
               DoAm: Number($("dfEnvHumidity").value),
               DoSach: $("dfEnvClean").value,
-              GhiChu: $("dfEnvNote").value,
+              GhiChu: "[GioDo " + $("dfEnvTime").value + "] " + $("dfEnvNote").value.slice(0, 470),
             };
           }
           await goiAPI(path, "POST", data);
@@ -5036,120 +5237,234 @@
           if (btn) btn.disabled = false;
         }
       }
-      function dfDrawStackedArea(canvas, series, labels) {
-        if (!canvas || canvas.offsetParent === null) return;
-        const w = canvas.clientWidth,
-          h = canvas.clientHeight;
-        if (!w || !h) return;
-        const dpr = devicePixelRatio || 1;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        const ctx = canvas.getContext("2d");
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
-        const pad = { l: 43, r: 10, t: 15, b: 28 },
-          cw = w - pad.l - pad.r,
-          ch = h - pad.t - pad.b;
-        const totals = labels.map((_, i) =>
-          series.reduce((sum, x) => sum + (x.values[i] || 0), 0),
-        );
-        const max = Math.max(1, ...totals) * 1.1;
-        for (let j = 0; j <= 4; j++) {
-          const y = pad.t + (j * ch) / 4;
-          ctx.strokeStyle = "#e4eee8";
-          ctx.beginPath();
-          ctx.moveTo(pad.l, y);
-          ctx.lineTo(w - pad.r, y);
-          ctx.stroke();
-          ctx.fillStyle = "#7b8b81";
-          ctx.font = "10px sans-serif";
-          ctx.textAlign = "right";
-          ctx.fillText(
-            Math.round(max * (1 - j / 4)).toLocaleString("vi-VN"),
-            pad.l - 5,
-            y + 3,
-          );
+      // This API exposes current DanVit counts and mortality dates, but no complete
+      // stock movement audit. Reconstruct only today's active cohort; today's point
+      // is authoritative, older points are estimates rather than full-farm history.
+      function dfTrendDates(today,monthly){
+        const base=new Date(today+'T00:00:00Z');
+        if(!Number.isFinite(base.getTime()))return [];
+        const iso=d=>d.toISOString().slice(0,10);
+        if(monthly)return Array.from({length:12},(_,i)=>i===11?today:
+          iso(new Date(Date.UTC(base.getUTCFullYear(),base.getUTCMonth()-(10-i),0))));
+        return Array.from({length:30},(_,i)=>iso(new Date(base.getTime()-(29-i)*86400000)));
+      }
+      function dfBuildDuckTrend(flocks,events,today,monthly,eventsReady=true){
+        const dates=dfTrendDates(today,monthly),active=flocks.filter(dfActive),ids=new Set(active.map(f=>Number(f.id)));
+        const totals=new Map(),movements=new Map(),seen=new Map();
+        let historyReady=eventsReady,reason=eventsReady?'':'Chưa tải được lịch sử sức khỏe.';
+        for(const f of active){
+          const breed=f.breed||'Khác';totals.set(breed,(totals.get(breed)||0)+f.count);
+          const start=dfValidDay(f.date);
+          if(!start||start>today){historyReady=false;reason='Có ngày nhập đàn thiếu hoặc không hợp lệ.';}
         }
-        let previous = Array(labels.length).fill(0);
-        series.forEach((part, index) => {
-          const next = previous.map((v, i) => v + (part.values[i] || 0));
-          ctx.beginPath();
-          next.forEach((v, i) => {
-            const x = pad.l + (i * cw) / Math.max(1, labels.length - 1),
-              y = pad.t + ch - (v / max) * ch;
-            if (!i) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          for (let i = labels.length - 1; i >= 0; i--) {
-            const x = pad.l + (i * cw) / Math.max(1, labels.length - 1),
-              y = pad.t + ch - (previous[i] / max) * ch;
-            ctx.lineTo(x, y);
+        if(eventsReady)for(const e of events){
+          const id=Number(e.MaDan);if(!ids.has(id))continue;
+          const date=dfValidDay(e.NgayGhiNhan);
+          if(date&&date>today)continue;
+          if(!dfCount(e.SoConChet)){historyReady=false;reason='Có bản ghi số con chết không hợp lệ.';continue;}
+          const dead=Number(e.SoConChet);if(dead===0)continue;
+          const f=active.find(f=>Number(f.id)===id);
+          if(!date||date<dfValidDay(f.date)){historyReady=false;reason='Có bản ghi hao hụt sai ngày.';continue;}
+          const key=dfPositiveId(e.MaTheoDoi)?String(Number(e.MaTheoDoi)):null;
+          if(key){
+            const signature=id+'|'+date+'|'+dead;
+            if(seen.has(key)){if(seen.get(key)!==signature){historyReady=false;reason='Có bản ghi hao hụt trùng mã nhưng khác nội dung.';}continue;}
+            seen.set(key,signature);
           }
-          ctx.closePath();
-          ctx.fillStyle = dfColors[index % dfColors.length];
-          ctx.fill();
-          previous = next;
-        });
-        ctx.fillStyle = "#7b8b81";
-        ctx.font = "10px sans-serif";
-        ctx.textAlign = "center";
-        const step = Math.max(1, Math.ceil(labels.length / 6));
-        labels.forEach((lab, i) => {
-          if (i % step === 0 || i === labels.length - 1)
-            ctx.fillText(
-              lab,
-              pad.l + (i * cw) / Math.max(1, labels.length - 1),
-              h - 7,
-            );
+          if(!movements.has(id))movements.set(id,[]);
+          movements.get(id).push({date,dead});
+        }
+        const names=[...totals.keys()].sort((a,b)=>a.localeCompare(b,'vi'));
+        const series=names.map(name=>({name,values:dates.map(date=>{
+          if(date===today)return totals.get(name);
+          if(!historyReady)return null;
+          return active.filter(f=>(f.breed||'Khác')===name&&dfValidDay(f.date)<=date).reduce((sum,f)=>
+            sum+f.count+(movements.get(Number(f.id))||[]).filter(e=>e.date>date&&e.date<=today).reduce((a,e)=>a+e.dead,0),0);
+        })}));
+        if(!series.length)series.push({name:'Không có đàn',values:dates.map(date=>date===today||historyReady?0:null)});
+        return {dates,series,todayTotal:active.reduce((n,f)=>n+f.count,0),historyReady,reason,
+          closed:flocks.length-active.length};
+      }
+      // Presentation only: the validated SQL-backed dfBuildDuckTrend calculation above is unchanged.
+      const dfTrendPalette=['#237b60','#527bb0','#b67d28','#815eaa','#45999b','#b75b72','#768b3b','#587b8e'];
+      let dfTrendMode='total',dfTrendView=null;
+      function dfTrendDisplay(trend,mode){
+        if(mode==='breeds')return trend.series.filter(s=>s.name!=='Không có đàn'||trend.todayTotal!==0)
+          .map((s,i)=>({...s,color:dfTrendPalette[i%dfTrendPalette.length]})).concat(
+            trend.todayTotal===0&&trend.series.every(s=>s.name==='Không có đàn')?[{...trend.series[0],name:'Tổng đàn',color:'#176b50'}]:[]);
+        return [{name:'Tổng đàn',color:'#176b50',values:trend.dates.map((_,i)=>
+          trend.series.every(s=>Number.isFinite(s.values[i]))?trend.series.reduce((n,s)=>n+s.values[i],0):null)}];
+      }
+      function dfTrendAxis(series){
+        const peak=Math.max(0,...series.flatMap(s=>s.values).filter(Number.isFinite));
+        if(peak===0)return {top:4,step:1};
+        const target=Math.max(1,peak*1.08/4),base=10**Math.floor(Math.log10(target));
+        const scale=[1,2,2.5,5,10].find(n=>n*base>=target)||10;
+        const step=Math.max(1,Math.ceil(scale*base)),top=Math.max(step,Math.ceil(peak*1.08/step)*step);
+        return {top,step};
+      }
+      function dfTrendSegments(values){
+        const segments=[];
+        for(let i=0;i<values.length;i++)if(Number.isFinite(values[i])){
+          let end=i;while(end+1<values.length&&Number.isFinite(values[end+1]))end++;
+          segments.push([i,end]);i=end;
+        }
+        return segments;
+      }
+      function dfPaintDuckTrend(canvas,series,labels,hover=null){
+        if(!canvas||canvas.offsetParent===null||!labels.length)return null;
+        const w=canvas.clientWidth,h=canvas.clientHeight;
+        if(w<60||h<60)return null;
+        const dpr=Math.max(1,window.devicePixelRatio||1);
+        const pixelW=Math.round(w*dpr),pixelH=Math.round(h*dpr);
+        if(canvas.width!==pixelW||canvas.height!==pixelH){canvas.width=pixelW;canvas.height=pixelH;}
+        const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+        const axis=dfTrendAxis(series),font='11px system-ui, sans-serif';
+        ctx.font=font;
+        const pad={l:Math.max(31,Math.ceil(ctx.measureText(num(axis.top)).width)+12),r:13,t:14,b:27};
+        const cw=Math.max(1,w-pad.l-pad.r),ch=Math.max(1,h-pad.t-pad.b);
+        const x=i=>pad.l+i*cw/Math.max(1,labels.length-1),y=v=>pad.t+ch-v/axis.top*ch;
+        const baseline=y(0);
+        for(let v=0;v<=axis.top;v+=axis.step){
+          const yy=y(v);
+          ctx.beginPath();ctx.strokeStyle=v===0?'#dbe6df':'#e8efea';ctx.lineWidth=1;ctx.setLineDash(v===0?[]:[3,4]);
+          ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.setLineDash([]);
+          ctx.fillStyle='#71847a';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(num(v),pad.l-8,yy);
+        }
+        const intervals=Math.max(1,Math.min(5,Math.floor(cw/66))),ticks=new Set();
+        for(let j=0;j<=intervals;j++)ticks.add(Math.round(j*(labels.length-1)/intervals));
+        ctx.fillStyle='#71847a';ctx.textBaseline='alphabetic';
+        for(const i of ticks){
+          ctx.textAlign=i===0?'left':i===labels.length-1?'right':'center';
+          ctx.fillText(labels[i],x(i),h-7);
+        }
+        const path=(s,start,end)=>{
+          ctx.moveTo(x(start),y(s.values[start]));
+          for(let i=start+1;i<=end;i++)ctx.lineTo(x(i),y(s.values[i]));
+        };
+        // A single transparent fill provides depth without obscuring the chart grid.
+        if(series.length===1&&dfTrendMode==='total'){
+          const s=series[0],fill=ctx.createLinearGradient(0,pad.t,0,baseline);
+          fill.addColorStop(0,'rgba(43,140,104,0.23)');fill.addColorStop(1,'rgba(43,140,104,0.025)');
+          ctx.fillStyle=fill;
+          for(const [start,end] of dfTrendSegments(s.values)){
+            if(start===end)continue;
+            ctx.beginPath();path(s,start,end);ctx.lineTo(x(end),baseline);ctx.lineTo(x(start),baseline);ctx.closePath();ctx.fill();
+          }
+        }
+        function point(s,i,r){
+          if(!Number.isFinite(s.values[i]))return;
+          ctx.beginPath();ctx.arc(x(i),y(s.values[i]),r,0,Math.PI*2);ctx.fillStyle=s.color;ctx.fill();
+          ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
+        }
+        // Straight segments preserve actual recorded changes; avoid artificial curved overshoot.
+        ctx.lineJoin='round';ctx.lineCap='round';
+        for(const s of series){
+          ctx.strokeStyle=s.color;ctx.lineWidth=dfTrendMode==='total'?2.7:2.25;
+          for(const [start,end] of dfTrendSegments(s.values)){
+            if(start===end){point(s,start,4);continue;}
+            ctx.strokeStyle=s.color;ctx.lineWidth=dfTrendMode==='total'?2.7:2.25;ctx.beginPath();path(s,start,end);ctx.stroke();
+          }
+          point(s,labels.length-1,dfTrendMode==='total'?5:4);
+        }
+        if(Number.isInteger(hover)&&hover>=0&&hover<labels.length){
+          ctx.beginPath();ctx.setLineDash([3,4]);ctx.lineWidth=1;ctx.strokeStyle='#78988a';
+          ctx.moveTo(x(hover),pad.t);ctx.lineTo(x(hover),baseline);ctx.stroke();ctx.setLineDash([]);
+          for(const s of series)point(s,hover,4.5);
+        }
+        return {left:pad.l,width:cw,top:pad.t,chartHeight:ch,x,y};
+      }
+      function dfTrendShowPoint(index){
+        const view=dfTrendView,tip=$('duckTrendTooltip');if(!view||!tip)return;
+        const {canvas,trend,series,labels}=view;
+        if(index===null){view.hover=null;tip.hidden=true;view.geometry=dfPaintDuckTrend(canvas,series,labels,null);return;}
+        const last=labels.length-1;index=Math.max(0,Math.min(last,index));if(view.hover===index&&!tip.hidden)return;view.hover=index;
+        const geom=dfPaintDuckTrend(canvas,series,labels,index);view.geometry=geom;
+        if(!geom){tip.hidden=true;return;}
+        const values=trend.series.map((s,i)=>({name:s.name,value:s.values[index],color:dfTrendPalette[i%dfTrendPalette.length]}));
+        const known=values.every(s=>Number.isFinite(s.value));
+        tip.replaceChildren();
+        const title=document.createElement('div');title.className='df-trend-tip-date';title.textContent=formatDate(trend.dates[index])+(index===last?' · Thực tế':' · Ước tính');tip.append(title);
+        if(!known){
+          const missing=document.createElement('div');missing.textContent='Chưa có dữ liệu hợp lệ';tip.append(missing);
+        }else{
+          const total=document.createElement('div');total.className='df-trend-tip-total';total.textContent='Tổng đàn: '+num(values.reduce((n,s)=>n+s.value,0))+' con';tip.append(total);
+          for(const s of values){
+            if(s.name==='Không có đàn')continue;
+            const row=document.createElement('div');row.className='df-trend-tip-row';
+            const name=document.createElement('span'),quantity=document.createElement('b'),dot=document.createElement('i');
+            dot.style.background=s.color;name.append(dot,document.createTextNode(s.name));quantity.textContent=num(s.value);
+            row.append(name,quantity);tip.append(row);
+          }
+        }
+        tip.hidden=false;
+        const maxW=canvas.clientWidth,tw=tip.offsetWidth;
+        const anchor=geom.x(index),left=anchor+12+tw<=maxW?anchor+12:anchor-tw-12;
+        tip.style.left=Math.max(4,Math.min(maxW-tw-4,left))+'px';tip.style.top='4px';
+      }
+      function dfTrendBind(canvas){
+        if(canvas.dataset.trendBound)return;canvas.dataset.trendBound='1';
+        const selectPoint=event=>{
+          const view=dfTrendView;if(!view||view.canvas!==canvas||!view.geometry)return;
+          const rect=canvas.getBoundingClientRect(),g=view.geometry;
+          const px=(event.clientX-rect.left)*canvas.clientWidth/Math.max(1,rect.width);
+          const i=Math.round((px-g.left)/Math.max(1,g.width)*(view.labels.length-1));
+          dfTrendShowPoint(i);
+        };
+        canvas.addEventListener('pointermove',event=>{if(event.pointerType!=='touch')selectPoint(event);});
+        canvas.addEventListener('pointerdown',selectPoint);
+        canvas.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')dfTrendShowPoint(null);});
+        canvas.addEventListener('blur',()=>dfTrendShowPoint(null));
+        canvas.addEventListener('keydown',event=>{
+          const view=dfTrendView;if(!view)return;
+          if(event.key==='Escape'){event.preventDefault();dfTrendShowPoint(null);return;}
+          if(!['ArrowLeft','ArrowRight','Home','End','Enter',' '].includes(event.key))return;
+          event.preventDefault();
+          const last=view.labels.length-1,at=view.hover??last;
+          const index=event.key==='Home'?0:event.key==='End'?last:event.key==='ArrowLeft'?at-1:event.key==='ArrowRight'?at+1:at;
+          dfTrendShowPoint(index);
         });
       }
-      function drawDuckAreaChart() {
-        const canvas = $("duckAreaChart");
-        if (!canvas || canvas.offsetParent === null) return;
-        const monthly = $("duckTrendPeriod")?.value === "month";
-        const now = new Date();
-        now.setHours(12, 0, 0, 0);
-        const days = monthly ? 12 : 30;
-        const dates = Array.from({ length: days }, (_, i) => {
-          const d = new Date(now);
-          if (monthly) {
-            d.setDate(1);
-            d.setMonth(d.getMonth() - (days - 1 - i));
-          } else d.setDate(d.getDate() - (days - 1 - i));
-          return d.toISOString().slice(0, 10);
-        });
-        const labels = dates.map((d) =>
-          monthly
-            ? "T" + Number(d.slice(5, 7))
-            : d.slice(8, 10) + "/" + d.slice(5, 7),
-        );
-        const breeds = [...new Set(db.flocks.map((f) => f.breed || "Khác"))];
-        const series = breeds.map((breed) => ({
-          name: breed,
-          values: dates.map((d) =>
-            db.flocks
-              .filter((f) => (f.breed || "Khác") === breed)
-              .reduce((sum, f) => {
-                let count = Number(f.count || 0);
-                for (const e of dfEvents) {
-                  if (
-                    Number(e.MaDan) === Number(f.id) &&
-                    dfDate(e.NgayGhiNhan) > d
-                  )
-                    count += Number(e.SoConChet || 0);
-                }
-                if (f.date && f.date > d) return sum;
-                return sum + Math.max(0, count);
-              }, 0),
-          ),
-        }));
-        dfDrawStackedArea(canvas, series, labels);
-        canvas.title =
-          "Số lượng theo giống: " + series.map((s) => s.name).join(", ");
+      function dfSetTrendMode(mode){
+        if(!['total','breeds'].includes(mode))return;
+        dfTrendMode=mode;
+        $('duckTrendTotalMode').setAttribute('aria-pressed',String(mode==='total'));
+        $('duckTrendBreedMode').setAttribute('aria-pressed',String(mode==='breeds'));
+        drawDuckAreaChart();
+      }
+      function drawDuckAreaChart(){
+        const canvas=$('duckAreaChart'),legend=$('duckAreaLegend'),note=$('duckTrendNote'),current=$('duckTrendCurrent'),dateEl=$('duckTrendDate'),tip=$('duckTrendTooltip');
+        if(!canvas||canvas.offsetParent===null)return;
+        if(tip)tip.hidden=true;dfTrendView=null;
+        if(!smartLoaded.flocks){
+          const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+          legend.replaceChildren();current.textContent='—';dateEl.textContent='Chưa tải được tổng đàn';
+          note.textContent='Chưa đủ dữ liệu để vẽ biểu đồ.';canvas.setAttribute('aria-label','Chưa tải được dữ liệu biến động số lượng vịt');return;
+        }
+        const monthly=$('duckTrendPeriod')?.value==='month',today=smartDay();
+        const trend=dfBuildDuckTrend(db.flocks,dfEvents,today,monthly,smartLoaded.events);
+        const labels=trend.dates.map(d=>monthly?'T'+Number(d.slice(5,7))+'/'+d.slice(2,4):d.slice(8,10)+'/'+d.slice(5,7));
+        const series=dfTrendDisplay(trend,dfTrendMode);
+        const geometry=dfPaintDuckTrend(canvas,series,labels);
+        dfTrendView={canvas,trend,series,labels,geometry,hover:null};dfTrendBind(canvas);
+        legend.replaceChildren();
+        for(const [index,part] of trend.series.entries()){
+          if(part.name==='Không có đàn'&&trend.todayTotal===0)continue;
+          const item=document.createElement('div');item.className='df-trend-legend-item';
+          const caption=document.createElement('span'),dot=document.createElement('i'),count=document.createElement('b');
+          dot.style.background=dfTrendPalette[index%dfTrendPalette.length];caption.append(dot,document.createTextNode(part.name));count.textContent=num(part.values.at(-1));
+          item.append(caption,count);legend.append(item);
+        }
+        current.textContent=num(trend.todayTotal)+' con';
+        dateEl.textContent='Thực tế · '+formatDate(today);
+        note.textContent=trend.historyReady
+          ?'Các mốc trước chỉ là ước tính của lứa đang nuôi theo ngày nhập và số chết; chưa gồm lịch sử xuất bán, kết thúc hoặc điều chỉnh kiểm kê.'
+          :trend.reason+' Chỉ hiển thị số lượng hiện tại đã đọc từ SQL.';
+        canvas.setAttribute('aria-label','Biểu đồ '+(dfTrendMode==='total'?'tổng đàn':'theo giống')+', tổng hiện tại '+num(trend.todayTotal)+' con. '+(trend.historyReady?'Các mốc trước là ước tính.':trend.reason)+' Dùng phím mũi tên để xem từng mốc.');
       }
       function drawExpensePieChart() {
         const canvas = $("expensePieChart");
-        if (!canvas || canvas.offsetParent === null) return;
+        if (!canvas || canvas.offsetParent === null || !smartLoaded.finance) return;
         const cats = smartCategories();
         const sums = smartExpenseSums(cats);
         const total = sums.reduce((a, b) => a + b, 0),
@@ -5359,9 +5674,7 @@
           } else c.push(["neutral", "Chưa có chi phí để phân tích."]);
         }
         if (smartLoaded.flocks && smartLoaded.events) {
-          const active = db.flocks.filter(
-            (x) => !/đã xuất|đã bán|kết thúc/i.test(x.status || ""),
-          );
+          const active = db.flocks.filter(dfActive);
           const ids = new Set(active.map((x) => String(x.id)));
           const deaths = dfEvents
             .filter(
@@ -5561,11 +5874,12 @@
       const failedReads = new Set();
       let activeWrites = 0,
         lastEdit = 0,
-        retryDelay = 30000;
+        retryDelay = 5000;
       document.documentElement.classList.add("df-await-data");
       const stabilityStyle = document.createElement("style");
-      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
+      stabilityStyle.textContent = `.df-await-data .page:not([id="page-minutes"]) > :not(.page-head):not(.df-wait):not(.df-demo-promo):not(#sensorBox):not(#iotHistory){display:none!important}.df-wait{display:none;padding:24px;background:white;border-radius:16px;color:#176b54;margin:16px 0}.df-await-data .df-wait{display:block}`;
       document.head.append(stabilityStyle);
+
       document
         .querySelectorAll(".page:not([id=page-minutes])")
         .forEach((page) => {
@@ -5573,7 +5887,7 @@
           msg.className = "df-wait";
           msg.setAttribute("role", "status");
           msg.innerHTML = `
-    Đang kết nối dữ liệu trang trại. Vui lòng nhấn Tải lại ở đầu trang và chờ khoảng 1 phút để hệ thống cập nhật.
+    Đang kết nối dữ liệu trang trại. Hệ thống tự động kết nối và cập nhật dữ liệu.
     <br><br>
     Trong thời gian chờ, quý khách có thể trải nghiệm
     <a href="https://duckfarmsmart-demo.vercel.app"
@@ -5591,10 +5905,9 @@
         retryTimer;
       const banner = document.createElement("div");
       banner.className = "connection-inline";
-      banner.innerHTML =
-        '<span id="connectionMessage" role="status"></span> <button type="button" id="retrySQL" class="btn">↻ Tải lại</button>';
+      banner.innerHTML = '<span id="connectionMessage" role="status"></span>';
       document.querySelector(".top-actions").prepend(banner);
-      $("retrySQL").onclick = () => khoiTaoDuLieuSQL();
+
       function setConnection(short, detail, state) {
         const el = $("connectionMessage");
         el.textContent = short;
@@ -5629,7 +5942,7 @@
         failedReads.delete("/write-uncertain");
         loadingSQL = true;
         clearTimeout(retryTimer);
-        $("retrySQL").disabled = true;
+
         setConnection(
           "Đang kết nối…",
           "Vui lòng chờ cập nhật dữ liệu.",
@@ -5638,8 +5951,11 @@
         banner.hidden = false;
         try {
           await taiDanVitTuSQL();
-          await Promise.all([taiChuongTraiTuSQL(), dfLoadRecords()]);
-          for (const type of ["feed", "health", "transaction"]) {
+          try { await taiDuLieuSQL("transaction"); }
+          catch (err) { smartLoaded.finance = false; failedReads.add(sqlConfig.transaction.path); console.error(err); }
+          await taiChuongTraiTuSQL();
+          await dfLoadRecords();
+          for (const type of ["feed", "health"]) {
             try {
               await taiDuLieuSQL(type);
             } catch (err) {
@@ -5653,21 +5969,22 @@
           await v2Load();
         } finally {
           loadingSQL = false;
-          $("retrySQL").disabled = false;
+
           if (failedReads.size) {
             setConnection(
               lastSQL
                 ? "Mất kết nối · dữ liệu có thể cũ"
                 : "Chưa kết nối · đang thử lại",
-              "Vui lòng chờ hoặc nhấn tải lại.",
+              "Hệ thống sẽ tự động thử lại.",
               "error",
             );
-            retryDelay = Math.min(retryDelay * 2, 120000);
+            retryDelay = Math.min(retryDelay * 2, 60000);
             retryTimer = setTimeout(autoSync, retryDelay);
           } else {
             lastSQL = new Date();
-            retryDelay = 30000;
+            retryDelay = 5000;
             document.documentElement.classList.remove("df-await-data");
+            scheduleChartPaint();
             setConnection(
               "Đã cập nhật " +
                 lastSQL.toLocaleTimeString("vi-VN", {
@@ -5706,7 +6023,7 @@
         document.head.append(style);
         panel(
           "page-feed",
-          "Ghi nhận sử dụng thức ăn & vật tư",
+          "Ghi nhận xuất kho thức ăn & vật tư",
           form(
             "v2Use",
             select("MaDan", "Đàn vịt") +
@@ -5715,7 +6032,7 @@
               field("SoLuong", "Số lượng", "number", 'min="0.01" step="0.01"') +
               '<label>Ghi chú<input name="GhiChu" maxlength="500"></label>',
           ) +
-            '<div id="v2Stock" class="v2result"></div><h3>Lịch sử sử dụng</h3><label>Từ ngày <input type="date" id="v2From"></label> <label>Đến ngày <input type="date" id="v2To"></label><div id="v2History" class="v2result"></div>',
+            '<div id="v2Stock" class="v2result"></div><h3>Lịch sử xuất kho</h3><label>Từ ngày <input type="date" id="v2From"></label> <label>Đến ngày <input type="date" id="v2To"></label><div id="v2History" class="v2result"></div>',
         );
         panel(
           "page-flocks",
@@ -5908,11 +6225,9 @@
       }
       async function v2Load() {
         try {
-          const [use, growth, plans] = await Promise.all(
-            ["sudungvattu", "tangtruong", "kehoachxuatban"].map((x) =>
-              goiAPI("/" + x),
-            ),
-          );
+          const use = await goiAPI("/sudungvattu");
+          const growth = await goiAPI("/tangtruong");
+          const plans = await goiAPI("/kehoachxuatban");
           v2Data = { use, growth, plans };
           failedReads.delete("/v2-batch");
         } catch (e) {
@@ -5930,26 +6245,23 @@
       function v2Forecast() {
         if (!v2Data) return [];
         const today = smartDay();
-        return db.feed.map((f) => {
-          const rows = v2Data.use.filter(
-            (r) =>
-              r.MaThucAn === f.id &&
-              r.DonVi === f.unit &&
-              smartDays(today, dfDate(r.Ngay)) >= 1 &&
-              smartDays(today, dfDate(r.Ngay)) <= 7,
-          );
-          const days = new Set(rows.map((r) => dfDate(r.Ngay))).size;
-          const avg = rows.reduce((s, r) => s + Number(r.SoLuong), 0) / 7;
-          return {
-            f,
-            days,
-            left: days === 7 && avg > 0 ? f.stock / avg : null,
-          };
+        const normalize = x => String(x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();
+        const reference = [['cam vit con',42],['cam vit thit',116],['cam vit de',66],['ngo hat',28],['cam gao',20],['bot ca',8],['premix khoang',3]];
+        return db.feed.map(f => {
+          const rows = v2Data.use.filter(r => String(r.MaThucAn) === String(f.id) && normalize(r.DonVi) === normalize(f.unit) && smartDays(today,dfDate(r.Ngay)) >= 1 && smartDays(today,dfDate(r.Ngay)) <= 7 && Number(r.SoLuong)>0);
+          const days = new Set(rows.map(r=>dfDate(r.Ngay))).size;
+          const actual = rows.reduce((s,r)=>s+Number(r.SoLuong),0)/7;
+          const demo = normalize(f.name).startsWith('demo') && normalize(f.unit)==='kg';
+          const ref = demo ? reference.find(([name])=>normalize(f.name).includes(name))?.[1] : null;
+          const estimated = days!==7 && Number(ref)>0;
+          const avg = days===7 ? actual : estimated ? ref : null;
+          const stock = Number(f.stock);
+          return {f,days,avg,estimated,left:avg>0 && f.stock!=null && Number.isFinite(stock) && stock>=0 ? stock/avg : null};
         });
       }
       function v2Alerts() {
         return v2Forecast()
-          .filter((x) => x.left !== null && x.left <= 3)
+          .filter((x) => !x.estimated && x.left !== null && x.left <= 3)
           .map((x) => [
             "warn",
             x.f.name + " còn khoảng " + x.left.toFixed(1) + " ngày sử dụng.",
@@ -5999,24 +6311,17 @@
           num(
             sum(v2Data.use.filter((r) => kg(r) && dfDate(r.Ngay) === today)),
           ) + " kg";
+        const forecasts = v2Forecast();
         $("v2Stock").innerHTML =
-          "<h3>Tiêu thụ theo kỳ (kg)</h3>" +
-          [1, 7, 30]
-            .map(
-              (n) =>
-                `${n} ngày: ${num(sum(v2Data.use.filter((r) => kg(r) && smartDays(today, dfDate(r.Ngay)) >= 0 && smartDays(today, dfDate(r.Ngay)) < n)))} kg`,
-            )
-            .join(" · ") +
-          "<h3>Dự báo tồn kho</h3>" +
-          v2Table(
-            ["Vật tư", "Số ngày còn lại"],
-            v2Forecast().map((x) => [
-              x.f.name,
-              x.left === null
-                ? "Chưa đủ 7 ngày ghi nhận"
-                : x.left.toFixed(1) + " ngày",
-            ]),
-          );
+          '<h3>Thống kê lượng đã sử dụng (kg)</h3><div class="feed-period-grid">' +
+          [1,7,30].map(n=>`<div><small>${n===1?'Hôm nay':n+' ngày gần đây'}</small><strong>${num(sum(v2Data.use.filter(r=>kg(r)&&smartDays(today,dfDate(r.Ngay))>=0&&smartDays(today,dfDate(r.Ngay))<n)))} kg</strong></div>`).join('') +
+          '</div><h3>Dự báo thời điểm hết hàng</h3><p class="feed-forecast-note">Tồn kho hiện tại chia cho mức sử dụng trung bình mỗi ngày. Mức tham khảo chỉ áp dụng cho vật tư DEMO khi chưa đủ 7 ngày ghi nhận.</p>' +
+          '<table class="feed-forecast-table"><thead><tr><th>Vật tư</th><th>Tồn hiện tại</th><th>Tiêu thụ/ngày</th><th>Dự kiến đủ dùng</th><th>Tình trạng dự kiến</th></tr></thead><tbody>' +
+          forecasts.map(x=>{
+            const status=x.left===null?'Chờ ghi nhận':x.left<=3?'Cần bổ sung':x.left<=7?'Sắp hết':'Đủ dùng';
+            const cls=x.left===null?'neutral':x.left<=3?'low':x.left<=7?'soon':'good';
+            return `<tr><td>${safe(x.f.name)}</td><td>${safe(String(x.f.stock??'—'))} ${safe(x.f.unit||'')}</td><td>${x.avg===null?'—':num(x.avg)+' '+safe(x.f.unit||'')}<small>${x.estimated?'Mức tham khảo':x.days===7?'Theo lịch sử':x.days+'/7 ngày ghi nhận'}</small></td><td><strong>${x.left===null?'—':x.left.toFixed(1)+' ngày'}</strong></td><td><span class="feed-status ${cls}">${status}</span></td></tr>`;
+          }).join('')+'</tbody></table>';
         $("v2History").innerHTML = v2Table(
           ["Ngày", "Đàn", "Vật tư", "Số lượng", "Ghi chú"],
           v2Data.use
@@ -6114,6 +6419,87 @@
             );
       }
 
+
+      // Cloud-only analytical enhancements. No new endpoints or writes.
+      const cloudActive = dfActive;
+      const cloudSum = (rows,key) => rows.reduce((n,r)=>n+(Number(r[key])||0),0);
+      const cloudReady = path => !!lastSQL && !failedReads.has(path);
+      const cloudTable = (heads,rows) => `<div class="table-wrap"><table><thead><tr>${heads.map(h=>`<th>${safe(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${safe(String(v??'—'))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${heads.length}">Chưa có bản ghi</td></tr>`}</tbody></table></div>`;
+      let cloudBarnTab='Tổng quan',cloudBarnLast=null;
+      const originalBarn=openBarn;
+      openBarn=function(id){
+        if(cloudBarnLast!==id){cloudBarnTab='Tổng quan';cloudBarnLast=id;}
+        originalBarn(id);
+        const b=db.barns.find(x=>+x.id===+id), el=$('barnDetailContent');if(!b||!el)return;
+        const fl=dfBarnRows(db.flocks,Number(id)), active=fl.filter(cloudActive), belongs=r=>fl.some(f=>+f.id===+r.MaDan), total=cloudSum(active,'count');
+        const health=dfEvents.filter(belongs), latest=active.map(f=>health.filter(r=>+r.MaDan===+f.id).sort((a,b)=>dfDate(b.NgayGhiNhan).localeCompare(dfDate(a.NgayGhiNhan))||(+b.MaTheoDoi||0)-(+a.MaTheoDoi||0))[0]).filter(Boolean);
+        const use=v2Data?.use.filter(belongs)||[], env=dfEnvironments.filter(r=>+r.MaChuong===+id), tx=db.transactions.filter(r=>fl.some(f=>+f.id===+r.flockId));
+        const tabs=['Tổng quan','Lứa nuôi','Thức ăn','Sức khỏe','Môi trường','Chăm sóc','Tài chính','Nhật ký hoạt động'];
+        const metric=(label,value)=>`<div class="detail-box"><small>${safe(label)}</small><b>${safe(String(value))}</b></div>`;
+        let body='';
+        switch(cloudBarnTab){
+        case 'Tổng quan': body=`<div class="detail-grid">${metric('Số con đang nuôi',num(total))}${metric('Sử dụng sức chứa',b.capacity?Math.round(total/b.capacity*100)+'%':'—')}${metric('Lứa đang nuôi',active.length)}${metric('Lứa kết thúc',fl.length-active.length)}${metric('Sức khỏe / vật tư','Xem theo lứa')}</div>${b.capacity&&total>b.capacity?'<p class="notice">Cảnh báo: vượt sức chứa.</p>':''}`;break;
+        case 'Lứa nuôi':body=cloudTable(['Lứa','Ngày nhập','Tại chuồng','Tổng lứa','Chưa phân bổ','Trạng thái'],fl.map(f=>[f.name,f.date,num(f.count),num(f.totalCount),dfActive(f)?num(f.unassigned):'—',f.status]));break;
+        case 'Thức ăn':body=v2Data?cloudTable(['Ngày','Lứa','Vật tư','Số lượng'],use.map(r=>[dfDate(r.Ngay),dfFlockName(r.MaDan),db.feed.find(f=>+f.id===+r.MaThucAn)?.name||r.MaThucAn,num(r.SoLuong)+' '+r.DonVi])):'Chưa tải được dữ liệu';break;
+        case 'Sức khỏe':body=smartLoaded.events?cloudTable(['Ngày','Lứa','Đang bệnh','Chết mới','Ghi chú'],health.map(r=>[dfDate(r.NgayGhiNhan),dfFlockName(r.MaDan),r.SoConBenh,r.SoConChet,r.GhiChu])):'Chưa tải được dữ liệu';break;
+        case 'Môi trường':body=smartLoaded.environment?cloudTable(['Ngày','Nhiệt độ','Độ ẩm','Độ sạch'],env.map(r=>[dfDate(r.NgayDo),r.NhietDo,r.DoAm,r.DoSach??'Chưa có dữ liệu'])):'Chưa tải được dữ liệu';break;
+        case 'Chăm sóc':body=cloudTable(['Ngày','Nội dung','Lứa','Trạng thái'],[...db.health.filter(r=>fl.some(f=>+f.id===+r.flockId)).map(r=>[r.date,r.title,r.flock,r.status]),...dfVaccines.filter(belongs).map(r=>[dfDate(r.NgayTiem),r.TenVacXin,dfFlockName(r.MaDan),'Đã ghi nhận'])]);break;
+        case 'Tài chính':body=smartLoaded.finance?cloudTable(['Ngày','Nội dung','Loại','Số tiền'],tx.map(r=>[r.date,r.title,r.type==='income'?'Thu':'Chi',money(r.amount)])):'Chưa tải được dữ liệu';break;
+        default:body='<p>Lịch sử nghiệp vụ, không phải nhật ký chỉnh sửa.</p>'+cloudTable(['Ngày','Hoạt động','Lứa'],[...use.map(r=>[dfDate(r.Ngay),'Xuất vật tư',dfFlockName(r.MaDan)]),...health.map(r=>[dfDate(r.NgayGhiNhan),'Sức khỏe',dfFlockName(r.MaDan)]),...env.map(r=>[dfDate(r.NgayDo),'Môi trường','—'])].sort((a,b)=>b[0].localeCompare(a[0])));
+        }
+        if(['Thức ăn','Sức khỏe','Chăm sóc','Tài chính','Nhật ký hoạt động'].includes(cloudBarnTab))body='<p class="df-help">Dữ liệu theo hồ sơ lứa liên kết, không phải số liệu riêng của chuồng; một lứa có thể xuất hiện ở nhiều chuồng. Không cộng gộp các bảng này giữa các chuồng.</p>'+body;
+        const panel=document.createElement('section');panel.className='card';panel.style.marginTop='16px';panel.innerHTML=`<h3>Thông tin vận hành chuồng</h3><div class="head-actions" style="flex-wrap:wrap;margin:12px 0">${tabs.map(t=>`<button type="button" class="btn ${t===cloudBarnTab?'btn-primary':''}" data-cloud-tab="${safe(t)}">${safe(t)}</button>`).join('')}</div>${body}`;el.append(panel);panel.querySelectorAll('[data-cloud-tab]').forEach(btn=>btn.onclick=()=>{cloudBarnTab=btn.dataset.cloudTab;openBarn(id);});
+      };
+      const oldDashboard=renderDashboard;
+      function calculateHealthSummary(flocks, events) {
+        const active = flocks.filter(f => cloudActive(f) && Number(f.count)>0);
+        const latest = new Map();
+        for (const e of events) {
+          const key=String(e.MaDan), date=Date.parse(e.NgayGhiNhan);
+          if (!Number.isFinite(date) || date > Date.now()) continue;
+          const prev=latest.get(key);
+          if (!prev || date>Date.parse(prev.NgayGhiNhan) || (date===Date.parse(prev.NgayGhiNhan) && Number(e.MaTheoDoi||0)>=Number(prev.MaTheoDoi||0))) latest.set(key,e);
+        }
+        let covered=0, sick=0, tracked=0;
+        for(const f of active){
+          const e=latest.get(String(f.id)), n=Number(f.count);
+          if(!e || e.SoConBenh==null || e.SoConBenh==='' || !Number.isFinite(Number(e.SoConBenh)) || Number(e.SoConBenh)<0 || Number(e.SoConBenh)>n) continue;
+          covered+=n; sick+=Number(e.SoConBenh); tracked++;
+        }
+        return {covered,sick,tracked,total:active.length,rate:covered?100*(covered-sick)/covered:null};
+      }
+      function updateHealthSummary(){
+        const ready=smartLoaded.flocks && smartLoaded.events;
+        const h=ready?calculateHealthSummary(db.flocks,dfEvents):null;
+        const value=h?.rate!=null?h.rate.toFixed(1).replace('.',',')+'%':'—';
+        const note=!ready?'Chưa tải được dữ liệu sức khỏe':!h.covered?'Chưa có ghi nhận sức khỏe':`Đã theo dõi ${h.tracked}/${h.total} đàn · ${num(h.covered)} con`;
+        for(const id of ['statHealth','dfHealthRate']) if($(id)) $(id).textContent=value;
+        for(const id of ['statHealthCoverage','dfHealthCoverage']) if($(id)) $(id).textContent=note;
+        if($('dfSickTotal')) $('dfSickTotal').textContent=h?.covered?num(h.sick):'—';
+      }
+      renderDashboard=function(){oldDashboard();const active=db.flocks.filter(cloudActive),total=cloudSum(active,'count');$('statDucks').textContent=smartLoaded.flocks?num(total):'—';updateHealthSummary();if(!smartLoaded.finance){for(const id of ['statCost','statProfit','finRevenue','finCosts','finProfit'])$(id).textContent='—';}};
+      const oldViewFlock=viewFlock;
+      viewFlock=function(id){oldViewFlock(id);const f=db.flocks.find(x=>+x.id===+id);if(!f)return;const growth=(v2Data?.growth||[]).filter(r=>+r.MaDan===+id).sort((a,b)=>dfDate(b.Ngay).localeCompare(dfDate(a.Ngay))),plan=v2Data?.plans.find(r=>+r.MaDan===+id),tx=db.transactions.filter(r=>+r.flockId===+id),inc=cloudSum(tx.filter(r=>r.type==='income'),'amount'),cost=cloudSum(tx.filter(r=>r.type==='expense'),'amount'),kg=plan?Number(plan.SoCon)*Number(plan.CanNang):0;const div=document.createElement('div');div.className='full';div.innerHTML='<h3>Tiến độ và hiệu quả lứa nuôi</h3>'+cloudTable(['Chỉ số','Giá trị'],[['Phân bổ theo chuồng',dfLocations(f)],['Số con chưa phân bổ',dfActive(f)?num(dfFree(f)):'—'],['Số ngày từ nhập đàn',f.date?Math.max(0,smartDays(smartDay(),f.date)):'—'],['Cân nặng gần nhất',growth.length?growth[0].CanNang+' kg':'—'],['Ngày xuất dự kiến',plan?dfDate(plan.Ngay):'—'],['Thu đã ghi nhận',smartLoaded.finance?money(inc):'—'],['Chi đã ghi nhận',smartLoaded.finance?money(cost):'—'],['Doanh thu dự kiến',plan&&kg>0?money(kg*plan.Gia):'—'],['Giá hòa vốn/kg',smartLoaded.finance&&plan&&kg>0?money(Math.max(0,cost+Number(plan.ChiPhiThem||0)-inc)/kg):'—']])+ '<p>Chỉ tính giao dịch liên kết mã đàn; không bao gồm chi phí chung chưa phân bổ.</p>'+cloudTable(['Ngày','Cân nặng','Mục tiêu'],growth.map(r=>[dfDate(r.Ngay),r.CanNang,r.MucTieu]));$('formFields').append(div);};
+
+      // Draw only after layout is available; coalesce repeated requests in one frame.
+      let chartPaintFrame = 0;
+      function scheduleChartPaint() {
+        if (chartPaintFrame) return;
+        chartPaintFrame = requestAnimationFrame(() => {
+          chartPaintFrame = 0;
+          drawFinanceChart();
+          drawDuckAreaChart();
+          drawExpensePieChart();
+        });
+      }
+      const chartLayoutObserver = new ResizeObserver(scheduleChartPaint);
+      for (const id of ["financeChart", "financeChart2", "duckAreaChart", "expensePieChart"]) {
+        const canvas = $(id);
+        if (canvas) chartLayoutObserver.observe(canvas.parentElement);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) scheduleChartPaint();
+      });
       v2Init();
       growthReset();
       khoiTaoDuLieuSQL();
@@ -6129,7 +6515,7 @@
           document.activeElement?.matches(
             "input,select,textarea,[contenteditable=true]",
           ) ||
-          Date.now() - lastEdit < 120000
+          Date.now() - lastEdit < 30000
         )
           return;
         khoiTaoDuLieuSQL();
@@ -6147,8 +6533,622 @@
       window.addEventListener("offline", () =>
         setConnection("Mất kết nối mạng", "Dữ liệu có thể cũ.", "error"),
       );
-      setInterval(autoSync, 120000);
+      setInterval(autoSync, 60000);
       setInterval(smartRender, 60000);
     </script>
-  </body>
+    <style>
+      .legend .profit-legend:before {
+        background: #3260a8 !important;
+      }
+      #iotHistory select {
+        font: inherit;
+        padding: 9px 12px;
+        border: 1px solid #dce5df;
+        border-radius: 10px;
+        background: white;
+      }
+      #sensorBox {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 19px 22px;
+        background: linear-gradient(110deg, #effbf6, #fff);
+        border: 1px solid #c4e7da;
+        border-left: 5px solid #078269;
+        border-radius: 18px;
+        margin: 0 0 18px;
+        color: #104739;
+      }
+      #sensorBox b {
+        display: block;
+        font-size: 24px;
+        line-height: 1.4;
+        font-variant-numeric: tabular-nums;
+      }
+      #sensorBox small,
+      #sensorBarn,
+      #sensorTime {
+        font-size: 13px;
+        color: #48675f;
+        margin-top: 5px;
+      }
+      .sensorMini {
+        background: #eff9f5;
+        color: #155741;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      @media (max-width: 600px) {
+        #sensorBox > div:first-child,
+        #sensorBox > div:last-child {
+          width: 100%;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const el = (id) => document.getElementById(id);
+        let d = null,
+          state = "Đang kiểm tra…",
+          color = "#546862",
+          timer,
+          busy = false;
+        function paint() {
+          const barn =
+            d && db.barns.find((b) => Number(b.id) === Number(d.MaChuong));
+          const t = d ? Number(d.NhietDo).toLocaleString("vi-VN") + " °C" : "—";
+          const h = d ? Number(d.DoAm).toLocaleString("vi-VN") + " %" : "—";
+          const time = d
+            ? new Date(d.ThoiGianDo).toLocaleString("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+                hour12: false,
+              })
+            : "";
+          el("sensorT").textContent = t;
+          el("sensorH").textContent = h;
+          el("sensorBarn").textContent = d
+            ? (barn?.name || "Mã chuồng " + d.MaChuong) + " · " + d.MaThietBi
+            : "Cảm biến DHT11";
+          el("sensorStatus").textContent = "● " + state;
+          el("sensorStatus").style.color = color;
+          el("sensorTime").textContent = d
+            ? "Lần đo cuối · " + time
+            : "Tự kiểm tra mỗi 15 giây";
+          document.querySelectorAll(".sensorMini").forEach((x) => {
+            x.textContent = !d
+              ? state
+              : Number(x.dataset.bid) === Number(d.MaChuong)
+                ? "IoT · " + state + " · " + t + " · " + h + " · " + time
+                : "Chưa có cảm biến liên kết";
+          });
+        }
+        const obs = new MutationObserver(paint);
+        for (const id of ["barnList", "barnDetailContent"])
+          if (el(id)) obs.observe(el(id), { childList: true });
+        async function poll() {
+          clearTimeout(timer);
+          if (document.hidden || busy) return;
+          busy = true;
+          const ctrl = new AbortController(),
+            timeout = setTimeout(() => ctrl.abort(), 12000);
+          try {
+            const r = await fetch(API_URL + "/iot/moitruong", {
+              cache: "no-store",
+              signal: ctrl.signal,
+            });
+            if (!r.ok) throw Error("HTTP " + r.status);
+            const j = await r.json(),
+              x = j.data;
+            if (
+              !j.success ||
+              (x !== null &&
+                (!x ||
+                  !Number.isFinite(Date.parse(x.ThoiGianDo)) ||
+                  !Number.isInteger(Number(x.MaChuong)) ||
+                  ![x.NhietDo, x.DoAm].every(
+                    (v) => v != null && Number.isFinite(Number(v)),
+                  )))
+            )
+              throw Error();
+            d = x;
+            if (!historyChart) loadHistory();
+            if (!dailyLoaded) loadDaily();
+            const live = !!x && j.online === true;
+            state = !d
+              ? "Chưa có số đo"
+              : live
+                ? "Đang trực tuyến"
+                : "Thiết bị ngoại tuyến";
+            color = live ? "#007455" : d ? "#b03738" : "#546862";
+          } catch (err) {
+            state = "Không tải được số đo";
+            if (!historyChart) el("iotHistoryNote").textContent = "Chưa tải được số đo IoT: " + err.message;
+            color = "#955007";
+          } finally {
+            clearTimeout(timeout);
+            busy = false;
+            timer = setTimeout(poll, 15000);
+            paint();
+          }
+        }
+        let historyChart, historyBusy = false, dailyBusy = false, dailyRows = [], dailyKey = "", dailyLoaded = false;
+        const vnDate = (ms) => new Date(ms + 7*3600000).toISOString().slice(0,10);
+        const vnTime = (ms) => new Date(ms).toLocaleTimeString("vi-VN", {timeZone:"Asia/Ho_Chi_Minh",hour12:false});
+        el("iotDailyDate").value = vnDate(Date.now());
+        el("iotDailyDate").max = vnDate(Date.now());
+        el("dfEnvTime").value = vnTime(Date.now()).slice(0,5);
+        const slotStoreKey = "duckfarm-iot-slots-v1";
+        let slotStore = {};
+        try { slotStore = JSON.parse(localStorage.getItem(slotStoreKey)||"{}") || {}; } catch {}
+        window.duckSlotRows = () => Object.values(slotStore);
+        function syncSlots(){
+          if(!d || !dailyLoaded) return;
+          const now=Date.now(), today=vnDate(now);
+          const dates=[...new Set([today,el("iotDailyDate").value])].filter(x=>x >= "2026-12-23" && x<=today);
+          const candidates=[...dailyRows,d].filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));
+          for(const date of dates) for(const slot of ["00:00","07:00","13:00"]){
+            const target=Date.parse(date+"T"+slot+":00+07:00"); if(target>now)continue;
+            const tag="[IoTSlot "+date+" "+slot+" "+String(d.MaThietBi)+"]";
+            const key=String(d.MaChuong)+"/"+tag;
+            const found=candidates.filter(x=>Date.parse(x.ThoiGianDo)<=target).sort((a,b)=>Date.parse(b.ThoiGianDo)-Date.parse(a.ThoiGianDo))[0];
+            const old=slotStore[key];
+            if (dfEnvironments.some(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag))) continue;
+            if(old && (!found || (old.stamp!=null && old.stamp>=Date.parse(found.ThoiGianDo))))continue;
+            const stamp=found?Date.parse(found.ThoiGianDo):null;
+            slotStore[key]={NgayDo:date,MaChuong:d.MaChuong,slot,tag,stamp,NhietDo:found?Number(found.NhietDo):null,DoAm:found?Number(found.DoAm):null,DoSach:"Chưa có dữ liệu",source:found? vnDate(stamp)+" "+vnTime(stamp)+(target-stamp>900000?" · Số đo cũ":" · Tự động"):"Chưa có số đo"};
+          }
+          try{localStorage.setItem(slotStoreKey,JSON.stringify(slotStore));}catch{el("iotDailyNote").textContent="Không lưu được nhật ký trên trình duyệt.";}
+          if(typeof dfRenderRecords==="function")dfRenderRecords();
+        }
+        const pendingClean = new Set();
+        const uncertainClean = new Set();
+        async function saveSlotClean(found, button){
+          const key=found.MaChuong+"/"+found.tag;
+          if(pendingClean.has(key)||uncertainClean.has(key))return;
+          if(!yeuCauDangNhap())return;
+          if(!lastSQL || loadingSQL || failedReads.size || !smartLoaded.environment){toast("Chưa đồng bộ dữ liệu. Vui lòng chờ kết nối ổn định.");return;}
+          const choice=window.prompt("Chỉ xác nhận độ sạch của chuồng. Nhập 1 = Sạch, 2 = Bẩn. Nhiệt độ và độ ẩm được giữ nguyên.", "");
+          if(choice===null)return;
+          const clean=choice.trim()==="1"?"Sạch":choice.trim()==="2"?"Bẩn":null;
+          if(!clean){toast("Vui lòng nhập 1 hoặc 2.");return;}
+          if(!window.confirm("Bạn đã chắc chắn về tình trạng môi trường chuồng trại chưa?\n"+found.NgayDo+" · "+found.slot+" · "+clean+"\nChỉ được xác nhận một lần. Sau khi lưu không thể sửa lại trên giao diện."))return;
+          pendingClean.add(key);button.disabled=true;
+          try{
+            const rows=await goiAPI("/moitruong");
+            dfEnvironments=rows;
+            if(rows.some(e=>Number(e.MaChuong)===Number(found.MaChuong)&&String(e.GhiChu||"").includes(found.tag))){toast("Khung giờ này đã được xác nhận.");return;}
+            uncertainClean.add(key);
+            await goiAPI("/moitruong","POST",{MaChuong:Number(found.MaChuong),NgayDo:found.NgayDo,NhietDo:found.NhietDo,DoAm:found.DoAm,DoSach:clean,GhiChu:found.tag+" Do thuc te: "+found.source});
+            dfEnvironments.push({...found,DoSach:clean,GhiChu:found.tag});
+            toast("Đã xác nhận độ sạch. Không thể sửa lại.");
+            await dfLoadRecords();
+          }catch(err){toast("Chưa xác nhận được kết quả: "+err.message+". Kiểm tra lịch sử trước khi thử lại.");}
+          finally{pendingClean.delete(key);renderDaily();dfRenderRecords();}
+        }
+        function renderDaily(){
+          const date=el("iotDailyDate").value,body=el("iotDailyRows"); body.replaceChildren();
+          for(const slot of ["00:00","07:00","13:00"]){
+            const target=Date.parse(date+"T"+slot+":00+07:00"), tag=d?"[IoTSlot "+date+" "+slot+" "+String(d.MaThietBi)+"]":"";
+            const found=d?slotStore[String(d.MaChuong)+"/"+tag]:null;
+            const saved=found&&dfEnvironments.find(e=>Number(e.MaChuong)===Number(d.MaChuong)&&String(e.GhiChu||"").includes(tag));
+            const tr=body.insertRow();
+            for(const v of [slot,found?.source||(target>Date.now()?"Chưa đến giờ":"Chưa có dữ liệu"),(saved?.NhietDo??found?.NhietDo)!=null?(saved?.NhietDo??found.NhietDo)+" °C":"—",(saved?.DoAm??found?.DoAm)!=null?(saved?.DoAm??found.DoAm)+" %":"—",saved?.DoSach||"Chưa có dữ liệu"])tr.insertCell().textContent=typeof v==="string"?v.replace(/ · IoT$/," · Tự động"):v;
+            const cell=tr.insertCell();
+            if(found?.stamp!=null&&!saved){const b=document.createElement("button");b.type="button";b.className="btn";const key=found.MaChuong+"/"+found.tag;b.disabled=pendingClean.has(key)||uncertainClean.has(key)||!smartLoaded.environment;b.textContent=uncertainClean.has(key)?"Kiểm tra kết quả lưu":pendingClean.has(key)?"Đang lưu…":"Cập nhật độ sạch";b.onclick=()=>saveSlotClean({...found},b);cell.append(b);}else cell.textContent=saved?"Đã xác nhận":"—";
+          }
+        }
+        async function loadDaily(){
+          if(!d||dailyBusy||document.hidden)return;
+          const key=String(d.MaChuong)+"/"+String(d.MaThietBi);
+          if(key!==dailyKey){dailyLoaded=false;dailyRows=[];dailyKey=key;}
+          dailyBusy=true;
+          el("iotDailyBarn").value=(db.barns.find(b=>Number(b.id)===Number(d.MaChuong))?.name||"Mã chuồng "+d.MaChuong)+" · "+d.MaThietBi;
+          try{const q=new URLSearchParams({hours:"168",maChuong:String(d.MaChuong),maThietBi:String(d.MaThietBi)}); const r=await fetch(API_URL+"/iot/moitruong/lichsu?"+q,{cache:"no-store",signal:AbortSignal.timeout(15000)}); if(!r.ok)throw Error();const j=await r.json();if(!j.success||!Array.isArray(j.data))throw Error();dailyRows=j.data.filter(x=>Number.isFinite(Date.parse(x.ThoiGianDo))&&[x.NhietDo,x.DoAm].every(v=>v!=null&&Number.isFinite(Number(v))));dailyLoaded=true;el("iotDailyNote").textContent="Có thể xác nhận số đo trong 7 ngày gần nhất.";}catch{dailyLoaded=false;dailyRows=[];el("iotDailyNote").textContent="Không tải được lịch sử đo.";}finally{dailyBusy=false;syncSlots();renderDaily();}
+        }
+        el("iotDailyDate").addEventListener("change",()=>{syncSlots();renderDaily();});
+        setInterval(loadDaily,60000);
+        setInterval(renderDaily,5000);
+        renderDaily();
+        function gapPoints(rows,key){const out=[]; for(const r of rows){const x=Date.parse(r.ThoiGianDo); if(out.length && x-out[out.length-1].x>15*60000)out.push({x:out[out.length-1].x+1,y:null});out.push({x,y:Number(r[key])});}return out;}
+        async function loadHistory() {
+          if (historyBusy || document.hidden || !d) return;
+          historyBusy = true;
+          const hours = el("iotHours").value,
+            note = el("iotHistoryNote");
+          try {
+            const q = new URLSearchParams({
+              hours,
+              maChuong: String(d.MaChuong),
+              maThietBi: String(d.MaThietBi),
+            });
+            let r = await fetch(API_URL + "/iot/moitruong/lichsu?" + q, {
+              cache: "no-store",
+              signal: AbortSignal.timeout(15000),
+            });
+            // Compatibility with older APIs that only accept 24/168 hours.
+            if (hours === "1" && [400, 422].includes(r.status)) {
+              q.set("hours", "24");
+              r = await fetch(API_URL + "/iot/moitruong/lichsu?" + q, {
+                cache: "no-store", signal: AbortSignal.timeout(15000),
+              });
+            }
+            if (!r.ok) throw Error("HTTP " + r.status);
+            const j = await r.json();
+            if (!j.success || !Array.isArray(j.data))
+              throw Error("Invalid data");
+            if (el("iotHours").value !== hours) return;
+            const end = Date.now(), start = end - Number(hours) * 3600000;
+            const rows = j.data
+              .filter(
+                (x) =>
+                  Number.isFinite(Date.parse(x.ThoiGianDo)) &&
+                  Date.parse(x.ThoiGianDo) >= start && Date.parse(x.ThoiGianDo) <= end &&
+                  x.NhietDo != null &&
+                  x.DoAm != null &&
+                  Number.isFinite(Number(x.NhietDo)) &&
+                  Number.isFinite(Number(x.DoAm)),
+              )
+              .sort(
+                (a, b) => Date.parse(a.ThoiGianDo) - Date.parse(b.ThoiGianDo),
+              );
+            if (historyChart) {
+              historyChart.destroy();
+              historyChart = null;
+            }
+            note.textContent = rows.length
+              ? "" +
+                rows.length +
+                " lần đo · " +
+                (hours === "168" ? "7 ngày" : hours + " giờ") +
+                " gần đây"
+              : "Chưa có số đo trong khoảng đã chọn.";
+            if (!rows.length) return;
+            historyChart = new Chart(el("iotChart"), {
+              type: "line",
+              data: {
+                datasets: [
+                  {
+                    label: "Nhiệt độ (°C)",
+                    data: gapPoints(rows,"NhietDo"),
+                    spanGaps: false,
+                    borderColor: "#e89a39",
+                    yAxisID: "t",
+                    pointRadius: 2,
+                  },
+                  {
+                    label: "Độ ẩm (%)",
+                    data: gapPoints(rows,"DoAm"),
+                    spanGaps: false,
+                    borderColor: "#3260a8",
+                    yAxisID: "h",
+                    pointRadius: 2,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins:{tooltip:{callbacks:{title:items=>items.length?new Date(items[0].parsed.x).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}):""}}},
+                scales: {
+                  t: { position: "left" },
+                  h: {
+                    position: "right",
+                    min: 0,
+                    max: 100,
+                    grid: { drawOnChartArea: false },
+                  },
+                  x: { type:"linear", min:start,max:end,ticks:{maxTicksLimit:7,callback:v=>new Date(v).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} },
+                },
+              },
+            });
+          } catch (e) {
+            if (el("iotHours").value !== hours) return;
+            note.textContent =
+              "Không tải được lịch sử đo." +
+              (historyChart
+                ? " Biểu đồ đang hiển thị dữ liệu lần tải trước."
+                : "");
+          } finally {
+            historyBusy = false;
+            if (el("iotHours").value !== hours) loadHistory();
+          }
+        }
+        el("iotHours").addEventListener("change", () => {
+          if (historyChart) { historyChart.destroy(); historyChart = null; }
+          el("iotHistoryNote").textContent = "Đang tải lịch sử đo…";
+          loadHistory();
+        });
+        setInterval(loadHistory, 30000);
+        document.addEventListener("visibilitychange", poll);
+        poll();
+      })();
+    </script>
+  <script>
+(()=>{
+const master=$('barnMaster'), detail=$('barnDetail'), dialog=$('barnFormDialog');
+let listScroll=0, saving=false;
+window.showBarnForm=()=>{if(yeuCauDangNhap())dialog.showModal();};
+window.saveBarnForm=async()=>{if(saving)return;saving=true;const btn=$('barnSave');btn.disabled=true;btn.textContent='Đang lưu…';try{await addBarn();if(!$('newBarnName').value.trim())dialog.close();}finally{saving=false;btn.disabled=false;btn.textContent='Lưu chuồng';}};
+const active=dfActive;
+const info=b=>{const n=dfBarnTotal(db.flocks,b.id);return {n,used:n>0};};
+renderBarns=function(){const list=$('barnList');if(!list)return;const rows=db.barns.map(b=>({...b,...info(b)}));const ready=smartLoaded.flocks;const cap=rows.reduce((n,b)=>n+(+b.capacity||0),0),total=rows.reduce((n,b)=>n+b.n,0),used=rows.filter(b=>b.used).length;const stats=[['Tổng số chuồng',lastSQL&&!failedReads.has('/chuongtrai')?rows.length:'—'],['Đang sử dụng',ready?used:'—'],['Chuồng trống',ready?rows.length-used:'—'],['Sử dụng sức chứa',ready&&cap?Math.round(total/cap*100)+'%':'—']];$('barnStats').innerHTML=stats.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');const q=$('barnSearch').value.trim().toLocaleLowerCase('vi'),status=$('barnStatus').value;list.innerHTML=rows.filter(b=>[b.name,b.breed,b.location].join(' ').toLocaleLowerCase('vi').includes(q)&&(!status||(ready&&(status==='active'?b.used:!b.used)))).map(b=>`<article class="card barn-tile"><div class="card-head"><div><h3>🏠 ${safe(b.name)}</h3><small>${safe(b.location||'Chưa cập nhật vị trí')}</small></div>${badge(!ready?'Chưa có dữ liệu':b.used?'Đang nuôi':'Chưa có đàn')}</div><div>${safe(b.breed)}</div><div><b>${ready?num(b.n):'—'}</b> / ${b.capacity?num(b.capacity):'—'} con</div>${ready&&b.capacity?`<progress max="100" value="${Math.min(100,b.n/b.capacity*100)}" aria-label="Tỷ lệ sử dụng sức chứa"></progress><small>${Math.round(b.n/b.capacity*100)}% sức chứa</small>`:''}${ready&&b.capacity&&b.n>b.capacity?'<p class="notice">Vượt sức chứa</p>':''}<div class="sensorMini" data-bid="${Number(b.id)}"></div><button class="btn btn-primary" onclick="openBarn(${Number(b.id)})">Xem chi tiết →</button></article>`).join('')||'<div class="empty">Không có chuồng phù hợp hoặc chưa tải được dữ liệu.</div>';if(selectedBarnId!==null&&!db.barns.some(b=>+b.id===+selectedBarnId))backBarn();};
+$('barnSearch').addEventListener('input',renderBarns);$('barnStatus').addEventListener('change',renderBarns);
+window.backBarn=()=>{selectedBarnId=null;master.classList.remove('hide');detail.classList.add('hide');$('crumbTitle').textContent='Quản lý chuồng trại';requestAnimationFrame(()=>window.scrollTo(0,listScroll));};
+const oldOpen=openBarn;
+openBarn=function(id){const b=db.barns.find(b=>+b.id===+id);if(!b)return;const entering=detail.classList.contains('hide')||+selectedBarnId!==+id;if(entering)listScroll=window.scrollY;oldOpen(id);master.classList.add('hide');detail.classList.remove('hide');const el=$('barnDetailContent');el.classList.remove('empty');const header=el.querySelector('.card-head');if(header){const p=header.querySelector('p');if(p)p.textContent=[b.breed,b.location||'Chưa cập nhật vị trí',b.capacity?num(b.capacity)+' con sức chứa':'Chưa cập nhật sức chứa'].join(' · ');}const panel=el.lastElementChild;if(panel&&panel.tagName==='SECTION'){const tabs=panel.querySelector('.head-actions');if(tabs)tabs.classList.add('barn-tabs');const selected=panel.querySelector('[data-cloud-tab].btn-primary')?.dataset.cloudTab;const nodes=[...el.children];const flockBlocks=nodes.filter(n=>n!==header&&n!==panel&&!n.classList.contains('sensorMini'));if(selected==='Lứa nuôi'){for(const n of flockBlocks)panel.append(n);}else{for(const n of flockBlocks)n.remove();}if(selected!=='Tổng quan')el.querySelector(':scope > .sensorMini')?.remove();} $('crumbTitle').textContent='Quản lý chuồng trại / '+b.name;if(entering)window.scrollTo(0,0);};
+const oldNavigate=navigate;navigate=function(page){oldNavigate(page);if(page==='barns'){selectedBarnId=null;master.classList.remove('hide');detail.classList.add('hide');renderBarns();window.scrollTo(0,0);}};
+renderBarns();
+})();
+</script><script>
+(()=>{
+const app=document.querySelector('.app'), sidebar=$('sidebar'), mobile=$('mobileMenu'), toggle=document.createElement('button');
+toggle.id='sidebarToggle';toggle.type='button';toggle.setAttribute('aria-controls','sidebar');const chevron=document.createElement('span');chevron.className='df-sidebar-chevron';chevron.setAttribute('aria-hidden','true');toggle.append(chevron);mobile.after(toggle);
+for(const b of $('nav').querySelectorAll('button')){
+ const ico=b.querySelector('.ico'), label=b.textContent.trim().replace(ico.textContent,'').trim(), span=document.createElement('span');
+ span.className='nav-text';span.textContent=label;b.replaceChildren(ico,span);b.title=label;b.setAttribute('aria-label',label);
+}
+let collapsed=false;try{collapsed=localStorage.getItem('df-sidebar-collapsed')==='1'}catch{}
+function applySidebar(){app.classList.toggle('sidebar-collapsed',collapsed);toggle.setAttribute('aria-expanded',String(!collapsed));toggle.title=collapsed?'Mở rộng thanh điều hướng':'Thu gọn thanh điều hướng';toggle.setAttribute('aria-label',toggle.title);}
+toggle.onclick=()=>{collapsed=!collapsed;applySidebar();try{localStorage.setItem('df-sidebar-collapsed',collapsed?'1':'0')}catch{}setTimeout(scheduleChartPaint,200);};applySidebar();
+const overlay=document.createElement('button');overlay.type='button';overlay.className='df-mobile-overlay';overlay.hidden=true;overlay.setAttribute('aria-label','Đóng menu');document.body.append(overlay);
+function mobileState(){overlay.hidden=!sidebar.classList.contains('open');mobile.setAttribute('aria-expanded',String(!overlay.hidden));}
+mobile.setAttribute('aria-controls','sidebar');mobile.onclick=()=>{sidebar.classList.toggle('open');mobileState();};overlay.onclick=()=>{sidebar.classList.remove('open');mobileState();};new MutationObserver(mobileState).observe(sidebar,{attributes:true,attributeFilter:['class']});mobileState();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open'))overlay.click()});
+
+const dialog=document.createElement('dialog');dialog.id='dfBarnAdjust';dialog.setAttribute('aria-labelledby','dfAdjustTitle');
+dialog.innerHTML=`<div class="df-adjust-head"><div><h2 id="dfAdjustTitle">Điều chỉnh lứa nuôi</h2><p id="dfAdjustBarn"></p></div><button type="button" class="close" id="dfAdjustClose" aria-label="Đóng">×</button></div>
+<div class="df-adjust-body"><div id="dfAllocationWarning" class="df-allocation-warning" hidden></div><div class="df-capacity-panel" id="dfCapacityPanel"><div class="df-capacity-top"><div><small>Số lượng dự kiến tại chuồng</small><br><strong id="dfCapacityTotal">—</strong></div><b id="dfCapacityRemaining">—</b></div><progress id="dfCapacityBar" max="100" value="0" aria-label="Mức sử dụng sức chứa"></progress><div id="dfCurrentTotal" class="df-help"></div></div>
+<div class="df-add-panel"><div><p class="df-adjust-sub">Bổ sung vịt chưa phân bổ</p><p class="df-help">Chọn lứa còn vịt chưa đưa vào chuồng; số liệu được tính trên toàn bộ các chuồng.</p></div><div class="df-add-line"><select id="dfChooseFlock" aria-label="Chọn lứa còn vịt chưa phân bổ"></select><button type="button" class="btn btn-primary" id="dfAddFlock">+ Chọn lứa</button></div><p id="dfChooseHint" class="df-help"></p></div>
+<p class="df-adjust-sub">Phân bổ tại chuồng này</p><div id="dfEditRows" class="df-edit-list"></div><p class="df-help">Chỉ sửa số con tại chuồng, không sửa tổng đàn. Để chuyển chuồng, giảm số con hoặc gỡ liên kết tại chuồng nguồn và lưu, sau đó bổ sung số vịt chưa phân bổ tại chuồng đích. Vịt chết hoặc xuất bán phải được ghi nhận riêng.</p><div id="dfAdjustError" role="alert"></div></div>
+<div class="df-adjust-foot"><small id="dfAdjustState" aria-live="polite">Chưa có thay đổi.</small><button class="btn" type="button" id="dfAdjustCancel">Hủy</button><button class="btn btn-primary" type="button" id="dfAdjustSave">Lưu điều chỉnh</button></div>`;
+document.body.append(dialog);
+let session=null,busy=false,needsRefresh=false;
+const rowCount=r=>dfCount(r.count)?Number(r.count):null;
+function changed(){return session?[...session.rows.values()].filter(r=>rowCount(r)!==dfAt(r.original,session.id)).map(r=>({id:r.original.id,count:r.count})):[]}
+function proposedTotal(exclude=null){
+ if(!session)return 0;
+ return [...session.rows.values()].filter(r=>r.original.id!==exclude).reduce((n,r)=>n+(rowCount(r)??0),0);
+}
+function check(){try{const alterations=changed(),result=dfPlan(session.base.flocks,session.base.barns,session.id,alterations);return {alterations,result,error:''}}catch(e){return {alterations:changed(),error:e.message}}}
+function refreshOptions(){
+ const {base,id,rows}=session,b=base.barns.find(x=>x.id===id),select=$('dfChooseFlock'),v=select.value;
+ const candidates=base.flocks.filter(f=>dfKnownActive(f)&&dfFree(f)>0&&!rows.has(f.id)&&(!b.breedKnown||dfKey(b.breed)===dfKey(f.breed)));
+ select.innerHTML='<option value="">'+(candidates.length?'Chọn lứa còn vịt chưa phân bổ…':'Không còn lứa phù hợp chưa phân bổ')+'</option>'+candidates.map(f=>`<option value="${f.id}">${safe(f.name)} · còn ${num(dfFree(f))}/${num(f.count)} con chưa phân bổ</option>`).join('');
+ if(candidates.some(f=>String(f.id)===v))select.value=v;
+ const f=candidates.find(f=>String(f.id)===select.value),room=Math.max(0,b.capacity-proposedTotal());
+ $('dfChooseHint').textContent=f?`Tổng lứa: ${num(f.count)} · Đã phân: ${num(dfAssigned(f))} · Chưa phân: ${num(dfFree(f))} · Có thể bổ sung tối đa: ${num(Math.min(dfFree(f),room))} con theo sức chứa dự kiến.`:(candidates.length?'Chọn lứa để xem số lượng có thể đưa vào chuồng.':'Nếu lứa đã có trong chuồng này, tăng số con ở dòng bên dưới. Hồ sơ lứa mới được tạo tại Quản lý đàn vịt.');
+ $('dfAddFlock').disabled=busy||needsRefresh||!f;
+ select.disabled=busy||needsRefresh||!candidates.length;
+}
+function drawRows(){
+ const {base,id,rows}=session;
+ $('dfEditRows').innerHTML=[...rows.values()].map(r=>{
+  const f=r.original,old=dfAt(f,id),known=dfKnownActive(f),elsewhere=dfAssigned(f)-old;
+  return `<div class="df-allocation-row" data-row="${f.id}"><div class="df-allocation-row-head"><div><b>${safe(f.name)}</b><small>#${f.id} · ${safe(f.breed)} · ${safe(f.status)}</small></div><button type="button" data-remove class="btn df-row-cancel" ${known?'':'disabled'}>${old>0?(rowCount(r)===0?'Hoàn tác gỡ':'Gỡ khỏi chuồng'):'Bỏ lựa chọn'}</button></div>
+  <div class="df-allocation-metrics"><div><small>Tổng số con của lứa</small><b>${num(f.count)}</b></div><div><small>Đã ở chuồng khác</small><b>${num(elsewhere)}</b></div><div><small>Chưa phân bổ sau lưu</small><b data-free>—</b></div></div>
+  <div class="df-allocation-controls"><label>Số con tại chuồng này sau lưu<input type="number" min="0" max="2147483647" step="1" data-count value="${safe(r.count)}" ${known?'':'disabled'} aria-label="Số con tại chuồng của ${safe(f.name)}"></label><div><small>Giới hạn theo lứa và sức chứa</small><b data-limit>—</b><small data-delta></small></div><button type="button" class="btn" data-max ${known?'':'disabled'}>Dùng tối đa</button></div><p data-rowerror class="df-row-error" aria-live="polite"></p></div>`;
+ }).join('')||'<div class="empty">Chưa có lứa đang nuôi. Chọn một lứa còn vịt chưa phân bổ để bắt đầu.</div>';
+ refreshOptions();renderSummary();
+}
+function renderSummary(){
+ if(!session)return;const {base,id,rows}=session,b=base.barns.find(x=>x.id===id),valid=[...rows.values()].every(r=>rowCount(r)!==null),total=valid?proposedTotal():null,cap=b.capacity,over=total!==null&&total>cap;
+ $('dfCapacityTotal').textContent=total===null?'—':num(total)+' / '+num(cap)+' con';
+ $('dfCapacityRemaining').textContent=total===null?'Số lượng chưa hợp lệ':over?'Vượt '+num(total-cap)+' con':'Còn '+num(Math.max(0,cap-total))+' chỗ';
+ $('dfCapacityBar').value=total!==null&&cap>0?Math.min(100,100*total/cap):0;$('dfCapacityPanel').classList.toggle('is-bad',over||!valid||cap<=0);
+ $('dfCurrentTotal').textContent='Hiện tại: '+num(dfBarnTotal(base.flocks,id))+' con · '+[...rows.values()].filter(r=>(rowCount(r)??0)>0).length+' lứa dự kiến';
+ for(const el of $('dfEditRows').querySelectorAll('[data-row]')){
+  const r=rows.get(+el.dataset.row),f=r.original,old=dfAt(f,id),elsewhere=dfAssigned(f)-old,n=rowCount(r);
+  const byFlock=f.count-elsewhere,max=Math.max(0,Math.min(byFlock,cap-proposedTotal(f.id))),remaining=n===null?null:byFlock-n;
+  el.querySelector('[data-free]').textContent=remaining===null?'—':num(remaining)+' con';el.querySelector('[data-free]').classList.toggle('df-negative',remaining!==null&&remaining<0);
+  el.querySelector('[data-limit]').textContent=num(max)+' con tối đa';el.querySelector('[data-delta]').textContent=n===null?'':n===old?'Không đổi':(n>old?'Thêm '+num(n-old):'Trả về chưa phân bổ '+num(old-n))+' con';
+  const err=n===null?'Nhập số nguyên không âm.':n>byFlock?'Vượt số vịt còn lại của lứa.':n>max?'Vượt sức chứa dự kiến.':'';
+  el.querySelector('[data-rowerror]').textContent=err;el.classList.toggle('df-invalid-row',!!err);
+  el.querySelector('[data-max]').disabled=busy||needsRefresh||!dfKnownActive(f)||n===max;el.querySelector('[data-remove]').textContent=old>0?(n===0?'Hoàn tác gỡ':'Gỡ khỏi chuồng'):'Bỏ lựa chọn';
+ }
+ refreshOptions();
+ const plan=check();$('dfAdjustError').textContent=needsRefresh?'Dữ liệu đã thay đổi hoặc chưa xác minh được. Đóng và mở lại để tải số liệu mới.':plan.error;
+ $('dfAdjustState').textContent=plan.alterations.length?plan.alterations.length+' lứa có thay đổi':'Chưa có thay đổi';
+ $('dfAdjustSave').disabled=busy||needsRefresh||base.mode!=='live'||!!plan.error||!plan.alterations.length;
+}
+function close(force=false){if(busy)return;if(!force&&changed().length&&!needsRefresh&&!confirm('Bỏ các thay đổi chưa lưu?'))return;dialog.close();session=null;}
+$('dfAdjustClose').onclick=()=>close();$('dfAdjustCancel').onclick=()=>close();dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+$('dfChooseFlock').onchange=refreshOptions;
+$('dfAddFlock').onclick=()=>{if(!session||busy||needsRefresh)return;const f=session.base.flocks.find(x=>x.id===+$('dfChooseFlock').value);if(!f||session.rows.has(f.id)||!dfKnownActive(f)||dfFree(f)<=0)return;
+ // Zero until the user chooses the amount; never automatically move the entire flock.
+ session.rows.set(f.id,{original:f,count:'0'});drawRows();$('dfEditRows').querySelector('[data-row="'+f.id+'"] [data-count]')?.focus();};
+$('dfEditRows').addEventListener('input',e=>{if(busy||needsRefresh||!e.target.matches('[data-count]'))return;const r=session.rows.get(+e.target.closest('[data-row]').dataset.row);r.count=e.target.value;renderSummary();});
+$('dfEditRows').addEventListener('click',e=>{const btn=e.target.closest('[data-remove],[data-max]');if(!btn||busy||needsRefresh)return;const key=+btn.closest('[data-row]').dataset.row,r=session.rows.get(key),old=dfAt(r.original,session.id);
+ if(btn.hasAttribute('data-max')){const cap=session.base.barns.find(b=>b.id===session.id).capacity;r.count=String(Math.max(0,Math.min(r.original.count-dfAssigned(r.original)+old,cap-proposedTotal(key))));}
+ else if(old>0)r.count=String(rowCount(r)===0?old:0);else session.rows.delete(key);drawRows();});
+window.openBarnAdjust=async id=>{
+ if(currentPage!=='barns'||Number(selectedBarnId)!==Number(id))return;
+ if(busy||dialog.open||!yeuCauDangNhap())return;
+ if(!lastSQL||loadingSQL||activeWrites||failedReads.size||!navigator.onLine){toast('Dữ liệu chưa đồng bộ. Vui lòng chờ tải lại.');return;}
+ busy=true;activeWrites++;
+ try{const base=await dfFresh(),b=base.barns.find(x=>x.id===Number(id));if(!b)throw Error('Không tìm thấy chuồng.');
+  dfApply(base);session={id:b.id,base,rows:new Map(base.flocks.filter(f=>dfAt(f,b.id)>0&&dfActive(f)).map(f=>[f.id,{original:f,count:String(dfAt(f,b.id))}]))};
+  needsRefresh=false;$('dfAdjustBarn').textContent=b.name+' · '+b.breed;
+  const w=$('dfAllocationWarning');w.hidden=base.mode==='live';w.textContent='Máy chủ chưa cài API phân bổ nhiều chuồng. Bạn có thể thử điều chỉnh và xem kết quả dự kiến, nhưng không thể lưu dữ liệu.';
+  busy=false;drawRows();dialog.showModal();
+ }catch(e){toast('Không mở được điều chỉnh: '+e.message);}finally{busy=false;activeWrites--;}
+};
+function setBusy(flag){busy=flag;if(flag){for(const el of dialog.querySelectorAll('button,input,select'))el.disabled=true;$('dfAdjustState').textContent='Đang kiểm tra và lưu…';}else if(session){$('dfAdjustClose').disabled=false;$('dfAdjustCancel').disabled=false;drawRows();}}
+$('dfAdjustSave').onclick=async()=>{
+ if(busy||needsRefresh||!session||session.base.mode!=='live')return;
+ const plan=check();if(plan.error||!plan.alterations.length){renderSummary();return;}
+ if(!tokenConHan()){close(true);yeuCauDangNhap();return;}
+ const base=session.base,id=session.id;
+ setBusy(true);activeWrites++;let sent=false,success=false,msg='';
+ try{
+  const fresh=await dfFresh();if(fresh.mode!=='live'||fresh.revision!==base.revision)throw Error('Dữ liệu đã thay đổi. Hãy kiểm tra lại.');
+  dfPlan(fresh.flocks,fresh.barns,id,plan.alterations);
+  sent=true;await goiAPI('/phanboluanuoi/'+id,'PUT',{revision:base.revision,changes:plan.alterations.map(c=>({id:c.id,count:Number(c.count)}))});
+  const actual=await dfFresh();
+  if(actual.mode!=='live'||plan.alterations.some(c=>{const f=actual.flocks.find(x=>x.id===c.id);return !f||dfAt(f,id)!==Number(c.count);}))throw Error('Không xác minh được kết quả đã lưu.');
+  dfApply(actual);success=true;
+ }catch(e){needsRefresh=true;msg=(sent?'Cần xác minh kết quả trên máy chủ trước khi thử lại. ':'Chưa gửi yêu cầu lưu. ')+e.message;try{dfApply(await dfFresh());}catch{}}
+ finally{activeWrites--;setBusy(false);if(success){close(true);toast('Đã lưu phân bổ và xác minh dữ liệu. Tổng đàn không thay đổi.');}else{$('dfAdjustError').textContent=msg;$('dfAdjustState').textContent='Dừng lưu · tải lại dữ liệu';for(const el of dialog.querySelectorAll('input,select,[data-remove],[data-max],#dfAddFlock,#dfAdjustSave'))el.disabled=true;if(!tokenConHan()){dialog.close();session=null;toast(msg);moDangNhap();}}}
+};
+const renderBarnDetail=openBarn;
+openBarn=function(id){
+ renderBarnDetail(id);const b=db.barns.find(x=>x.id===+id),el=$('barnDetailContent');if(!b||!el)return;
+ const header=el.querySelector('.card-head');const btn=header?.querySelector('button[onclick*="openBarnFlock"]');if(btn){btn.textContent='Điều chỉnh lứa nuôi';btn.classList.add('btn-primary');}
+ const n=dfBarnTotal(db.flocks,b.id);const summary=document.createElement('div');summary.className='df-barn-summary';summary.innerHTML=`<span class="pill ${n>b.capacity?'pill-red':'pill-green'}">${smartLoaded.flocks?num(n):'—'} / ${b.capacity?num(b.capacity):'—'} con</span><span class="df-help">${n>b.capacity?'Vượt '+num(n-b.capacity)+' con':b.capacity?'Còn '+num(b.capacity-n)+' chỗ':'Chưa xác định sức chứa'}</span>`;if(dfAllocationMode==='legacy'){const l=document.createElement('span');l.className='df-help';l.textContent='Dữ liệu từ liên kết cũ · chưa bật phân bổ nhiều chuồng';summary.append(l);}header?.after(summary);
+};
+const oldRenderFlocks=renderFlocks;renderFlocks=function(){oldRenderFlocks();const table=$('flockTable');if(!table)return;const q=($('flockSearch')?.value||'').toLowerCase(),filter=$('flockFilter')?.value||'';const matches=db.flocks.filter(f=>(!q||(f.name+' '+f.breed).toLowerCase().includes(q))&&(!filter||f.status===filter));[...table.querySelectorAll('tr')].forEach((tr,i)=>{const f=matches[i],node=tr.querySelector('.duck-name>div:last-child');if(f&&node){const label=document.createElement('small');label.textContent=dfLocations(f);node.append(label);if(dfActive(f)){const avail=document.createElement('small');avail.className=dfFree(f)>0?'df-unassigned':'df-assigned';avail.textContent='Đã phân '+num(dfAssigned(f))+' · Chưa phân '+num(dfFree(f))+' con';node.append(avail);}}});};
+const oldDash=renderDashboard;renderDashboard=function(){oldDash();const active=db.flocks.filter(dfActive);$('flockCount').textContent=smartLoaded.flocks?num(active.length):'—';$('flockDucks').textContent=smartLoaded.flocks?num(active.reduce((s,f)=>s+f.count,0)):'—';const age=$('dfAvgAge');if(age)age.textContent=smartLoaded.flocks&&active.length?num(Math.round(active.reduce((s,f)=>s+f.age,0)/active.length))+' ngày':'—';const stats=$('page-flocks')?.querySelector('.grid.stats');if(stats){let bar=$('dfFlockDistribution');if(!bar){bar=document.createElement('div');bar.className='df-distribution-strip';bar.id='dfFlockDistribution';stats.after(bar);}bar.textContent=smartLoaded.flocks?'Đã phân vào chuồng: '+num(active.reduce((s,f)=>s+dfAssigned(f),0))+' con · Chưa phân bổ: '+num(active.reduce((s,f)=>s+dfFree(f),0))+' con'+(dfAllocationMode==='legacy'?' · Dữ liệu liên kết cũ':''):'Chưa tải được phân bổ.';}};
+})();
+
+// Flock profile stores total remaining birds only. Barn allocation is a separate transaction.
+const dfOldOpenModal=openModal;let dfFlockFormOriginal=null,dfFlockFormBusy=false,dfFlockFormRevision=null;
+openModal=function(type,item=null){
+ if(dfFlockFormBusy||!yeuCauDangNhap())return;
+ if(type==='flock'&&currentPage!=='flocks')navigate('flocks');
+ const form=$('dataForm');form.onsubmit=saveForm;form.querySelector('.modal-actions').innerHTML='<button type="button" class="btn" onclick="closeModal()">Hủy</button><button type="submit" class="btn btn-primary">Lưu dữ liệu</button>';dfOldOpenModal(type,item);
+ if(type!=='flock')return;
+ dfFlockFormOriginal=item?JSON.parse(JSON.stringify(item)):null;dfFlockFormRevision=dfAllocationRevision;
+ const breed=form.elements.namedItem('breed'),status=form.elements.namedItem('status'),count=form.elements.namedItem('count'),age=form.elements.namedItem('age');
+ $('modalTitle').textContent=item?'Sửa hồ sơ lứa nuôi':'Thêm hồ sơ lứa nuôi';
+ if(!item){count.value='';count.placeholder='Nhập số con thực tế';}
+ const breeds=[...new Map([...Array.from(breed.options).map(o=>o.value),...db.barns.filter(b=>b.breedKnown).map(b=>b.breed),...db.flocks.map(f=>f.breed)].filter(Boolean).map(x=>[dfKey(x),x])).values()];
+ if(item?.breed&&!breeds.includes(item.breed))breeds.push(item.breed);
+ breed.innerHTML='<option value="">Chọn giống vịt</option>'+breeds.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');breed.value=item?.breed||'';
+ if(item?.status&&!Array.from(status.options).some(o=>o.value===item.status)){status.add(new Option(item.status,item.status));status.value=item.status;}
+ count.step='1';count.max='2147483647';age.step='1';age.max='2147483647';
+ count.closest('.field')?.querySelector('label')?.replaceChildren('Tổng số con còn lại của cả lứa *');
+ const info=document.createElement('div');info.className='full df-distribution-strip';$('formFields').append(info);
+ function hint(){const assigned=item?dfAssigned(item):0,done=dfStatus(status.value)==='Đã hoàn thành',n=Number(count.value);info.textContent=(item?dfLocations(item)+' · ':'')+(done?'Lứa hoàn thành không tính sức chứa.':'Đã phân bổ '+num(assigned)+' con · Chưa phân dự kiến '+num(n-assigned)+' con.')+' Chỉ sửa tổng đàn khi hiệu chỉnh hồ sơ/kiểm kê; ghi vịt chết tại Theo dõi sức khỏe. Phân bổ tại Quản lý chuồng trại.'+(dfAllocationMode!=='live'?' Máy chủ chưa bật phân bổ nhiều chuồng.':'');info.style.color=!done&&n<assigned?'#a42c24':'';}
+ for(const e of [status,count])e.addEventListener('input',hint);hint();
+};
+const dfOldCloseModal=closeModal;closeModal=function(){if(!dfFlockFormBusy)dfOldCloseModal();};
+const dfOldSaveForm=saveForm;
+saveForm=async function(e){
+ if(modalType!=='flock')return dfOldSaveForm(e);
+ e.preventDefault();if(dfFlockFormBusy||!yeuCauDangNhap())return;
+ if(dfAllocationMode!=='live'){toast('Cần cài API phân bổ mới trước khi thay đổi hồ sơ lứa.');return;}
+ const form=$('dataForm');if(!form.reportValidity())return;const values=new FormData(form);
+ const count=values.get('count'),age=values.get('age'),name=String(values.get('name')||'').trim(),breed=String(values.get('breed')||'').trim(),status=dfStatus(values.get('status')),date=String(values.get('date')||'');
+ if(!name||!breed||!dfCount(count)||!dfCount(age)||!['Đang nuôi','Sắp xuất bán','Đã hoàn thành'].includes(status)||!date||date>todayISO()){toast('Kiểm tra tên, giống, số lượng nguyên không âm, tuổi, trạng thái và ngày nhập.');return;}
+ const old=dfFlockFormOriginal,savingId=editing===null?null:Number(editing),btn=form.querySelector('button[type=submit]');dfFlockFormBusy=true;btn.disabled=true;btn.textContent='Đang lưu…';activeWrites++;let sent=false;
+ try{
+  const base=await dfFresh(),existing=savingId===null?null:base.flocks.find(f=>f.id===savingId);
+  if(base.mode!=='live'||base.revision!==dfFlockFormRevision||(existing&&JSON.stringify(existing)!==JSON.stringify(old))||(savingId!==null&&!existing))throw Error('Dữ liệu đã thay đổi. Đóng và mở lại biểu mẫu.');
+  if(dfActive({status})&&existing&&Number(count)<dfAssigned(existing))throw Error('Tổng đàn không thể thấp hơn số đã phân bổ. Hãy điều chỉnh phân bổ trước.');
+  if(existing&&existing.allocations.length&&dfKey(existing.breed)!==dfKey(breed))throw Error('Không đổi giống khi lứa còn liên kết chuồng.');
+  if(existing&&!dfActive(existing)&&dfActive({status}))throw Error('Không mở lại lứa đã hoàn thành; cần quy trình khôi phục có xác nhận.');
+  if(existing&&dfActive(existing)&&dfActive({status})&&Number(count)!==existing.count&&!confirm('Xác nhận hiệu chỉnh tổng số con của cả lứa từ '+num(existing.count)+' thành '+num(Number(count))+' con? Thao tác này không chuyển vịt giữa các chuồng và không ghi nhận số chết.'))return;
+  if(existing&&dfActive(existing)&&!dfActive({status})&&!confirm('Kết thúc lứa? Các số đã phân bổ được giữ làm lịch sử và không còn tính sức chứa.'))return;
+  const next={name,breed,count:Number(count),age:Number(age),date,status,rawStatus:existing?.rawStatus||'',note:String(values.get('note')||'')};
+  sent=true;await goiAPI('/phanboluanuoi/hosodan'+(savingId===null?'':'/'+savingId),savingId===null?'POST':'PUT',{revision:base.revision,flock:dfPayload(next)});
+  const actual=await dfFresh(),saved=savingId===null?actual.flocks.find(f=>dfKey(f.name)===dfKey(name)):actual.flocks.find(f=>f.id===savingId);
+  dfApply(actual);if(!saved||saved.count!==next.count||saved.status!==next.status)throw Error('Kết quả đọc lại khác yêu cầu.');dfOldCloseModal();toast('Đã lưu hồ sơ. Phân bổ vịt trong Quản lý chuồng trại.');
+ }catch(err){toast((sent?'Cần kiểm tra lại kết quả lưu: ':'Không thể lưu: ')+err.message);if(sent){dfOldCloseModal();try{dfApply(await dfFresh())}catch{}}}
+ finally{activeWrites--;dfFlockFormBusy=false;btn.disabled=false;btn.textContent='Lưu dữ liệu';}
+};
+const dfOldDeleteItem=deleteItem;
+deleteItem=async function(type,id){if(type==='flock'){const f=db.flocks.find(x=>x.id===Number(id));if(dfAllocationMode!=='live'||!f||f.allocations.length||!dfActive(f)){toast('Không xóa hồ sơ đã phân bổ, lứa hoàn thành hoặc dữ liệu chưa đồng bộ. Hãy gỡ phân bổ nếu cần.');return;}}return dfOldDeleteItem(type,id);};
+const dfOldDeleteBarn=xoaChuongTrai;
+xoaChuongTrai=async function(id){if(dfAllocationMode!=='live'){toast('Chưa bật API phân bổ mới; không thể xác minh chuồng trống an toàn.');return;}return dfOldDeleteBarn(id);};
+</script>
+<script>
+(()=>{
+  // Match the farm's Vietnam time zone, not the server's clock.
+  function dfGreetingForHour(hour){
+    if(hour>=5&&hour<11)return 'Chào buổi sáng! 👋';
+    if(hour>=11&&hour<13)return 'Chào buổi trưa! 👋';
+    if(hour>=13&&hour<18)return 'Chào buổi chiều! 👋';
+    if(hour>=18&&hour<23)return 'Chào buổi tối! 👋';
+    return 'Chào bạn! 🌙';
+  }
+  function updateGreeting(now=new Date()){
+    let hour=now.getHours();
+    try{
+      const part=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).find(p=>p.type==='hour');
+      if(part&&Number.isInteger(Number(part.value)))hour=Number(part.value);
+    }catch{}
+    const el=$('dfDashboardGreeting');if(el)el.textContent=dfGreetingForHour(hour);
+  }
+  updateGreeting();
+  setInterval(updateGreeting,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateGreeting();});
+  window.addEventListener('focus',()=>updateGreeting());
+
+  // Draft only: do not contact the API or send mail until verified subscriptions
+  // and a server-side sender have been deployed.
+  const key='duckfarm-smart-email-alert-draft-v1';
+  const topicValues=['health','environment','capacity','inventory','finance'];
+  const roleValues=['','owner','manager','technician','other'];
+  const frequencyValues=['incident','daily'];
+  const form=$('dfAlertForm'),fields=$('dfAlertFields'),save=$('dfAlertSave'),remove=$('dfAlertDelete');
+  const savedState=$('dfAlertSavedState'),feedback=$('dfAlertFeedback');
+  if(!form||!fields||!save||!remove||!savedState||!feedback)return;
+  const nameField=$('dfAlertName'),emailField=$('dfAlertEmail'),farmField=$('dfAlertFarm'),roleField=$('dfAlertRole'),frequencyField=$('dfAlertFrequency'),consentField=$('dfAlertConsent');
+  const topicInputs=[...form.querySelectorAll('input[name="topics"]')];
+  function message(text,error=false){feedback.textContent=text;feedback.classList.toggle('is-error',error);}
+  function readDraft(){
+    try{
+      const raw=localStorage.getItem(key);if(!raw)return null;
+      const d=JSON.parse(raw);
+      if(!d||d.schema!==1||typeof d.recipientName!=='string'||typeof d.email!=='string'||typeof d.farm!=='string'||!roleValues.includes(d.role)||!frequencyValues.includes(d.frequency)||!Array.isArray(d.topics)||!d.topics.length||d.topics.some(t=>!topicValues.includes(t))||d.localConsent!==true||typeof d.savedAt!=='string'||!Number.isFinite(Date.parse(d.savedAt)))return null;
+      return d;
+    }catch{return null;}
+  }
+  function showSaved(d){
+    if(d){
+      nameField.value=d.recipientName;emailField.value=d.email;farmField.value=d.farm;roleField.value=d.role;frequencyField.value=d.frequency;
+      for(const input of topicInputs)input.checked=d.topics.includes(input.value);
+      consentField.checked=true;
+      savedState.textContent='Bản nháp trên thiết bị · '+new Date(d.savedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+    }else{
+      form.reset();savedState.textContent='Chưa lưu bản nháp trên thiết bị này.';
+    }
+    remove.disabled=!d;
+  }
+  let loggedIn=null;
+  function updateAuth(force=false){
+    const next=tokenConHan();
+    if(next===loggedIn&&!force)return;
+    loggedIn=next;
+    fields.disabled=!next;save.disabled=!next;
+    message('');
+    if(!next){form.reset();remove.disabled=true;savedState.textContent='Đăng nhập Demo để quản lý bản nháp.';return;}
+    showSaved(readDraft());
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!yeuCauDangNhap()){updateAuth(true);return;}
+    if(!form.reportValidity())return;
+    const recipientName=nameField.value.trim(),email=emailField.value.trim(),farm=farmField.value.trim();
+    const role=roleField.value,frequency=frequencyField.value,topics=topicInputs.filter(x=>x.checked).map(x=>x.value);
+    if(!recipientName||recipientName.length>100||!email||email.length>254||!emailField.validity.valid||farm.length>150||!roleValues.includes(role)||!frequencyValues.includes(frequency)||!topics.length||topics.some(t=>!topicValues.includes(t))||!consentField.checked){
+      message('Kiểm tra tên, email hợp lệ, ít nhất một loại cảnh báo và đồng ý lưu bản nháp.',true);return;
+    }
+    const draft={schema:1,recipientName,email,farm,role,topics,frequency,localConsent:true,savedAt:new Date().toISOString()};
+    try{
+      localStorage.setItem(key,JSON.stringify(draft));showSaved(draft);
+      message('Đã lưu bản nháp trên trình duyệt. Chưa đăng ký nhận email trên máy chủ.');
+    }catch{message('Không lưu được bản nháp. Trình duyệt có thể đã chặn lưu trữ.',true);}
+  });
+  remove.addEventListener('click',()=>{
+    if(!yeuCauDangNhap()){updateAuth(true);return;}
+    if(!confirm('Xóa bản nháp cảnh báo email khỏi thiết bị này?'))return;
+    try{localStorage.removeItem(key);showSaved(null);message('Đã xóa bản nháp trên thiết bị.');}
+    catch{message('Không xóa được bản nháp. Vui lòng kiểm tra lưu trữ trình duyệt.',true);}
+  });
+  form.addEventListener('input',()=>{if(loggedIn)message('');});
+  // Respond to the existing authentication badge and token expiry without changing login logic.
+  const authButton=$('authStatusButton');
+  if(authButton)new MutationObserver(()=>updateAuth()).observe(authButton,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('focus',()=>updateAuth());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateAuth();});
+  setInterval(updateAuth,60000);
+  updateAuth(true);
+})();
+</script>
+</body>
 </html>
