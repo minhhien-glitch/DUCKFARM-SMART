@@ -38,4 +38,27 @@ test('fresh out of range temperature triggers',()=>{const c=C({...env,...ie});co
 test('VN clock conversion and future rejection',()=>{const c=C({...env,...ie,DF_ALERT_IOT_CLOCK:'VN'});assert.equal(R.readingAge({ThoiGianDo:new Date(now.getTime()+7*3600000-60000)},c,now).delta,60000);assert.equal(R.readingAge({ThoiGianDo:new Date(now.getTime()+8*3600000)},c,now),null);});
 test('HTML mail escapes user and data, preserves plain text',()=>{const m=M.message({title:'Report',lead:'<script>x</script>',rows:[['<name>','&body']]},'TEST');assert(!m.html.includes('<script>'));assert(m.html.includes('&lt;script&gt;'));assert(m.text.includes('<script>'));assert.match(m.subject,/^\[TEST\]/);});
 test('guest scope expires and cannot carry into another invitation',()=>{const c=C({...env,...invite},now.getTime());const pref={guestUntil:c.invite.until,guestSession:c.invite.hash};assert(R.permitted(c,'judge@example.com',pref,now.getTime()));assert(!R.permitted(c,'judge@example.com',null,now.getTime()));assert(!R.permitted(c,'judge@example.com',pref,c.invite.until));assert(!R.permitted({...c,invite:{...c.invite,until:c.invite.until+60000}},'judge@example.com',pref,now.getTime()));});
+const {iotSnapshot,freshIotRows}=require('./email-alert-routes');
+test('new sample during report query is fresh against subsequent SQL clock',()=>{
+ const c=C({...env,...ie});
+ const row={MaChuong:13,MaThietBi:'ESP32_01',NhietDo:25,DoAm:50,ThoiGianDo:'2026-12-28T04:28:59.996Z'};
+ const before=new Date('2026-12-28T04:28:59.800Z');
+ const snapshot=iotSnapshot({recordsets:[[row],[{KiemTraUTC:'2026-12-28T04:29:00.3470000Z'}]]});
+ assert.equal(R.readingAge(row,c,before),null);
+ assert.equal(R.readingAge(row,c,snapshot.now).delta,351);
+ assert.equal(freshIotRows(snapshot,c).length,1);
+ assert.equal(R.environmentAlerts(snapshot.rows,c,snapshot.now).length,1);
+});
+test('SQL clock filters old and genuinely future readings',()=>{
+ const c=C({...env,...ie});
+ const base={MaChuong:13,MaThietBi:'ESP32_01',NhietDo:25,DoAm:50};
+ const snapshot=iotSnapshot({recordsets:[[{...base,ThoiGianDo:'2026-12-28T03:29:00Z'},{...base,ThoiGianDo:'2026-12-28T04:30:00Z'}],[{KiemTraUTC:'2026-12-28T04:29:00.347Z'}]]});
+ assert.equal(freshIotRows(snapshot,c).length,0);
+ assert.equal(R.environmentAlerts(snapshot.rows,c,snapshot.now).length,0);
+});
+test('missing or invalid SQL clock fails closed',()=>{
+ assert.throws(()=>iotSnapshot({recordsets:[[]]}));
+ assert.throws(()=>iotSnapshot({recordsets:[[],[{KiemTraUTC:'invalid'}]]}));
+ assert.throws(()=>iotSnapshot({recordsets:[[],[{KiemTraUTC:null}]]}));
+});
 console.log('TOTAL',n,'passing; no database or real email used.');

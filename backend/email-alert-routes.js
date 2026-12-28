@@ -2,6 +2,22 @@
 const crypto=require('node:crypto');
 const R=require('./email-alert-rules');
 const M=require('./email-alert-mail');
+// Read the SQL clock AFTER retrieving the latest rows, not before starting the query.
+// ISO timestamps avoid implicit timezone conversion by the SQL driver or Node process.
+const iotSQL=`WITH Latest AS(SELECT MaThietBi,MaChuong,NhietDo,DoAm,ThoiGianDo,ROW_NUMBER() OVER(PARTITION BY MaThietBi,MaChuong ORDER BY ThoiGianDo DESC,MaDo DESC) rn FROM dbo.DuLieuIoT)
+ SELECT l.MaThietBi,l.MaChuong,l.NhietDo,l.DoAm,CONVERT(varchar(33),l.ThoiGianDo,126)+'Z' AS ThoiGianDo,b.TenChuong FROM Latest l JOIN dbo.ChuongTrai b ON b.MaChuong=l.MaChuong WHERE l.rn=1 ORDER BY l.ThoiGianDo DESC;
+ SELECT CONVERT(varchar(33),SYSUTCDATETIME(),126)+'Z' AS KiemTraUTC;`;
+function iotSnapshot(result){
+ const rows=result?.recordsets?.[0],clock=result?.recordsets?.[1];
+ if(!Array.isArray(rows)||clock?.length!==1||typeof clock[0]?.KiemTraUTC!=='string')throw Error('Thiếu thời gian kiểm tra IoT từ SQL.');
+ const now=new Date(clock[0].KiemTraUTC);
+ if(!Number.isFinite(now.getTime()))throw Error('Thời gian kiểm tra IoT từ SQL không hợp lệ.');
+ return {rows,now};
+}
+async function readIotSnapshot(pool){return iotSnapshot(await pool.request().query(iotSQL));}
+function freshIotRows(snapshot,cfg){
+ return snapshot.rows.filter(x=>{const age=R.readingAge(x,cfg,snapshot.now);return age&&age.delta<=((cfg.environment?.maxAgeMin||15)*60000)&&x.NhietDo!=null&&x.DoAm!=null&&Number.isFinite(Number(x.NhietDo))&&Number.isFinite(Number(x.DoAm))&&Number(x.DoAm)>=0&&Number(x.DoAm)<=100;});
+}
 function config(env=process.env,now=Date.now()){
  if(env.DF_ALERT_ENABLED!=='1')return null;
  const email=R.emailValue(env.DF_ALERT_SMTP_USER);
@@ -121,17 +137,15 @@ module.exports=function mountEmailAlertRoutes(app,{sql,getPool,requireWriteAuth,
   return state==='cancelled'?'skipped':state;
  }
  const barnSQL=`SELECT b.MaChuong,b.TenChuong,b.SucChua,p.MaDan,p.SoLuong,f.TrangThai AS TrangThaiDan FROM dbo.ChuongTrai b LEFT JOIN dbo.PhanBoDanVit p ON p.MaChuong=b.MaChuong LEFT JOIN dbo.DanVit f ON f.MaDan=p.MaDan ORDER BY b.MaChuong,p.MaDan;`;
- const iotSQL=`WITH Latest AS(SELECT MaThietBi,MaChuong,NhietDo,DoAm,ThoiGianDo,ROW_NUMBER() OVER(PARTITION BY MaThietBi,MaChuong ORDER BY ThoiGianDo DESC,MaDo DESC) rn FROM dbo.DuLieuIoT)
- SELECT l.MaThietBi,l.MaChuong,l.NhietDo,l.DoAm,l.ThoiGianDo,b.TenChuong FROM Latest l JOIN dbo.ChuongTrai b ON b.MaChuong=l.MaChuong WHERE l.rn=1 ORDER BY l.ThoiGianDo DESC;`;
  async function welcome(email,name){
   const p=await checkedPool(),now=new Date(),q=await p.request().query('SELECT SoLuong,TrangThai FROM dbo.DanVit;'+barnSQL);
   const f=R.summarizeFlocks(q.recordsets[0]),b=R.summarizeBarns(q.recordsets[1]),used=b.reduce((a,x)=>a+x.count,0),cap=b.reduce((a,x)=>a+x.capacity,0);
   const rows=[['Tổng đàn đang nuôi',M.num(f.ducks)+' con'],['Số lứa đang nuôi',M.num(f.flocks)],['Số chuồng',M.num(b.length)],['Đã phân bổ / sức chứa',M.num(used)+' / '+M.num(cap)+' con'],['Vịt chưa phân bổ',used<=f.ducks?M.num(f.ducks-used)+' con':'Cần đối chiếu số liệu']];
   const detail=b.filter(x=>x.count*100>=cfg.cap*x.capacity).map(x=>x.name+': '+x.count+'/'+x.capacity+' con ('+(100*x.count/x.capacity).toFixed(1)+'%) — đạt hoặc vượt ngưỡng cảnh báo sức chứa.');
   try{
-   const latest=(await p.request().query(iotSQL)).recordset;
-   const fresh=latest.filter(x=>{const age=R.readingAge(x,cfg,now);return age&&age.delta<=((cfg.environment?.maxAgeMin||15)*60000)&&x.NhietDo!=null&&x.DoAm!=null&&Number.isFinite(Number(x.NhietDo))&&Number(x.DoAm)>=0&&Number(x.DoAm)<=100;});
-   if(fresh.length){for(const r of fresh.slice(0,3)){rows.push(['IoT '+String(r.MaThietBi)+' · '+String(r.TenChuong),Number(r.NhietDo)+' °C / '+Number(r.DoAm)+'%']);detail.push('Thời điểm đo '+String(r.MaThietBi)+': '+M.time(R.readingAge(r,cfg,now).time)+'.');}}
+   const snapshot=await readIotSnapshot(p);
+   const fresh=freshIotRows(snapshot,cfg);
+   if(fresh.length){for(const r of fresh.slice(0,3)){rows.push(['IoT '+String(r.MaThietBi)+' · '+String(r.TenChuong),Number(r.NhietDo)+' °C / '+Number(r.DoAm)+'%']);detail.push('Thời điểm đo '+String(r.MaThietBi)+': '+M.time(R.readingAge(r,cfg,snapshot.now).time)+'.');}}
    else detail.push('IoT: chưa có số đo gần đây được xác nhận; không coi dữ liệu cũ là trực tuyến.');
   }catch{detail.push('IoT: chưa đọc được số liệu hiện tại.');}
   return deliver(email,{key:'welcome:'+R.vnDay(now),topic:'welcome',subject:'Báo cáo hiện trạng trang trại',text:'Xin chào '+name+'! Đăng ký nhận cảnh báo đã được xác minh. Đây là báo cáo hiện trạng tại thời điểm đăng ký.',rows,detail});
@@ -164,7 +178,7 @@ module.exports=function mountEmailAlertRoutes(app,{sql,getPool,requireWriteAuth,
    // Query only selected topics, do not expose recipient addresses.
    const prefs=subs.flatMap(s=>{try{const pref=JSON.parse(s.CauHinh);if(!pref.consent||!R.permitted(cfg,String(s.Email).toLowerCase(),pref))return [];return [{email:R.emailValue(s.Email),topics:pref.topics.filter(t=>cfg.topics.includes(t))}]}catch{return []}});
    if(prefs.some(s=>s.topics.includes('capacity')))alerts.push(...R.capacityAlerts((await p.request().query(barnSQL)).recordset,cfg.cap,now));
-   if(cfg.environment&&prefs.some(s=>s.topics.includes('environment')))alerts.push(...R.environmentAlerts((await p.request().query(iotSQL)).recordset,cfg,now));
+   if(cfg.environment&&prefs.some(s=>s.topics.includes('environment'))){const snapshot=await readIotSnapshot(p);alerts.push(...R.environmentAlerts(snapshot.rows,cfg,snapshot.now));}
    const result={active:true,detected:alerts.length,accepted:0,skipped:0,failed:0};let claims=0;
    // Per-recipient per-event/per-day uniqueness in SQL. Limit actual claims per scan.
    for(const a of alerts)for(const sub of prefs){
@@ -189,3 +203,6 @@ module.exports=function mountEmailAlertRoutes(app,{sql,getPool,requireWriteAuth,
  return {stop(){if(timer)clearInterval(timer);if(first)clearTimeout(first);},scan};
 };
 module.exports.config=config;
+module.exports.iotSnapshot=iotSnapshot;
+module.exports.readIotSnapshot=readIotSnapshot;
+module.exports.freshIotRows=freshIotRows;
