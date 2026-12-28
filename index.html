@@ -2953,13 +2953,13 @@
               <div class="card-head df-alert-header">
                 <div>
                   <h3 id="dfAlertHeading">Nhận cảnh báo qua email</h3>
-                  <p>Chuẩn bị thông tin người nhận và loại bất thường cần theo dõi.</p>
+                  <p>Nhận báo cáo hiện trạng ngay sau khi xác minh email và cảnh báo khi phát hiện bất thường.</p>
                 </div>
-                <span class="pill pill-orange">Chưa bật gửi email</span>
+                <span class="pill pill-orange" id="dfAlertServerBadge">Đang kiểm tra</span>
               </div>
               <div class="df-alert-note">
-                <strong>Thông tin chuẩn bị triển khai</strong>
-                <p>Cấu hình hiện chỉ lưu bản nháp trên trình duyệt này; chưa đăng ký trên máy chủ và chưa gửi email. Khi dịch vụ sẵn sàng, người nhận cần xác minh email và đồng ý nhận cảnh báo.</p>
+                <strong>Thông tin dịch vụ</strong>
+                <p id="dfAlertServerNote">Đăng nhập để kiểm tra kết nối API cảnh báo email.</p>
               </div>
               <form id="dfAlertForm" autocomplete="off">
                 <fieldset id="dfAlertFields" disabled>
@@ -2986,35 +2986,51 @@
                         <option value="other">Khác</option>
                       </select>
                     </div>
+                    <div class="field full" id="dfAlertInviteWrap" hidden style="display:none">
+                      <label for="dfAlertInviteCode">Mã mời trình diễn (nếu cần)</label>
+                      <input id="dfAlertInviteCode" type="password" maxlength="64" autocomplete="off" placeholder="Nhập mã mời do nhóm cung cấp" />
+                      <small>Không cần mã nếu email đã được cấp phép. Email khách chỉ nhận cảnh báo trong thời gian trình diễn.</small>
+                    </div>
                     <fieldset class="df-alert-topics full">
                       <legend>Loại cảnh báo quan tâm *</legend>
                       <div class="df-alert-options">
-                        <label class="df-alert-option"><input type="checkbox" name="topics" value="health" /><span>Sức khỏe &amp; hao hụt đàn</span></label>
-                        <label class="df-alert-option"><input type="checkbox" name="topics" value="environment" /><span>Nhiệt độ, độ ẩm &amp; IoT</span></label>
-                        <label class="df-alert-option"><input type="checkbox" name="topics" value="capacity" /><span>Sức chứa &amp; phân bổ chuồng</span></label>
-                        <label class="df-alert-option"><input type="checkbox" name="topics" value="inventory" /><span>Tồn kho thức ăn &amp; vật tư</span></label>
-                        <label class="df-alert-option"><input type="checkbox" name="topics" value="finance" /><span>Thu chi bất thường</span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="health" /><span>Sức khỏe &amp; hao hụt đàn<small class="df-alert-topic-status"></small></span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="environment" /><span>Nhiệt độ, độ ẩm &amp; IoT<small class="df-alert-topic-status"></small></span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="capacity" /><span>Sức chứa &amp; phân bổ chuồng<small class="df-alert-topic-status"></small></span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="inventory" /><span>Tồn kho thức ăn &amp; vật tư<small class="df-alert-topic-status"></small></span></label>
+                        <label class="df-alert-option"><input type="checkbox" name="topics" value="finance" /><span>Thu chi bất thường<small class="df-alert-topic-status"></small></span></label>
                       </div>
                     </fieldset>
                     <div class="field full">
                       <label for="dfAlertFrequency">Tần suất mong muốn</label>
                       <select id="dfAlertFrequency" name="frequency">
                         <option value="incident">Khi phát hiện bất thường</option>
-                        <option value="daily">Tổng hợp mỗi ngày</option>
+                        <option value="daily" disabled>Tổng hợp mỗi ngày (chưa triển khai)</option>
                       </select>
                     </div>
                     <label class="df-alert-consent full">
-                      <input type="checkbox" name="localConsent" id="dfAlertConsent" required />
-                      <span>Tôi đồng ý lưu thông tin trên trình duyệt này để chuẩn bị cấu hình cảnh báo. Không nên nhập email cá nhân trên thiết bị dùng chung.</span>
+                      <input type="checkbox" name="consent" id="dfAlertConsent" required />
+                      <span>Tôi đồng ý lưu thông tin đăng ký trên máy chủ và nhận email cảnh báo đã chọn. Có thể ngừng nhận bằng xác minh email.</span>
                     </label>
                   </div>
                 </fieldset>
+                <div id="dfAlertVerifyPanel" hidden style="display:none">
+                  <div class="df-alert-note">
+                    <strong>Xác minh email</strong>
+                    <p>Nhập mã 6 chữ số trong email (hiệu lực 10 phút). Không chia sẻ mã với người khác.</p>
+                    <div class="field" style="max-width:280px"><label for="dfAlertCode">Mã xác minh</label><input id="dfAlertCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" disabled /></div>
+                    <div class="head-actions" style="justify-content:flex-start;margin-top:12px">
+                      <button type="button" class="btn btn-primary" id="dfAlertVerify" disabled>Xác minh</button>
+                      <button type="button" class="btn" id="dfAlertCancelVerify">Hủy</button>
+                    </div>
+                  </div>
+                </div>
                 <div class="df-alert-feedback" id="dfAlertFeedback" role="status" aria-live="polite"></div>
                 <div class="df-alert-footer">
-                  <small id="dfAlertSavedState" aria-live="polite">Đăng nhập Demo để quản lý bản nháp.</small>
+                  <small id="dfAlertSavedState" aria-live="polite">Đăng nhập Demo để đăng ký nhận cảnh báo.</small>
                   <div class="head-actions">
-                    <button type="button" class="btn" id="dfAlertDelete" disabled>Xóa bản nháp</button>
-                    <button type="submit" class="btn btn-primary" id="dfAlertSave" disabled>Lưu bản nháp</button>
+                    <button type="button" class="btn" id="dfAlertDelete" disabled>Ngừng nhận cảnh báo</button>
+                    <button type="submit" class="btn btn-primary" id="dfAlertSave" disabled>Gửi mã đăng ký</button>
                   </div>
                 </div>
               </form>
@@ -6588,7 +6604,8 @@ function dfLocations(f){return f.allocations.length?f.allocations.map(a=>(db.bar
           width: 100%;
         }
       }
-    </style>
+    .df-alert-topic-status{font-size:11px;color:#73817b;font-weight:400}.df-alert-option:has(input:disabled){opacity:.6;cursor:not-allowed}
+</style>
     <script>
       (() => {
         const el = (id) => document.getElementById(id);
@@ -7078,76 +7095,118 @@ xoaChuongTrai=async function(id){if(dfAllocationMode!=='live'){toast('Chưa bậ
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateGreeting();});
   window.addEventListener('focus',()=>updateGreeting());
 
-  // Draft only: do not contact the API or send mail until verified subscriptions
-  // and a server-side sender have been deployed.
-  const key='duckfarm-smart-email-alert-draft-v1';
-  const topicValues=['health','environment','capacity','inventory','finance'];
-  const roleValues=['','owner','manager','technician','other'];
-  const frequencyValues=['incident','daily'];
+  // Email alerts V2: verified server registration; no recipient data saved locally.
   const form=$('dfAlertForm'),fields=$('dfAlertFields'),save=$('dfAlertSave'),remove=$('dfAlertDelete');
-  const savedState=$('dfAlertSavedState'),feedback=$('dfAlertFeedback');
-  if(!form||!fields||!save||!remove||!savedState||!feedback)return;
+  const savedState=$('dfAlertSavedState'),feedback=$('dfAlertFeedback'),badge=$('dfAlertServerBadge'),note=$('dfAlertServerNote');
+  const verifyPanel=$('dfAlertVerifyPanel'),codeField=$('dfAlertCode'),verifyButton=$('dfAlertVerify'),cancelButton=$('dfAlertCancelVerify');
+  if(!form||!fields||!save||!remove||!savedState||!feedback||!badge||!note||!verifyPanel||!codeField||!verifyButton||!cancelButton)return;
   const nameField=$('dfAlertName'),emailField=$('dfAlertEmail'),farmField=$('dfAlertFarm'),roleField=$('dfAlertRole'),frequencyField=$('dfAlertFrequency'),consentField=$('dfAlertConsent');
+  const inviteWrap=$('dfAlertInviteWrap'),inviteField=$('dfAlertInviteCode');
   const topicInputs=[...form.querySelectorAll('input[name="topics"]')];
+  let capability=null,pending=null,busy=false,loggedIn=null,epoch=0;
   function message(text,error=false){feedback.textContent=text;feedback.classList.toggle('is-error',error);}
-  function readDraft(){
-    try{
-      const raw=localStorage.getItem(key);if(!raw)return null;
-      const d=JSON.parse(raw);
-      if(!d||d.schema!==1||typeof d.recipientName!=='string'||typeof d.email!=='string'||typeof d.farm!=='string'||!roleValues.includes(d.role)||!frequencyValues.includes(d.frequency)||!Array.isArray(d.topics)||!d.topics.length||d.topics.some(t=>!topicValues.includes(t))||d.localConsent!==true||typeof d.savedAt!=='string'||!Number.isFinite(Date.parse(d.savedAt)))return null;
-      return d;
-    }catch{return null;}
-  }
-  function showSaved(d){
-    if(d){
-      nameField.value=d.recipientName;emailField.value=d.email;farmField.value=d.farm;roleField.value=d.role;frequencyField.value=d.frequency;
-      for(const input of topicInputs)input.checked=d.topics.includes(input.value);
-      consentField.checked=true;
-      savedState.textContent='Bản nháp trên thiết bị · '+new Date(d.savedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
-    }else{
-      form.reset();savedState.textContent='Chưa lưu bản nháp trên thiết bị này.';
+  function setBadge(text,ok){badge.textContent=text;badge.classList.toggle('pill-orange',!ok);badge.classList.toggle('pill-green',ok);}
+  function updateControls(){
+    const enabled=Boolean(loggedIn&&capability?.enabled);
+    fields.disabled=!enabled||busy||Boolean(pending);
+    save.disabled=!enabled||busy||Boolean(pending);
+    const invited=enabled&&capability?.inviteAvailable===true;
+    inviteWrap.hidden=!invited;inviteWrap.style.display=invited?'':'none';
+    inviteField.disabled=!invited||busy||Boolean(pending);
+    if(!invited)inviteField.value='';
+    remove.disabled=!enabled||busy||Boolean(pending);
+    verifyPanel.hidden=!pending;verifyPanel.style.display=pending?'':'none';
+    codeField.disabled=!pending||busy;verifyButton.disabled=!pending||busy;cancelButton.disabled=busy;
+    for(const input of topicInputs){
+      const supported=capability?.topics?.includes(input.value)===true;
+      input.disabled=!supported;
+      if(!supported)input.checked=false;
+      const label=input.closest('label'),help=label?.querySelector('.df-alert-topic-status');
+      if(help)help.textContent=supported?'':' (Chưa triển khai)';
     }
-    remove.disabled=!d;
   }
-  let loggedIn=null;
-  function updateAuth(force=false){
+  async function api(path,method='GET',body){
+    if(!tokenConHan())throw Error('Vui lòng đăng nhập Demo.');
+    const headers={'Authorization':'Bearer '+demoToken};
+    if(body!==undefined)headers['Content-Type']='application/json';
+    const response=await fetch(API_BASE+'/canhbaoemail'+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(90000)});
+    const data=await response.json().catch(()=>null);
+    if(!response.ok)throw Error(data?.message||'Chưa kết nối được API cảnh báo email.');
+    if(!data||typeof data!=='object')throw Error('Phản hồi API không hợp lệ.');
+    return data;
+  }
+  async function refresh(force=false){
     const next=tokenConHan();
     if(next===loggedIn&&!force)return;
-    loggedIn=next;
-    fields.disabled=!next;save.disabled=!next;
-    message('');
-    if(!next){form.reset();remove.disabled=true;savedState.textContent='Đăng nhập Demo để quản lý bản nháp.';return;}
-    showSaved(readDraft());
-  }
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!yeuCauDangNhap()){updateAuth(true);return;}
-    if(!form.reportValidity())return;
-    const recipientName=nameField.value.trim(),email=emailField.value.trim(),farm=farmField.value.trim();
-    const role=roleField.value,frequency=frequencyField.value,topics=topicInputs.filter(x=>x.checked).map(x=>x.value);
-    if(!recipientName||recipientName.length>100||!email||email.length>254||!emailField.validity.valid||farm.length>150||!roleValues.includes(role)||!frequencyValues.includes(frequency)||!topics.length||topics.some(t=>!topicValues.includes(t))||!consentField.checked){
-      message('Kiểm tra tên, email hợp lệ, ít nhất một loại cảnh báo và đồng ý lưu bản nháp.',true);return;
-    }
-    const draft={schema:1,recipientName,email,farm,role,topics,frequency,localConsent:true,savedAt:new Date().toISOString()};
+    const changed=next!==loggedIn;loggedIn=next;const ticket=++epoch;
+    if(changed){pending=null;busy=false;capability=null;form.reset();codeField.value='';message('');}
+    if(!next){setBadge('Chưa đăng nhập',false);note.textContent='Đăng nhập Demo để kiểm tra dịch vụ. Không lưu email trên trình duyệt.';savedState.textContent='Chưa đăng nhập.';updateControls();return;}
+    updateControls();
+    if(busy||pending)return;
     try{
-      localStorage.setItem(key,JSON.stringify(draft));showSaved(draft);
-      message('Đã lưu bản nháp trên trình duyệt. Chưa đăng ký nhận email trên máy chủ.');
-    }catch{message('Không lưu được bản nháp. Trình duyệt có thể đã chặn lưu trữ.',true);}
-  });
-  remove.addEventListener('click',()=>{
-    if(!yeuCauDangNhap()){updateAuth(true);return;}
-    if(!confirm('Xóa bản nháp cảnh báo email khỏi thiết bị này?'))return;
-    try{localStorage.removeItem(key);showSaved(null);message('Đã xóa bản nháp trên thiết bị.');}
-    catch{message('Không xóa được bản nháp. Vui lòng kiểm tra lưu trữ trình duyệt.',true);}
-  });
-  form.addEventListener('input',()=>{if(loggedIn)message('');});
-  // Respond to the existing authentication badge and token expiry without changing login logic.
+      const data=await api('/status');
+      if(ticket!==epoch||!tokenConHan())return;
+      capability=data.enabled===true&&Array.isArray(data.topics)?data:null;
+      if(!capability){setBadge('Chưa bật dịch vụ',false);note.textContent='Dịch vụ chưa được cấu hình trên máy chủ.';savedState.textContent='Chưa đăng ký.';}
+      else{
+        setBadge(data.test?'Dữ liệu TEST':data.demo?'Trình diễn':'Dịch vụ sẵn sàng',true);
+        note.textContent=(data.test?'Đang dùng dữ liệu thử nghiệm. ':data.demo?'Chế độ trình diễn; ngưỡng không phải tiêu chuẩn chăn nuôi. ':'')+(data.inviteAvailable?'Email đã được cấp phép hoặc có mã mời trình diễn được đăng ký. ':'Chỉ email đã được quản trị viên cấp phép được đăng ký. ')+(data.welcome?'Sau xác minh, hệ thống gửi báo cáo hiện trạng (tối đa một lần/ngày). ':'')+'Ngưỡng sức chứa '+data.capacityPercent+'%. '+(data.iot?'IoT: '+data.iot.tempMin+'–'+data.iot.tempMax+' °C, độ ẩm '+data.iot.rhMin+'–'+data.iot.rhMax+'%. ':'Chưa bật cảnh báo IoT. ')+'Cảnh báo được chống trùng theo ngày. '+(data.worker?'Hệ thống tự kiểm tra mỗi '+(data.intervalSeconds||60)+' giây.':'Kiểm tra tự động đang tắt.');
+        if(changed||!savedState.textContent||savedState.textContent==='Chưa đăng nhập.')savedState.textContent='Nhập email để đăng ký hoặc xác nhận ngừng nhận cảnh báo.';
+      }
+    }catch(e){
+      if(ticket!==epoch)return;
+      capability=null;setBadge('Chưa xác nhận kết nối',false);note.textContent='Chưa kiểm tra được API cảnh báo email; không có thay đổi đăng ký nào được thực hiện.';
+      if(changed)message(e.message,true);
+    }
+    updateControls();
+  }
+  function setBusy(value){busy=value;updateControls();}
+  async function request(action){
+    if(busy||pending||!capability?.enabled||!yeuCauDangNhap())return;
+    if(action==='enable'&&!form.reportValidity())return;
+    if(!emailField.value.trim()||!emailField.validity.valid){message('Nhập địa chỉ email hợp lệ.',true);emailField.focus();return;}
+    const body={action,email:emailField.value.trim()};
+    if(action==='enable'){
+      Object.assign(body,{recipientName:nameField.value.trim(),farm:farmField.value.trim(),role:roleField.value,frequency:frequencyField.value,topics:topicInputs.filter(x=>!x.disabled&&x.checked).map(x=>x.value),consent:consentField.checked});
+      if(capability?.inviteAvailable&&inviteField.value.trim())body.inviteCode=inviteField.value.trim();
+      if(!body.recipientName||!body.consent||!body.topics.length){message('Nhập tên, chọn ít nhất một loại cảnh báo đang hỗ trợ và đồng ý nhận thư.',true);return;}
+    }else if(!confirm('Gửi mã xác nhận việc ngừng nhận cảnh báo cho email này?'))return;
+    const ticket=epoch;setBusy(true);message('Đang gửi mã xác nhận…');
+    try{
+      const res=await api('/request','POST',body);
+      if(ticket!==epoch||!tokenConHan())return;
+      if(typeof res.requestId!=='string'||!/^[a-f0-9]{32}$/.test(res.requestId))throw Error('Chưa nhận được mã yêu cầu từ API.');
+      pending={id:res.requestId,action};codeField.value='';inviteField.value='';
+      message(res.message||'Kiểm tra hộp thư để lấy mã xác minh.');savedState.textContent='Chờ xác nhận; cấu hình cũ chưa bị thay đổi.';
+    }catch(e){if(ticket===epoch)message(e.message,true);}
+    finally{if(ticket===epoch){setBusy(false);if(pending)codeField.focus();}}
+  }
+  async function verify(){
+    if(!pending||busy||!yeuCauDangNhap())return;
+    const code=codeField.value.trim();
+    if(!/^\d{6}$/.test(code)){message('Nhập đúng mã 6 chữ số nhận qua email.',true);codeField.focus();return;}
+    const ticket=epoch,requestId=pending.id;setBusy(true);message('Đang xác minh…');
+    try{
+      const res=await api('/confirm','POST',{requestId,code});
+      if(ticket!==epoch||!tokenConHan())return;
+      if(typeof res.active!=='boolean')throw Error('Chưa xác nhận được kết quả lưu.');
+      pending=null;codeField.value='';form.reset();
+      savedState.textContent=res.active?(res.welcome==='accepted'?'Đã đăng ký · đã gửi báo cáo hiện trạng.':res.welcome==='skipped'?'Đã đăng ký · báo cáo đã được xử lý hôm nay.':res.welcome==='failed'?'Đã đăng ký · chưa gửi được báo cáo.':'Đã xác minh và đăng ký thành công.'):'Đã xác nhận ngừng nhận cảnh báo.';
+      message(res.message||savedState.textContent);
+    }catch(e){if(ticket===epoch){codeField.value='';message(e.message,true);}}
+    finally{if(ticket===epoch){setBusy(false);if(pending)codeField.focus();}}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();if(pending)verify();else request('enable');});
+  remove.addEventListener('click',()=>request('disable'));
+  verifyButton.addEventListener('click',verify);
+  codeField.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();verify();}});
+  cancelButton.addEventListener('click',()=>{if(busy)return;pending=null;codeField.value='';savedState.textContent='Đã đóng bước xác minh; cấu hình cũ không thay đổi.';message('Có thể yêu cầu mã mới sau thời gian chờ của hệ thống.');updateControls();});
   const authButton=$('authStatusButton');
-  if(authButton)new MutationObserver(()=>updateAuth()).observe(authButton,{childList:true,subtree:true,characterData:true});
-  window.addEventListener('focus',()=>updateAuth());
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateAuth();});
-  setInterval(updateAuth,60000);
-  updateAuth(true);
+  if(authButton)new MutationObserver(()=>refresh()).observe(authButton,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('focus',()=>{if(!pending&&!busy)refresh(true);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pending&&!busy)refresh(true);});
+  setInterval(()=>refresh(),60000);
+  refresh(true);
 })();
 </script>
 </body>
